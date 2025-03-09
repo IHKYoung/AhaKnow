@@ -1,4 +1,6 @@
 AhaKnowAPI
+api_response*.json
+
 # Logs
 logs
 *.log
