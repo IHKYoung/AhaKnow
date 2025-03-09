@@ -1,0 +1,18 @@
+{
+    "name": "com.ahaknow",
+    "productName": "com.ahaknow",
+    "version": "0.10.4",
+    "description": "A desktop client for multiple cutting-edge AI models",
+    "author": {
+        "name": "Benn Huang",
+        "email": "tohuangbin@gmail.com",
+        "url": "https://github.com/IHKYoung"
+    },
+    "main": "./dist/main/main.js",
+    "scripts": {
+        "rebuild": "node -r ts-node/register ../../.erb/scripts/electron-rebuild.js",
+        "postinstall": "npm run rebuild && npm run link-modules",
+        "link-modules": "node -r ts-node/register ../../.erb/scripts/link-modules.ts"
+    },
+    "dependencies": {}
+}
