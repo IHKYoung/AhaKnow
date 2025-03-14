@@ -8,6 +8,7 @@ import {
     Settings,
 } from '../../shared/types'
 import { ofetch } from 'ofetch'
+import { devLog } from '../../shared/utils/logger'
 
 export const API_ORIGIN = 'https://api.ahaknow.com'
 
@@ -27,26 +28,38 @@ export async function checkNeedUpdate(version: string, os: string, config: Confi
     return !!res['need_update']
 }
 
-// 获取 personas 列表
+/**
+ * 获取 personas 列表
+ * 
+ * 根据指定的语言代码获取适合的 personas 列表
+ * API 响应会同时返回实际使用的语言代码，以便前端进行适配
+ * @param lang 请求的语言代码
+ * @returns 返回 personas 详情数组
+ */
 export async function listPersonas(lang: string) {
     type Response = {
         data: PersonaDetail[],
         lang: string
     }
     try {
+        devLog.log('请求 personas 列表，语言:', lang)
         const res = await ofetch<Response>(`${API_ORIGIN}/api/personas/list`, {
             method: 'POST',
             retry: 3,
             body: { lang },
         })
         
+        devLog.log('API 返回数据:', JSON.stringify(res))
+        
         // 确保返回的数据是数组
         if (res && res.data && Array.isArray(res.data)) {
             return res.data
         } else {
+            devLog.error('API 返回的数据结构不符合预期:', res)
             throw new Error('API 返回的数据结构不符合预期')
         }
     } catch (error) {
+        devLog.error('获取 personas 列表失败:', error)
         throw error
     }
 }

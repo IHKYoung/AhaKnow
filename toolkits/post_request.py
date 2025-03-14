@@ -329,7 +329,7 @@ def main():
     parser.add_argument("--detail", help="Persona分享记录数据的JSON文件路径 (用于share API)")
     parser.add_argument("--version", default="1.0.0", help="当前版本号 (用于update API)")
     parser.add_argument("--local", action="store_true", help="使用本地API")
-    parser.add_argument("--port", type=int, default=3000, help="本地API端口号 (默认3000)")
+    parser.add_argument("--port", type=int, default=6666, help="本地API端口号 (默认6666)")
     parser.add_argument("--create-sample", action="store_true", help="创建示例分享数据")
     parser.add_argument("--body", help="请求体JSON字符串或文件路径 (用于update API)")
     

@@ -12,6 +12,8 @@ export default function useVersion() {
             const settings = await platform.getSettings()
             const version = await platform.getVersion()
             _setVersion(version)
+            
+            //TODO
             try {
                 const os = await platform.getPlatform()
                 const needUpdate = await remote.checkNeedUpdate(version, os, config, settings)
@@ -22,6 +24,7 @@ export default function useVersion() {
             }
         }
         handler()
+        // 定时检查更新
         updateCheckTimer.current = setInterval(handler, 2 * 60 * 60 * 1000)
         return () => {
             if (updateCheckTimer.current) {
@@ -31,8 +34,5 @@ export default function useVersion() {
         }
     }, [])
 
-    return {
-        version,
-        needCheckUpdate,
-    }
+    return { version, needCheckUpdate }
 }

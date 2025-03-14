@@ -14,7 +14,9 @@
         "package:all": "ts-node ./.erb/scripts/clean.js dist && npm run build && electron-builder build --publish never --win --mac --linux",
         "release": "ts-node ./.erb/scripts/clean.js dist && npm run build && electron-builder build --publish always --win --mac --linux",
         "rebuild": "electron-rebuild --parallel --types prod,dev,optional --module-dir release/app",
-        "dev": "npm start",
+        "dev": "cross-env NODE_ENV=development npm start",
+        "dist": "cross-env NODE_ENV=production npm run package",
+        "start-prod": "node ./scripts/run-production.js",
         "start": "ts-node ./.erb/scripts/check-port-in-use.js && npm run start:renderer",
         "start:main": "cross-env NODE_ENV=development electronmon -r ts-node/register/transpile-only .",
         "start:preload": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack --config ./.erb/configs/webpack.config.preload.dev.ts",
@@ -240,11 +242,13 @@
                     ]
                 }
             ],
+            "signtoolOptions": {
+                "signingHashAlgorithms": ["sha256"],
+                "certificateFile": "./scripts/AhaKnow.pfx",
+                "certificatePassword": "ahaknow666"
+            },
             "verifyUpdateCodeSignature": false,
-            "artifactName": "${productName}-${version}-Setup.${ext}",
-            "signingHashAlgorithms": [
-                "sha256"
-            ]
+            "artifactName": "${productName}-${version}-Setup.${ext}"
         },
         "nsis": {
             "oneClick": false,
