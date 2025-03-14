@@ -37,12 +37,27 @@ export function useMyPersonas() {
 
 export function useRemotePersonas(lang: string, windowOpen: boolean) {
     const [personas, _setPersonas] = useState<PersonaDetail[]>([])
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState<Error | null>(null)
+    const [usedLang, setUsedLang] = useState<string | null>(null)
+    
     useEffect(() => {
         if (windowOpen) {
-            remote.listPersonas(lang).then((personas) => {
-                _setPersonas(personas)
-            })
+            setLoading(true)
+            setError(null)
+            
+            remote.listPersonas(lang)
+                .then((personas) => {
+                    _setPersonas(personas)
+                    setLoading(false)
+                })
+                .catch((err) => {
+                    setError(err)
+                    setLoading(false)
+                    // 在出错时保持原有数据，不清空 personas
+                })
         }
     }, [lang, windowOpen])
-    return { personas }
+    
+    return { personas, loading, error, usedLang }
 }

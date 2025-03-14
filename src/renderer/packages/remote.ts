@@ -27,16 +27,28 @@ export async function checkNeedUpdate(version: string, os: string, config: Confi
     return !!res['need_update']
 }
 
+// 获取 personas 列表
 export async function listPersonas(lang: string) {
     type Response = {
-        data: PersonaDetail[]
+        data: PersonaDetail[],
+        lang: string
     }
-    const res = await ofetch<Response>(`${API_ORIGIN}/api/personas/list`, {
-        method: 'POST',
-        retry: 3,
-        body: { lang },
-    })
-    return res['data']
+    try {
+        const res = await ofetch<Response>(`${API_ORIGIN}/api/personas/list`, {
+            method: 'POST',
+            retry: 3,
+            body: { lang },
+        })
+        
+        // 确保返回的数据是数组
+        if (res && res.data && Array.isArray(res.data)) {
+            return res.data
+        } else {
+            throw new Error('API 返回的数据结构不符合预期')
+        }
+    } catch (error) {
+        throw error
+    }
 }
 
 export async function recordPersonaShare(detail: PersonaDetail) {
