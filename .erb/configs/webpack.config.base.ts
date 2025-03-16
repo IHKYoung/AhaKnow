@@ -7,10 +7,16 @@ import TsconfigPathsPlugins from 'tsconfig-paths-webpack-plugin'
 import webpackPaths from './webpack.paths'
 import { dependencies as externals } from '../../release/app/package.json'
 
+// 添加 Sentry Webpack 插件
+const { sentryWebpackPlugin } = require("@sentry/webpack-plugin");
+
 const configuration: webpack.Configuration = {
     externals: [...Object.keys(externals || {})],
 
     stats: 'errors-only',
+
+    // 启用源码映射生成
+    devtool: "source-map",
 
     module: {
         rules: [
@@ -50,6 +56,12 @@ const configuration: webpack.Configuration = {
             AHAKNOW_BUILD_TARGET: 'unknown',
             AHAKNOW_BUILD_PLATFORM: 'unknown',
             USE_LOCAL_API: '',
+        }),
+        // 添加 Sentry Webpack 插件
+        sentryWebpackPlugin({
+            authToken: process.env.SENTRY_AUTH_TOKEN,
+            org: "ahaknow",
+            project: "javascript-react",
         }),
     ],
 }

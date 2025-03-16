@@ -35,8 +35,8 @@ export default function ClaudeSetting(props: ModelConfigProps) {
                 variant="outlined"
                 value={settingsEdit.claudeApiHost}
                 placeholder="https://api.anthropic.com"
-                defaultValue="https://api.anthropic.com"
-                onValueChange={(value) => {
+                resetValue="https://api.anthropic.com"
+                onChange={(value) => {
                     value = value.trim()
                     if (value.length > 4 && !value.startsWith('http')) {
                         value = 'https://' + value

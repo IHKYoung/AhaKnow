@@ -11,7 +11,7 @@ import platform from '../packages/platform'
 
     const version = await platform.getVersion().catch(() => 'unknown')
     Sentry.init({
-        dsn: 'https://3cf8d15960fc432cb886d6f62e3716dc@o180365.ingest.sentry.io/4505411943464960',
+        dsn: 'https://6647a4eb9816053505ae8d35e514e4bb@o4508985597427712.ingest.us.sentry.io/4508985599787008',
         integrations: [
             new Sentry.BrowserTracing({
                 // Set `tracePropagationTargets` to control for which URLs distributed tracing should be enabled

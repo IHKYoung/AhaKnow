@@ -38,7 +38,7 @@ export default function AdvancedSettingTab(props: Props) {
                     <TextFieldReset
                         label={t('Proxy Address')}
                         value={settingsEdit.proxy || ''}
-                        onValueChange={(value) => {
+                        onChange={(value) => {
                             setSettingsEdit({ ...settingsEdit, proxy: value.trim() })
                         }}
                         placeholder="socks5://127.0.0.1:6153"
@@ -200,6 +200,7 @@ function ExportAndImport(props: { onCancel: () => void }) {
                             { label: t('My Personas'), value: ExportDataItem.Persona },
                         ].map((item) => (
                             <FormControlLabel
+                                key={item.value}
                                 label={item.label}
                                 control={
                                     <Checkbox
@@ -216,21 +217,34 @@ function ExportAndImport(props: { onCancel: () => void }) {
                             />
                         ))}
                     </FormGroup>
-                    <Button variant="contained" color="primary" onClick={onExport}>
-                        {t('Export Selected Data')}
+                    <Button variant="contained" onClick={onExport}>
+                        {t('Export')}
                     </Button>
                 </Box>
             )}
             {tab === 'import' && (
                 <Box>
-                    <Box className="p-1">
-                        {t('Upon import, changes will take effect immediately and existing data will be overwritten')}
-                    </Box>
-                    {importTips && <Box className="p-1 text-red-600">{importTips}</Box>}
-                    <input style={{ display: 'none' }} type="file" ref={importInputRef} onChange={onImport} />
-                    <Button variant="contained" color="primary" onClick={() => importInputRef.current?.click()}>
-                        {t('Import and Restore')}
-                    </Button>
+                    <Typography className="mb-4 opacity-70">
+                        {t('Importing data will overwrite your current settings and restart the application.')}
+                    </Typography>
+                    <div>
+                        <input
+                            ref={importInputRef}
+                            type="file"
+                            accept=".json"
+                            onChange={onImport}
+                            style={{ display: 'none' }}
+                        />
+                        <Button
+                            variant="contained"
+                            onClick={() => {
+                                importInputRef.current?.click()
+                            }}
+                        >
+                            {t('Import')}
+                        </Button>
+                        {importTips && <p className="text-red-500 mt-2">{importTips}</p>}
+                    </div>
                 </Box>
             )}
         </Box>

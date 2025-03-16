@@ -8,10 +8,19 @@ import {
     Settings,
 } from '../../shared/types'
 import { ofetch } from 'ofetch'
-import { devLog } from '../../shared/utils/logger'
+import devLog from '../../shared/utils/logger'
 
 export const API_ORIGIN = 'https://api.ahaknow.com'
 
+/**
+ * 检查是否需要更新
+ * TODO 目前api测试正常，但更新下载的逻辑在程序里还没有打通
+ * @param version 当前版本
+ * @param os 操作系统
+ * @param config 配置
+ * @param settings 设置
+ * @returns 是否需要更新
+ */
 export async function checkNeedUpdate(version: string, os: string, config: Config, settings: Settings) {
     type Response = {
         need_update?: boolean
@@ -64,13 +73,38 @@ export async function listPersonas(lang: string) {
     }
 }
 
+/**
+ * 记录角色分享
+ * @param detail 角色详情
+ */
 export async function recordPersonaShare(detail: PersonaDetail) {
-    await ofetch(`${API_ORIGIN}/api/personas/share-record`, {
-        method: 'POST',
-        body: {
-            detail: detail,
-        },
-    })
+    try {
+        // 记录详细的分享内容，便于调试
+        devLog.info('分享角色详情:', JSON.stringify(detail, null, 2))
+        
+        // 添加请求超时设置
+        const response = await ofetch(`${API_ORIGIN}/api/personas/share-record`, {
+            method: 'POST',
+            body: {
+                detail: detail,
+            },
+            // 使用标准的 fetch 选项而不是 ofetch 特有的选项
+            signal: AbortSignal.timeout(10000), // 10秒超时
+        })
+        
+        devLog.info('分享角色成功，响应:', response)
+        return response
+    } catch (error) {
+        // 记录详细错误信息
+        devLog.error('分享角色失败:', error)
+        if (error instanceof Error) {
+            devLog.error('错误详情:', error.message)
+            if ('cause' in error) {
+                devLog.error('错误原因:', error.cause)
+            }
+        }
+        throw error // 重新抛出错误，让调用者知道发生了错误
+    }
 }
 
 export async function getRemoteConfig(config: keyof RemoteConfig) {

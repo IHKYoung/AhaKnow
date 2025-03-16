@@ -134,6 +134,7 @@
         "@mui/material": "^5.11.11",
         "@radix-ui/react-dialog": "^1.0.5",
         "@sentry/react": "^7.73.0",
+        "@sentry/webpack-plugin": "^3.2.2",
         "@testing-library/jest-dom": "^5.16.5",
         "@testing-library/react": "^13.4.0",
         "@testing-library/user-event": "^13.5.0",
@@ -243,7 +244,9 @@
                 }
             ],
             "signtoolOptions": {
-                "signingHashAlgorithms": ["sha256"],
+                "signingHashAlgorithms": [
+                    "sha256"
+                ],
                 "certificateFile": "./scripts/AhaKnow.pfx",
                 "certificatePassword": "ahaknow666"
             },

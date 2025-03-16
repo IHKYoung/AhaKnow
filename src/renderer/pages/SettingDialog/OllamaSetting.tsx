@@ -7,6 +7,7 @@ import Ollama from '@/packages/models/ollama'
 import platform from '@/packages/platform'
 import { useAtomValue } from 'jotai'
 import { languageAtom } from '@/stores/atoms'
+import devLog from '../../../shared/utils/logger'
 
 export function OllamaHostInput(props: {
     ollamaHost: string
@@ -20,8 +21,8 @@ export function OllamaHostInput(props: {
             <TextFieldReset
                 label={t('api host')}
                 value={props.ollamaHost}
-                defaultValue='http://localhost:11434'
-                onValueChange={props.setOllamaHost}
+                resetValue='http://localhost:11434'
+                onChange={props.setOllamaHost}
                 fullWidth
                 className={props.className}
             />
@@ -53,36 +54,78 @@ export function OllamaModelSelect(props: {
 }) {
     const { t } = useTranslation()
     const [models, setModels] = useState<string[]>([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+
     useEffect(() => {
+        if (!props.ollamaHost) {
+            setLoading(false)
+            setError(t('Please enter a valid Ollama host address'))
+            return
+        }
+
+        setLoading(true)
+        setError(null)
+
         const model = new Ollama({
             ollamaHost: props.ollamaHost,
             ollamaModel: props.ollamaModel,
-            temperature: 0.5,
+            temperature: 0.5
         })
+
         model.listModels().then((models) => {
             setModels(models)
+            if (models.length > 0 && props.ollamaModel && !models.includes(props.ollamaModel)) {
+                props.setOlamaModel(models[0])
+            }
+            setLoading(false)
+        }).catch(err => {
+            devLog.error('Failed to fetch Ollama models:', err)
+            setError(t('Cannot connect to Ollama. Make sure the service is running at the specified address.'))
+            setLoading(false)
         })
-        if (props.ollamaModel && models.length > 0 && !models.includes(props.ollamaModel)) {
-            props.setOlamaModel(models[0])
-        }
-    }, [props.ollamaHost])
+    }, [props.ollamaHost, t])
+
     return (
-        <FormControl fullWidth variant="outlined" margin="dense" className={props.className}>
-            <InputLabel htmlFor="ollama-model-select">{t('model')}</InputLabel>
-            <Select
-                label={t('model')}
-                id="ollama-model-select"
-                value={props.ollamaModel}
-                onChange={(e) =>
-                    props.setOlamaModel(e.target.value)
-                }
-            >
-                {models.map((model) => (
-                    <MenuItem key={model} value={model}>
-                        {model}
-                    </MenuItem>
-                ))}
-            </Select>
-        </FormControl>
+        <div className={props.className}>
+            {error && (
+                <Alert severity="warning" className="mb-2">
+                    {error}
+                </Alert>
+            )}
+            <FormControl fullWidth variant="outlined" margin="dense">
+                <InputLabel htmlFor="ollama-model-select">{t('model')}</InputLabel>
+                <Select
+                    label={t('model')}
+                    id="ollama-model-select"
+                    value={props.ollamaModel || ''}
+                    onChange={(e) =>
+                        props.setOlamaModel(e.target.value)
+                    }
+                    disabled={loading || !!error}
+                >
+                    {loading && (
+                        <MenuItem value="">
+                            <em>{t('Loading...')}</em>
+                        </MenuItem>
+                    )}
+                    {!loading && error && (
+                        <MenuItem value="">
+                            <em>{t('No models available - Service not running')}</em>
+                        </MenuItem>
+                    )}
+                    {!loading && !error && models.length === 0 && (
+                        <MenuItem value="">
+                            <em>{t('No models found')}</em>
+                        </MenuItem>
+                    )}
+                    {models.map((model) => (
+                        <MenuItem key={model} value={model}>
+                            {model}
+                        </MenuItem>
+                    ))}
+                </Select>
+            </FormControl>
+        </div>
     )
 }

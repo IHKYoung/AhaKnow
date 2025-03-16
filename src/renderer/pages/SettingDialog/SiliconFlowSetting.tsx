@@ -39,6 +39,7 @@ export default function SiliconFlowSetting(props: ModelConfigProps) {
                         onChange={(siliconCloudModel, openaiCustomModel) =>
                             setSettingsEdit({ ...settingsEdit, siliconCloudModel, openaiCustomModel })
                         }
+                        apiKey={settingsEdit.siliconCloudKey}
                     />
 
                     <TemperatureSlider

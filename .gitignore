@@ -170,3 +170,6 @@ npm-debug.log.*
 dist
 
 electron-builder.env
+
+# Sentry Config File
+.env.sentry-build-plugin
