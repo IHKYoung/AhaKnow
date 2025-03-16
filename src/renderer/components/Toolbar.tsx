@@ -8,8 +8,8 @@ import StyledMenu from './StyledMenu'
 import { useState } from 'react'
 import { MenuItem, Tooltip } from '@mui/material'
 import CleaningServicesIcon from '@mui/icons-material/CleaningServices';
-import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
-import BookmarkIcon from '@mui/icons-material/Bookmark';
+import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
+import LightbulbIcon from '@mui/icons-material/Lightbulb';
 
 export default function Toolbar() {
     const { t } = useTranslation()
@@ -47,7 +47,7 @@ export default function Toolbar() {
                     onClick={toggleReferencePanel}
                     sx={{ mr: 1 }}
                 >
-                    {referencePanelOpen ? <BookmarkIcon /> : <BookmarkBorderIcon />}
+                    {referencePanelOpen ? <LightbulbIcon /> : <LightbulbOutlinedIcon />}
                 </IconButton>
             </Tooltip>
             

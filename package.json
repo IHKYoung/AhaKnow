@@ -3,7 +3,7 @@
     "productName": "com.ahaknow",
     "version": "0.0.1",
     "license": "GPL-3.0 license",
-    "description": "An Hub of AI Knowledge, Nurturing Original Wisdom.",
+    "description": "A Hub for AI Knowledge, Cultivating Original Insights.",
     "main": "./src/main/main.ts",
     "scripts": {
         "build": "concurrently \"npm run build:main\" \"npm run build:renderer\"",

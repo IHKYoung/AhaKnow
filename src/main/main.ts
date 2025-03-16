@@ -90,8 +90,10 @@ const createWindow = async () => {
 
     mainWindow = new BrowserWindow({
         show: false,
-        width: 1000,
-        height: 950,
+        width: 1280,
+        height: 720,
+        minWidth: 960,
+        minHeight: 540,
         icon: getAssetPath('icon.png'),
         webPreferences: {
             spellcheck: true,
