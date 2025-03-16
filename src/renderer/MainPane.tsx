@@ -3,11 +3,11 @@ import * as atoms from './stores/atoms'
 import { useAtom, useAtomValue } from 'jotai'
 import InputBox from './components/InputBox'
 import MessageList from './components/MessageList'
-import { drawerWidth } from './Sidebar'
+import { drawerWidth, collapsedDrawerWidth } from './Sidebar'
 import Header from './components/Header'
 import ReferencePanel from './components/ReferencePanel'
 
-// 引用面板宽度
+// 
 export const referencePanelWidth = 320
 
 interface Props {}
@@ -15,14 +15,19 @@ interface Props {}
 export default function MainPane(props: Props) {
     const currentSession = useAtomValue(atoms.currentSessionAtom)
     const [referencePanelOpen] = useAtom(atoms.referencePanelOpenAtom)
+    const [sidebarExpanded] = useAtom(atoms.sidebarExpandedAtom)
+
+    // 
+    const currentDrawerWidth = sidebarExpanded ? drawerWidth : collapsedDrawerWidth
 
     return (
         <Box
             className="h-full w-full"
             sx={{
                 flexGrow: 1,
-                marginLeft: `${drawerWidth}px`,
+                marginLeft: `${currentDrawerWidth}px`,
                 display: 'flex',
+                transition: 'margin-left 0.3s ease-in-out',
             }}
         >
             <div 

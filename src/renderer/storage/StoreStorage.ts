@@ -11,6 +11,7 @@ export enum StorageKey {
     RemoteConfig = 'remoteConfig',
     References = 'references',
     ReferencePanelOpen = 'reference-panel-open',
+    SidebarExpanded = 'sidebar-expanded',
 }
 
 export default class StoreStorage extends BaseStorage {

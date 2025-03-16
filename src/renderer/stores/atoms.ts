@@ -119,7 +119,7 @@ export const openSettingDialogAtom = atom<SettingWindowTab | null>(null)
 export const sessionCleanDialogAtom = atom<Session | null>(null)
 export const chatConfigDialogAtom = atom<Session | null>(null)
 
-// 引用面板相关状态
+// 右侧栏引用面板相关状态
 export interface ReferenceItem {
     id: string
     content: string
@@ -132,3 +132,6 @@ export interface ReferenceItem {
 
 export const referencesAtom = atomWithStorage<ReferenceItem[]>(StorageKey.References, [], storage)
 export const referencePanelOpenAtom = atomWithStorage<boolean>(StorageKey.ReferencePanelOpen, false, storage)
+
+// 左侧栏展开/收缩状态
+export const sidebarExpandedAtom = atomWithStorage<boolean>(StorageKey.SidebarExpanded, true, storage)

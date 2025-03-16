@@ -5,6 +5,7 @@ import { useAtomValue, useSetAtom } from 'jotai'
 import * as sessionActions from '../stores/sessionActions'
 import Toolbar from './Toolbar'
 import { cn } from '@/lib/utils'
+import { headerHeight } from '../Sidebar'
 
 interface Props { }
 
@@ -34,6 +35,9 @@ export default function Header(props: Props) {
                 borderBottomWidth: '1px',
                 borderBottomStyle: 'solid',
                 borderBottomColor: theme.palette.divider,
+                height: `${headerHeight}px`,
+                display: 'flex',
+                alignItems: 'center',
             }}
         >
             <div className={cn('w-full mx-auto flex flex-row')}>

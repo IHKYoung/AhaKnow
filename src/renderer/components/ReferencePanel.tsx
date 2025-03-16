@@ -22,6 +22,7 @@ import { ReferenceItem } from '../stores/atoms'
 import { v4 as uuidv4 } from 'uuid'
 import { currentSessionIdAtom } from '../stores/atoms'
 import { referencePanelWidth } from '../MainPane'
+import { headerHeight } from '../Sidebar'
 
 export default function ReferencePanel() {
     const { t } = useTranslation()
@@ -149,14 +150,17 @@ export default function ReferencePanel() {
                     padding: '8px 16px',
                     borderBottom: '1px solid',
                     borderColor: 'divider',
+                    height: `${headerHeight}px`, // 修改标题区域高度
                 }}
             >
                 <Typography variant="subtitle1">{t('Deep Chat')}</Typography>
                 <Box>
                     <Tooltip title={t('Clear Deep Chat')}>
-                        <IconButton size="small" onClick={handleClearAll} disabled={references.length === 0}>
-                            <DeleteIcon fontSize="small" />
-                        </IconButton>
+                        <span>
+                            <IconButton size="small" onClick={handleClearAll} disabled={references.length === 0}>
+                                <DeleteIcon fontSize="small" />
+                            </IconButton>
+                        </span>
                     </Tooltip>
                     <Tooltip title={t('Close Deep Chat')}>
                         <IconButton size="small" onClick={() => setIsOpen(false)}>
