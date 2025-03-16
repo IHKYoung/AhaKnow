@@ -15,6 +15,7 @@ import EditIcon from '@mui/icons-material/Edit'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 import LaunchIcon from '@mui/icons-material/Launch'
+import TipsAndUpdatesOutlinedIcon from '@mui/icons-material/TipsAndUpdatesOutlined'
 import { useTranslation } from 'react-i18next'
 import { useAtom, useSetAtom } from 'jotai'
 import * as atoms from '../stores/atoms'
@@ -132,7 +133,7 @@ export default function ReferencePanel() {
     return (
         <Box
             sx={{
-                width: `${referencePanelWidth}px`,
+                width: `${referencePanelWidth}rem`,
                 height: '100%',
                 bgcolor: 'background.paper',
                 borderLeft: '1px solid',
@@ -147,13 +148,17 @@ export default function ReferencePanel() {
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    padding: '8px 16px',
+                    padding: '12px 16px',
                     borderBottom: '1px solid',
                     borderColor: 'divider',
-                    height: `${headerHeight}px`, // 修改标题区域高度
+                    height: `${headerHeight}rem`,
+                    boxSizing: 'border-box',  // 确保边框包含在高度内
                 }}
             >
-                <Typography variant="subtitle1">{t('Deep Chat')}</Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                    <TipsAndUpdatesOutlinedIcon sx={{ mr: 1, fontSize: '1.2rem' }} />
+                    <Typography variant="subtitle1">{t('Deep Chat')}</Typography>
+                </Box>
                 <Box>
                     <Tooltip title={t('Clear Deep Chat')}>
                         <span>

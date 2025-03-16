@@ -7,8 +7,8 @@ import { drawerWidth, collapsedDrawerWidth } from './Sidebar'
 import Header from './components/Header'
 import ReferencePanel from './components/ReferencePanel'
 
-// 
-export const referencePanelWidth = 320
+// 参考面板宽度 rem
+export const referencePanelWidth = 20
 
 interface Props {}
 
@@ -25,7 +25,7 @@ export default function MainPane(props: Props) {
             className="h-full w-full"
             sx={{
                 flexGrow: 1,
-                marginLeft: `${currentDrawerWidth}px`,
+                marginLeft: `${currentDrawerWidth}rem`,
                 display: 'flex',
                 transition: 'margin-left 0.3s ease-in-out',
             }}
@@ -33,7 +33,7 @@ export default function MainPane(props: Props) {
             <div 
                 className="flex flex-col h-full flex-grow"
                 style={{
-                    width: referencePanelOpen ? `calc(100% - ${referencePanelWidth}px)` : '100%',
+                    width: referencePanelOpen ? `calc(100% - ${referencePanelWidth}rem)` : '100%',
                     transition: 'width 0.3s ease-in-out'
                 }}
             >

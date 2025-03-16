@@ -28,12 +28,12 @@ import * as atoms from './stores/atoms'
 import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate'
 import { trackingEvent } from './packages/event'
 
-// 
-export const drawerWidth = 240
-// 
-export const collapsedDrawerWidth = 60
-// 
-export const headerHeight = 64
+// 完全展开时的宽度 rem
+export const drawerWidth = 15
+// 收缩时的宽度 rem
+export const collapsedDrawerWidth = 3.75
+// 标题区域高度 rem
+export const headerHeight = 3
 
 interface Props {
     openPersonaWindow(): void
@@ -62,7 +62,7 @@ export default function Sidebar(props: Props) {
             className="fixed top-0 left-0 h-full z-50"
             style={{
                 boxSizing: 'border-box',
-                width: sidebarExpanded ? drawerWidth : collapsedDrawerWidth,
+                width: sidebarExpanded ? `${drawerWidth}rem` : `${collapsedDrawerWidth}rem`,
                 borderRightWidth: '1px',
                 borderRightStyle: 'solid',
                 borderRightColor: theme.palette.divider,
@@ -79,7 +79,7 @@ export default function Sidebar(props: Props) {
                     <Box 
                         className="flex justify-between items-center px-2"
                         sx={{ 
-                            height: `${headerHeight}px`,
+                            height: `${headerHeight}rem`,
                             mb: 1
                         }}
                     >
@@ -123,7 +123,7 @@ export default function Sidebar(props: Props) {
                     <Divider variant="fullWidth" sx={{ mt: 'auto' }} />
 
                     {sidebarExpanded ? (
-                        <MenuList sx={{ marginBottom: '20px' }}>
+                        <MenuList sx={{ marginBottom: '10px' }}>
                             <MenuItem onClick={handleCreateNewSession} sx={{ padding: '0.2rem 0.1rem', margin: '0.1rem' }}>
                                 <ListItemIcon>
                                     <IconButton>

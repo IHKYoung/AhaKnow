@@ -35,7 +35,7 @@ export default function Header(props: Props) {
                 borderBottomWidth: '1px',
                 borderBottomStyle: 'solid',
                 borderBottomColor: theme.palette.divider,
-                height: `${headerHeight}px`,
+                height: `${headerHeight}rem`,
                 display: 'flex',
                 alignItems: 'center',
             }}
