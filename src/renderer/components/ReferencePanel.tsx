@@ -136,8 +136,7 @@ export default function ReferencePanel() {
                 width: `${referencePanelWidth}rem`,
                 height: '100%',
                 bgcolor: 'background.paper',
-                borderLeft: '1px solid',
-                borderColor: 'divider',
+                boxShadow: '-4px 0 10px -3px rgba(0, 0, 0, 0.05)',
                 display: 'flex',
                 flexDirection: 'column',
                 zIndex: 1000,
@@ -149,10 +148,13 @@ export default function ReferencePanel() {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     padding: '12px 16px',
-                    borderBottom: '1px solid',
-                    borderColor: 'divider',
+                    borderBottom: '1px solid rgba(0, 0, 0, 0.06)',
                     height: `${headerHeight}rem`,
                     boxSizing: 'border-box',  // 确保边框包含在高度内
+                    backgroundColor: 'background.paper',
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.02)',
+                    position: 'relative',
+                    zIndex: 10,
                 }}
             >
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>

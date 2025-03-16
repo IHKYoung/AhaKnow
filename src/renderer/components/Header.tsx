@@ -32,12 +32,14 @@ export default function Header(props: Props) {
         <div
             className="pt-3 pb-2 px-4"
             style={{
-                borderBottomWidth: '1px',
-                borderBottomStyle: 'solid',
-                borderBottomColor: theme.palette.divider,
                 height: `${headerHeight}rem`,
                 display: 'flex',
                 alignItems: 'center',
+                borderBottom: '1px solid rgba(0, 0, 0, 0.06)',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.02)',
+                backgroundColor: theme.palette.background.paper,
+                position: 'relative',
+                zIndex: 10,
             }}
         >
             <div className={cn('w-full mx-auto flex flex-row')}>

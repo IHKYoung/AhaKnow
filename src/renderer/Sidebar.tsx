@@ -65,8 +65,10 @@ export default function Sidebar(props: Props) {
                 width: sidebarExpanded ? `${drawerWidth}rem` : `${collapsedDrawerWidth}rem`,
                 borderRightWidth: '1px',
                 borderRightStyle: 'solid',
-                borderRightColor: theme.palette.divider,
+                borderRightColor: 'rgba(0, 0, 0, 0.06)',
+                backgroundColor: theme.palette.background.paper,
                 transition: 'width 0.3s ease-in-out',
+                boxShadow: '0 0 10px rgba(0, 0, 0, 0.03)',
             }}
         >
             <div className="ToolBar h-full">
@@ -110,9 +112,10 @@ export default function Sidebar(props: Props) {
                         )}
                     </Box>
 
-                    {sidebarExpanded ? (
+                    {sidebarExpanded && (
                         <SessionList sessionListRef={sessionListRef} />
-                    ) : (
+                    )}
+                    {!sidebarExpanded && (
                         <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
                             <IconButton onClick={handleCreateNewSession}>
                                 <AddIcon />
@@ -120,90 +123,98 @@ export default function Sidebar(props: Props) {
                         </Box>
                     )}
 
-                    <Divider variant="fullWidth" sx={{ mt: 'auto' }} />
+                    {/* 使用阴影容器作为分割线 */}
+                    <Box 
+                        sx={{ 
+                            mt: 'auto',
+                            pt: 2,
+                            boxShadow: 'inset 0 1px 0 rgba(0, 0, 0, 0.03)',
+                            backgroundColor: theme.palette.background.paper,
+                        }}
+                    >
+                        {sidebarExpanded ? (
+                            <MenuList sx={{ marginBottom: '8px' }}>
+                                <MenuItem onClick={handleCreateNewSession} sx={{ padding: '0.2rem 0.1rem', margin: '0.1rem' }}>
+                                    <ListItemIcon>
+                                        <IconButton>
+                                            <AddIcon fontSize="small" />
+                                        </IconButton>
+                                    </ListItemIcon>
+                                    <ListItemText>{t('New Chat')}</ListItemText>
+                                    <Typography variant="body2" color="text.secondary">
+                                        {/* ⌘N */}
+                                    </Typography>
+                                </MenuItem>
 
-                    {sidebarExpanded ? (
-                        <MenuList sx={{ marginBottom: '10px' }}>
-                            <MenuItem onClick={handleCreateNewSession} sx={{ padding: '0.2rem 0.1rem', margin: '0.1rem' }}>
-                                <ListItemIcon>
-                                    <IconButton>
-                                        <AddIcon fontSize="small" />
-                                    </IconButton>
-                                </ListItemIcon>
-                                <ListItemText>{t('New Chat')}</ListItemText>
-                                <Typography variant="body2" color="text.secondary">
-                                    {/* ⌘N */}
-                                </Typography>
-                            </MenuItem>
+                                <MenuItem onClick={props.openPersonaWindow} sx={{ padding: '0.2rem 0.1rem', margin: '0.1rem' }}>
+                                    <ListItemIcon>
+                                        <IconButton>
+                                            <SmartToyIcon fontSize="small" />
+                                        </IconButton>
+                                    </ListItemIcon>
+                                    <ListItemText>
+                                        <Typography>{t('My Personas')}</Typography>
+                                    </ListItemText>
+                                </MenuItem>
 
-                            <MenuItem onClick={props.openPersonaWindow} sx={{ padding: '0.2rem 0.1rem', margin: '0.1rem' }}>
-                                <ListItemIcon>
-                                    <IconButton>
-                                        <SmartToyIcon fontSize="small" />
-                                    </IconButton>
-                                </ListItemIcon>
-                                <ListItemText>
-                                    <Typography>{t('My Personas')}</Typography>
-                                </ListItemText>
-                            </MenuItem>
+                                <MenuItem
+                                    onClick={() => {
+                                        props.setOpenSettingWindow('ai')
+                                    }}
+                                    sx={{ padding: '0.2rem 0.1rem', margin: '0.1rem' }}
+                                >
+                                    <ListItemIcon>
+                                        <IconButton>
+                                            <SettingsIcon fontSize="small" />
+                                        </IconButton>
+                                    </ListItemIcon>
+                                    <ListItemText>{t('Settings')}</ListItemText>
+                                    <Typography variant="body2" color="text.secondary">
+                                        {/* ⌘N */}
+                                    </Typography>
+                                </MenuItem>
 
-                            <MenuItem
-                                onClick={() => {
-                                    props.setOpenSettingWindow('ai')
-                                }}
-                                sx={{ padding: '0.2rem 0.1rem', margin: '0.1rem' }}
-                            >
-                                <ListItemIcon>
-                                    <IconButton>
-                                        <SettingsIcon fontSize="small" />
-                                    </IconButton>
-                                </ListItemIcon>
-                                <ListItemText>{t('Settings')}</ListItemText>
-                                <Typography variant="body2" color="text.secondary">
-                                    {/* ⌘N */}
-                                </Typography>
-                            </MenuItem>
-
-                            <MenuItem onClick={props.openAboutWindow} sx={{ padding: '0.2rem 0.1rem', margin: '0.1rem' }}>
-                                <ListItemIcon>
-                                    <IconButton>
-                                        <InfoOutlinedIcon fontSize="small" />
-                                    </IconButton>
-                                </ListItemIcon>
-                                <ListItemText>
+                                <MenuItem onClick={props.openAboutWindow} sx={{ padding: '0.2rem 0.1rem', margin: '0.1rem' }}>
+                                    <ListItemIcon>
+                                        <IconButton>
+                                            <InfoOutlinedIcon fontSize="small" />
+                                        </IconButton>
+                                    </ListItemIcon>
+                                    <ListItemText>
+                                        <Badge
+                                            color="primary"
+                                            variant="dot"
+                                            invisible={!versionHook.needCheckUpdate}
+                                            sx={{ paddingRight: '8px' }}
+                                        >
+                                            <Typography sx={{ opacity: 0.5 }}>
+                                                {t('About')}
+                                                {/\d/.test(versionHook.version) ? `(${versionHook.version})` : ''}
+                                            </Typography>
+                                        </Badge>
+                                    </ListItemText>
+                                </MenuItem>
+                            </MenuList>
+                        ) : (
+                            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 2, gap: 2 }}>
+                                <IconButton onClick={props.openPersonaWindow}>
+                                    <SmartToyIcon />
+                                </IconButton>
+                                <IconButton onClick={() => props.setOpenSettingWindow('ai')}>
+                                    <SettingsIcon />
+                                </IconButton>
+                                <IconButton onClick={props.openAboutWindow}>
                                     <Badge
                                         color="primary"
                                         variant="dot"
                                         invisible={!versionHook.needCheckUpdate}
-                                        sx={{ paddingRight: '8px' }}
                                     >
-                                        <Typography sx={{ opacity: 0.5 }}>
-                                            {t('About')}
-                                            {/\d/.test(versionHook.version) ? `(${versionHook.version})` : ''}
-                                        </Typography>
+                                        <InfoOutlinedIcon />
                                     </Badge>
-                                </ListItemText>
-                            </MenuItem>
-                        </MenuList>
-                    ) : (
-                        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 2, gap: 2 }}>
-                            <IconButton onClick={props.openPersonaWindow}>
-                                <SmartToyIcon />
-                            </IconButton>
-                            <IconButton onClick={() => props.setOpenSettingWindow('ai')}>
-                                <SettingsIcon />
-                            </IconButton>
-                            <IconButton onClick={props.openAboutWindow}>
-                                <Badge
-                                    color="primary"
-                                    variant="dot"
-                                    invisible={!versionHook.needCheckUpdate}
-                                >
-                                    <InfoOutlinedIcon />
-                                </Badge>
-                            </IconButton>
-                        </Box>
-                    )}
+                                </IconButton>
+                            </Box>
+                        )}
+                    </Box>
                 </Stack>
             </div>
         </div>

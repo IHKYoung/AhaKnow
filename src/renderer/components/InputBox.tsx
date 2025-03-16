@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Typography, useTheme } from '@mui/material'
+import { Typography, useTheme, Box } from '@mui/material'
 import { SessionType, createMessage } from '../../shared/types'
 import { useTranslation } from 'react-i18next'
 import * as atoms from '../stores/atoms'
@@ -71,11 +71,15 @@ export default function InputBox(props: Props) {
     const [easterEgg, setEasterEgg] = useState(false)
 
     return (
-        <div className='pl-2 pr-4'
-            style={{
-                borderTopWidth: '1px',
-                borderTopStyle: 'solid',
-                borderTopColor: theme.palette.divider,
+        <Box
+            className="w-full"
+            sx={{
+                padding: '16px',
+                backgroundColor: theme.palette.background.paper,
+                boxShadow: '0 -4px 6px -1px rgba(0, 0, 0, 0.05)',
+                position: 'relative',
+                zIndex: 10,
+                marginTop: '2px',
             }}
         >
             <div className={cn('w-full mx-auto flex flex-col')}>
@@ -142,6 +146,6 @@ export default function InputBox(props: Props) {
                     </div>
                 </div>
             </div>
-        </div>
+        </Box>
     )
 }
