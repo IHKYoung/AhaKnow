@@ -22,7 +22,7 @@ export default function MessageErrTips(props: { msg: Message }) {
     if (msg.error.startsWith('API Error')) {
         tips.push(
             <Trans
-                i18nKey="api error tips"
+                i18nKey="API Error Tips"
                 values={{
                     aiProvider: msg.aiProvider ? aiProviderNameHash[msg.aiProvider] : 'AI Provider',
                 }}
@@ -37,7 +37,7 @@ export default function MessageErrTips(props: { msg: Message }) {
     } else if (msg.error.startsWith('Network Error')) {
         tips.push(
             <Trans
-                i18nKey="network error tips"
+                i18nKey="Network Error Tips"
                 values={{
                     host: msg.errorExtra?.['host'] || 'AI Provider',
                 }}
@@ -45,12 +45,12 @@ export default function MessageErrTips(props: { msg: Message }) {
         )
         const proxy = settingActions.getProxy()
         if (proxy) {
-            tips.push(<Trans i18nKey="network proxy error tips" values={{ proxy }} />)
+            tips.push(<Trans i18nKey="Network Proxy Error Tips" values={{ proxy }} />)
         }
     } else if (msg.errorCode === 10003) {
         tips.push(
             <Trans
-                i18nKey="ai provider no implemented paint tips"
+                i18nKey="AI Provider No Implemented Paint Tips"
                 values={{
                     aiProvider: msg.aiProvider ? aiProviderNameHash[msg.aiProvider] : 'AI Provider',
                 }}
@@ -86,7 +86,7 @@ export default function MessageErrTips(props: { msg: Message }) {
     } else {
         tips.push(
             <Trans
-                i18nKey="unknown error tips"
+                i18nKey="Unknown Error Tips"
                 components={[
                     <a
                         href={`https://ahaknow.com/redirect_app/faqs/${settingActions.getLanguage()}`}

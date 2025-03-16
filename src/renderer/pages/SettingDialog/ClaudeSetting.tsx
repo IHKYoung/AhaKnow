@@ -21,7 +21,7 @@ export default function ClaudeSetting(props: ModelConfigProps) {
     return (
         <Box>
             <PasswordTextField
-                label={t('api key')}
+                label={t('Api Key')}
                 value={settingsEdit.claudeApiKey}
                 setValue={(value) => {
                     setSettingsEdit({ ...settingsEdit, claudeApiKey: value })
@@ -29,7 +29,7 @@ export default function ClaudeSetting(props: ModelConfigProps) {
             />
             <TextFieldReset
                 margin="dense"
-                label={t('api host')}
+                label={t('API Host')}
                 type="text"
                 fullWidth
                 variant="outlined"
@@ -45,7 +45,7 @@ export default function ClaudeSetting(props: ModelConfigProps) {
                 }}
             />
             <SimpleSelect
-                label={t('model')}
+                label={t('Model')}
                 value={settingsEdit.claudeModel}
                 options={claudeModels.map((model) => ({
                     value: model,
@@ -56,7 +56,7 @@ export default function ClaudeSetting(props: ModelConfigProps) {
             <Accordion>
                 <AccordionSummary aria-controls="panel1a-content">
                     <Typography>
-                        {t('model')} & {t('token')}{' '}
+                        {t('Model')} & {t('Token')}{' '}
                     </Typography>
                 </AccordionSummary>
                 <AccordionDetails>

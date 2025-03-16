@@ -27,18 +27,18 @@ export default function CleanWindow(props: Props) {
     }
     return (
         <Dialog open={!!sessionClean} onClose={close}>
-            <DialogTitle>{t('clean')}</DialogTitle>
+            <DialogTitle>{t('Clean')}</DialogTitle>
             <DialogContent>
                 <DialogContentText>
-                    {t('delete confirmation', {
+                    {t('Delete Confirmation', {
                         sessionName: '"' + sessionClean?.name + '"',
                     })}
                 </DialogContentText>
             </DialogContent>
             <DialogActions>
-                <Button onClick={close}>{t('cancel')}</Button>
+                <Button onClick={close}>{t('Cancel')}</Button>
                 <Button onClick={clean} color="error">
-                    {t('clean it up')}
+                    {t('Clean It Up')}
                 </Button>
             </DialogActions>
         </Dialog>

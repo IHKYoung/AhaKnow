@@ -19,7 +19,7 @@ export function OllamaHostInput(props: {
     return (
         <>
             <TextFieldReset
-                label={t('api host')}
+                label={t('API Host')}
                 value={props.ollamaHost}
                 resetValue='http://localhost:11434'
                 onChange={props.setOllamaHost}
@@ -94,9 +94,9 @@ export function OllamaModelSelect(props: {
                 </Alert>
             )}
             <FormControl fullWidth variant="outlined" margin="dense">
-                <InputLabel htmlFor="ollama-model-select">{t('model')}</InputLabel>
+                <InputLabel htmlFor="ollama-model-select">{t('Model')}</InputLabel>
                 <Select
-                    label={t('model')}
+                    label={t('Model')}
                     id="ollama-model-select"
                     value={props.ollamaModel || ''}
                     onChange={(e) =>

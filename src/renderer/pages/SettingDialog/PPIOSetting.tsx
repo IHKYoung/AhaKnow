@@ -19,7 +19,7 @@ export default function PPIOSetting(props: ModelConfigProps) {
     return (
         <Box>
             <PasswordTextField
-                label={t('api key')}
+                label={t('Api Key')}
                 value={settingsEdit.ppioKey}
                 setValue={(value) => {
                     setSettingsEdit({ ...settingsEdit, ppioKey: value })
@@ -29,7 +29,7 @@ export default function PPIOSetting(props: ModelConfigProps) {
             <Accordion>
                 <AccordionSummary aria-controls="panel1a-content">
                     <Typography>
-                        {t('model')} & {t('token')}{' '}
+                        {t('Model')} & {t('Token')}{' '}
                     </Typography>
                 </AccordionSummary>
                 <AccordionDetails>

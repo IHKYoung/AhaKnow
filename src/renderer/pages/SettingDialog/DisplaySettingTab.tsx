@@ -18,7 +18,7 @@ export default function DisplaySettingTab(props: {
                 label={(
                     <span className="inline-flex items-center justify-center">
                         <TranslateIcon fontSize="small" />
-                        {t('language')}
+                        {t('Language')}
                     </span>
                 )}
                 value={settingsEdit.language}
@@ -32,7 +32,7 @@ export default function DisplaySettingTab(props: {
                 options={[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22].map((size) => ({ value: size, label: size }))}
             />
             <SimpleSelect
-                label={t('theme')}
+                label={t('Theme')}
                 value={settingsEdit.theme}
                 onChange={(theme) => changeModeWithPreview(theme)}
                 options={[
@@ -44,7 +44,7 @@ export default function DisplaySettingTab(props: {
             <FormGroup>
                 <FormControlLabel
                     control={<Switch />}
-                    label={t('show message word count')}
+                    label={t('Show Message Word Count')}
                     checked={settingsEdit.showWordCount}
                     onChange={(e, checked) =>
                         setSettingsEdit({
@@ -55,7 +55,7 @@ export default function DisplaySettingTab(props: {
                 />
                 <FormControlLabel
                     control={<Switch />}
-                    label={t('show message token count')}
+                    label={t('Show Message Token Count')}
                     checked={settingsEdit.showTokenCount}
                     onChange={(e, checked) =>
                         setSettingsEdit({
@@ -66,7 +66,7 @@ export default function DisplaySettingTab(props: {
                 />
                 <FormControlLabel
                     control={<Switch />}
-                    label={t('show message token usage')}
+                    label={t('Show Message Token Usage')}
                     checked={settingsEdit.showTokenUsed}
                     onChange={(e, checked) =>
                         setSettingsEdit({
@@ -77,7 +77,7 @@ export default function DisplaySettingTab(props: {
                 />
                 <FormControlLabel
                     control={<Switch />}
-                    label={t('show model name')}
+                    label={t('Show Model Name')}
                     checked={settingsEdit.showModelName}
                     onChange={(e, checked) =>
                         setSettingsEdit({
@@ -88,7 +88,7 @@ export default function DisplaySettingTab(props: {
                 />
                 <FormControlLabel
                     control={<Switch />}
-                    label={t('show message timestamp')}
+                    label={t('Show Message Timestamp')}
                     checked={settingsEdit.showMessageTimestamp}
                     onChange={(e, checked) =>
                         setSettingsEdit({

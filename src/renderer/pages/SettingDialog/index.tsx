@@ -66,7 +66,7 @@ export default function SettingWindow(props: Props) {
 
     return (
         <Dialog open={props.open} onClose={onCancel} fullWidth>
-            <DialogTitle>{t('settings')}</DialogTitle>
+            <DialogTitle>{t('Settings')}</DialogTitle>
             <DialogContent>
                 <Box
                     sx={{
@@ -87,7 +87,7 @@ export default function SettingWindow(props: Props) {
                             label={
                                 <span className="inline-flex justify-center items-center">
                                     <SmartToyOutlinedIcon fontSize="small" style={{ marginRight: 5 }} />
-                                    <span>{t('model')}</span>
+                                    <span>{t('Model')}</span>
                                 </span>
                             }
                         />
@@ -96,7 +96,7 @@ export default function SettingWindow(props: Props) {
                             label={
                                 <span className="inline-flex justify-center items-center">
                                     <SettingsBrightnessIcon fontSize="small" style={{ marginRight: 5 }} />
-                                    <span>{t('display')}</span>
+                                    <span>{t('Display')}</span>
                                 </span>
                             }
                         />
@@ -105,7 +105,7 @@ export default function SettingWindow(props: Props) {
                             label={
                                 <span className="inline-flex justify-center items-center">
                                     <ChatOutlinedIcon fontSize="small" style={{ marginRight: 5 }} />
-                                    <span>{t('chat')}</span>
+                                    <span>{t('Chat')}</span>
                                 </span>
                             }
                         />
@@ -114,11 +114,11 @@ export default function SettingWindow(props: Props) {
                             label={
                                 <span className="inline-flex justify-center items-center">
                                     <SettingsIcon fontSize="small" style={{ marginRight: 5 }} />
-                                    <span>{t('advanced')}</span>
+                                    <span>{t('Advanced')}</span>
                                 </span>
                             }
                         />
-                        {/* <Tab label={t('premium')} value='premium' /> */}
+                        {/* <Tab label={t('Premium')} value='premium' /> */}
                     </Tabs>
                 </Box>
 
@@ -161,8 +161,8 @@ export default function SettingWindow(props: Props) {
                 )}
             </DialogContent>
             <DialogActions>
-                <Button onClick={onCancel}>{t('cancel')}</Button>
-                <Button onClick={onSave}>{t('save')}</Button>
+                <Button onClick={onCancel}>{t('Cancel')}</Button>
+                <Button onClick={onSave}>{t('Save')}</Button>
             </DialogActions>
         </Dialog>
     )

@@ -14,9 +14,9 @@ export default function OpenAIModelSelect(props: Props) {
     const { t } = useTranslation()
     return (
         <FormControl fullWidth variant="outlined" margin="dense" className={props.className}>
-            <InputLabel htmlFor="model-select">{t('model')}</InputLabel>
+            <InputLabel htmlFor="model-select">{t('Model')}</InputLabel>
             <Select
-                label={t('model')}
+                label={t('Model')}
                 id="model-select"
                 value={props.model}
                 onChange={(e) => props.onChange(e.target.value as ModelSettings['model'], props.openaiCustomModel)}

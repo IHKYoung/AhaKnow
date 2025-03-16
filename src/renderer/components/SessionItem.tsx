@@ -84,7 +84,7 @@ function _SessionItem(props: Props) {
                     disableRipple
                 >
                     <EditIcon fontSize="small" />
-                    {t('edit')}
+                    {t('Edit')}
                 </MenuItem>
 
                 <MenuItem
@@ -96,7 +96,7 @@ function _SessionItem(props: Props) {
                     disableRipple
                 >
                     <CopyIcon fontSize="small" />
-                    {t('copy')}
+                    {t('Copy')}
                 </MenuItem>
 
                 <MenuItem
@@ -114,7 +114,7 @@ function _SessionItem(props: Props) {
                     }}
                 >
                     <DeleteIcon fontSize="small" />
-                    {t('delete')}
+                    {t('Delete')}
                 </MenuItem>
             </StyledMenu>
         </>

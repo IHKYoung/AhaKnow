@@ -61,14 +61,14 @@ export default function ReferencePanel() {
                     borderColor: 'divider',
                 }}
             >
-                <Typography variant="subtitle1">{t('引用区域')}</Typography>
+                <Typography variant="subtitle1">{t('Deep Chat')}</Typography>
                 <Box>
-                    <Tooltip title={t('清空所有引用')}>
+                    <Tooltip title={t('Clear Deep Chat')}>
                         <IconButton size="small" onClick={handleClearAll} disabled={references.length === 0}>
                             <DeleteIcon fontSize="small" />
                         </IconButton>
                     </Tooltip>
-                    <Tooltip title={t('关闭引用区域')}>
+                    <Tooltip title={t('Close Deep Chat')}>
                         <IconButton size="small" onClick={() => setIsOpen(false)}>
                             <CloseIcon fontSize="small" />
                         </IconButton>
@@ -85,7 +85,7 @@ export default function ReferencePanel() {
             >
                 {references.length === 0 ? (
                     <Typography variant="body2" sx={{ padding: '16px', textAlign: 'center', color: 'text.secondary' }}>
-                        {t('选择文本并右键点击添加到引用区域')}
+                        {t('Select Text and Right Click to Add to Deep Chat')}
                     </Typography>
                 ) : (
                     references.map((ref) => (

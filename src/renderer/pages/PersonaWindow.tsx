@@ -203,7 +203,7 @@ export default function PersonaWindow(props: Props) {
                 </div>
             </DialogContent>
             <DialogActions>
-                <Button onClick={props.close}>{t('close')}</Button>
+                <Button onClick={props.close}>{t('Close')}</Button>
             </DialogActions>
         </Dialog>
     )
@@ -316,12 +316,12 @@ function MiniItem(props: MiniItemProps) {
                             {props.detail.starred ? (
                                 <>
                                     <StarOutlineIcon fontSize="small" />
-                                    {t('unstar')}
+                                    {t('Unstar')}
                                 </>
                             ) : (
                                 <>
                                     <StarIcon fontSize="small" />
-                                    {t('star')}
+                                    {t('Star')}
                                 </>
                             )}
                         </MenuItem>
@@ -335,7 +335,7 @@ function MiniItem(props: MiniItemProps) {
                             disableRipple
                         >
                             <EditIcon />
-                            {t('edit')}
+                            {t('Edit')}
                         </MenuItem>
 
                         <Divider sx={{ my: 0.5 }} />
@@ -355,7 +355,7 @@ function MiniItem(props: MiniItemProps) {
                             }}
                         >
                             <DeleteForeverIcon />
-                            {t('delete')}
+                            {t('Delete')}
                         </MenuItem>
                     </StyledMenu>
                 </>
@@ -424,14 +424,14 @@ function PersonaForm(props: PersonaFormProps) {
         if (personaEdit.name.length === 0) {
             setHelperTexts({
                 ...helperTexts,
-                name: <p style={{ color: 'red' }}>{t('cannot be empty')}</p>,
+                name: <p style={{ color: 'red' }}>{t('Cannot be Empty')}</p>,
             })
             return
         }
         if (personaEdit.prompt.length === 0) {
             setHelperTexts({
                 ...helperTexts,
-                prompt: <p style={{ color: 'red' }}>{t('cannot be empty')}</p>,
+                prompt: <p style={{ color: 'red' }}>{t('Cannot be Empty')}</p>,
             })
             return
         }
@@ -463,7 +463,7 @@ function PersonaForm(props: PersonaFormProps) {
                 label={t('Persona Name')}
                 fullWidth
                 variant="outlined"
-                placeholder={t('My Assistant') as any}
+                placeholder={t('My Personas') as any}
                 value={personaEdit.name}
                 onChange={inputHandler('name')}
                 helperText={helperTexts['name']}
@@ -501,10 +501,10 @@ function PersonaForm(props: PersonaFormProps) {
                 </FormGroup>
                 <ButtonGroup>
                     <Button variant="outlined" onClick={() => props.close()}>
-                        {t('cancel')}
+                        {t('Cancel')}
                     </Button>
                     <Button variant="contained" onClick={save}>
-                        {t('save')}
+                        {t('Save')}
                     </Button>
                 </ButtonGroup>
             </Box>

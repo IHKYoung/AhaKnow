@@ -20,7 +20,7 @@ export default function OpenAISetting(props: ModelConfigProps) {
     return (
         <Box>
             <PasswordTextField
-                label={t('api key')}
+                label={t('Api Key')}
                 value={settingsEdit.openaiKey}
                 setValue={(value) => {
                     setSettingsEdit({ ...settingsEdit, openaiKey: value })
@@ -30,7 +30,7 @@ export default function OpenAISetting(props: ModelConfigProps) {
             <>
                 <TextFieldReset
                     margin="dense"
-                    label={t('api host')}
+                    label={t('API Host')}
                     type="text"
                     fullWidth
                     variant="outlined"
@@ -49,7 +49,7 @@ export default function OpenAISetting(props: ModelConfigProps) {
             <Accordion>
                 <AccordionSummary aria-controls="panel1a-content">
                     <Typography>
-                        {t('model')} & {t('token')}{' '}
+                        {t('Model')} & {t('Token')}{' '}
                     </Typography>
                 </AccordionSummary>
                 <AccordionDetails>

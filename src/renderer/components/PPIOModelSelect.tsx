@@ -68,9 +68,9 @@ export default function PPIOModelSelect(props: Props) {
                 </Alert>
             )}
             <FormControl fullWidth variant="outlined" margin="dense">
-                <InputLabel htmlFor="model-select">{t('model')}</InputLabel>
+                <InputLabel htmlFor="model-select">{t('Model')}</InputLabel>
                 <Select
-                    label={t('model')}
+                    label={t('Model')}
                     id="model-select"
                     value={models.includes(currentModel) ? currentModel : ''}
                     onChange={(e) => {

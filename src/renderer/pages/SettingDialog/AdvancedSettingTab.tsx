@@ -139,7 +139,7 @@ function ExportAndImport(props: { onCancel: () => void }) {
         platform.exporter.exportTextFile(`AhaKnow-exported-data-${dateStr}.json`, JSON.stringify(data))
     }
     const onImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        const errTip = t('Import failed, unsupported data format')
+        const errTip = t('Import Failed, Unsupported Data Format')
         const file = e.target.files?.[0]
         if (!file) {
             return

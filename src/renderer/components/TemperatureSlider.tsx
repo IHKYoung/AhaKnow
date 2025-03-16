@@ -45,7 +45,7 @@ export default function TemperatureSlider(props: Props) {
     return (
         <Box sx={{ margin: '10px' }} className={props.className}>
             <Box>
-                <Typography gutterBottom>{t('temperature')}</Typography>
+                <Typography gutterBottom>{t('Temperature')}</Typography>
             </Box>
             <Box
                 sx={{
@@ -70,7 +70,7 @@ export default function TemperatureSlider(props: Props) {
                                     <Chip
                                         size="small"
                                         icon={<PlaylistAddCheckCircleIcon />}
-                                        label={t('meticulous')}
+                                        label={t('Meticulous')}
                                         className="opacity-50"
                                     />
                                 ),
@@ -81,7 +81,7 @@ export default function TemperatureSlider(props: Props) {
                                     <Chip
                                         size="small"
                                         icon={<LightbulbCircleIcon />}
-                                        label={t('creative')}
+                                        label={t('Creative')}
                                         className="opacity-50"
                                     />
                                 ),

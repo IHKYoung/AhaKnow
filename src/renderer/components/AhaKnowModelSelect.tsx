@@ -53,7 +53,7 @@ export default function AhaKnowModelSelect(props: Props) {
     }
     return (
         <SimpleSelect
-            label={t('model')}
+            label={t('Model')}
             value={props.value || 'ahaknow-3.5'}
             options={ahaknowModels.map((value) => ({ value, label: ahaknowModelLabelHash[value] }))}
             onChange={props.onChange}

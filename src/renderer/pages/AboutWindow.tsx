@@ -39,8 +39,8 @@ export default function AboutWindow(props: Props) {
                                 : ''
                         }
                     </h3>
-                    <p className="p-0 m-0">{t('about-slogan')}</p>
-                    <p className="p-0 m-0 opacity-60 text-xs">{t('about-introduction')}</p>
+                    <p className="p-0 m-0">{t('About Slogan')}</p>
+                    <p className="p-0 m-0 opacity-60 text-xs">{t('About Introduction')}</p>
                 </Box>
                 <Box
                     sx={{
@@ -91,10 +91,10 @@ export default function AboutWindow(props: Props) {
                     }}
                 >
                     <div className='my-1'>
-                        <b>Benn:</b>
+                        <b>{t('About Author')}</b>
                     </div>
                     <div className='my-1'>
-                        <span>{t('Auther Message')}</span>
+                        <span>{t('Author Message')}</span>
                     </div>
                     <div className='my-1'>
                         <a
@@ -115,7 +115,7 @@ export default function AboutWindow(props: Props) {
                                 api.openLink(`https://ahaknow.com/redirect_app/become_sponsor/${language}`)
                             }
                         >
-                            {t('Or become a sponsor')}
+                            {t('Or Become a Sponsor')}
                         </Button> */}
                     </div>
                 </Paper>
@@ -127,7 +127,7 @@ export default function AboutWindow(props: Props) {
                 </Box> */}
             </DialogContent>
             <DialogActions>
-                <Button onClick={props.close}>{t('close')}</Button>
+                <Button onClick={props.close}>{t('Close')}</Button>
             </DialogActions>
         </Dialog>
     )

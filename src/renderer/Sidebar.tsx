@@ -94,7 +94,7 @@ export default function Sidebar(props: Props) {
                                     <AddIcon fontSize="small" />
                                 </IconButton>
                             </ListItemIcon>
-                            <ListItemText>{t('new chat')}</ListItemText>
+                            <ListItemText>{t('New Chat')}</ListItemText>
                             <Typography variant="body2" color="text.secondary">
                                 {/* ⌘N */}
                             </Typography>
@@ -122,7 +122,7 @@ export default function Sidebar(props: Props) {
                                     <SettingsIcon fontSize="small" />
                                 </IconButton>
                             </ListItemIcon>
-                            <ListItemText>{t('settings')}</ListItemText>
+                            <ListItemText>{t('Settings')}</ListItemText>
                             <Typography variant="body2" color="text.secondary">
                                 {/* ⌘N */}
                             </Typography>

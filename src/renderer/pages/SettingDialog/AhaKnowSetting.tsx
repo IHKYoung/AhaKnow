@@ -101,7 +101,7 @@ export default function AhaKnowSetting(props: ModelConfigProps) {
                                         premiumActions.deactivate()
                                         trackingEvent('click_deactivate_license_button', { event_category: 'user' })
                                     }}>
-                                        {t('clean')}({t('Deactivate')})
+                                        {t('Clean')}({t('Deactivate')})
                                     </Button>
                                 </>
                             )
@@ -148,14 +148,14 @@ function DetailCard(props: { licenseKey?: string, activated: boolean }) {
             }
             <Box className='mt-2' sx={{ opacity: activated ? '0.5' : undefined }}>
                 <Typography>
-                    {t('AhaKnow AI offers a user-friendly AI solution to help you enhance productivity')}
+                    {t('AhaKnowAI empowers you to become your most intelligent self—unlock deep insights and limitless creativity.')}
                 </Typography>
                 <Box>
                     {[
-                        t('Smartest AI-Powered Services for Rapid Access'),
-                        t('Vision, Drawing, File Understanding and more'),
-                        t('Hassle-free setup'),
-                        t('Ideal for work and study')
+                        t('Instant Access to Cutting-Edge AI'),
+                        t('Dive Deeper into Knowledge and Exploration'),
+                        t('AI-Powered Vision, Text, and Document Intelligence'),
+                        t('Optimized for Creativity, Productivity, and Learning')
                     ].map(
                         (item) => (
                             <Box key={item} sx={{ display: 'flex', margin: '4px 0' }}>
@@ -289,7 +289,7 @@ function LicenseDetail(props: { licenseKey?: string }) {
                         {t('License Activated')}!
                     </span>
                     <span className='opacity-50 text-xs font-light block'>
-                        {t('Click to view license details and quota usage')}
+                        {t('Click to View License Details and Quota Usage')}
                     </span>
                 </div>
             </AccordionSummary>

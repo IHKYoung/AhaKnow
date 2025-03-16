@@ -116,7 +116,7 @@ export function CodeBlock(props: any) {
                                 }}
                                 onClick={() => {
                                     copyToClipboard(String(children))
-                                    toastActions.add(t('copied to clipboard'))
+                                    toastActions.add(t('Copied to Clipboard'))
                                 }}
                             />
                         )

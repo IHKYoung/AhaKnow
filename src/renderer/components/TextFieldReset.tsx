@@ -28,7 +28,7 @@ export default function TextFieldReset(props: TextFieldResetProps) {
                 ...restProps.InputProps,
                 endAdornment: showResetButton ? (
                     <Button variant='text' onClick={handleReset} onMouseDown={handleMouseDown}>
-                        {t('reset')}
+                        {t('Reset')}
                     </Button>
                 ) : restProps.InputProps?.endAdornment
             }}

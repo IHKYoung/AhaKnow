@@ -41,7 +41,7 @@ export default function Toolbar() {
 
     return (
         <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <Tooltip title={referencePanelOpen ? t('关闭引用区域') : t('打开引用区域')}>
+            <Tooltip title={referencePanelOpen ? t('Close Deep Chat') : t('Open Deep Chat')}>
                 <IconButton
                     color="inherit"
                     onClick={toggleReferencePanel}

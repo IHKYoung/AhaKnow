@@ -88,7 +88,7 @@ export default function ChatConfigWindow(props: Props) {
                 <DialogContentText></DialogContentText>
                 <TextField
                     margin="dense"
-                    label={t('name')}
+                    label={t('Name')}
                     type="text"
                     fullWidth
                     variant="outlined"
@@ -111,8 +111,8 @@ export default function ChatConfigWindow(props: Props) {
                 </div>
             </DialogContent>
             <DialogActions>
-                <Button onClick={onCancel}>{t('cancel')}</Button>
-                <Button onClick={onSave}>{t('save')}</Button>
+                <Button onClick={onCancel}>{t('Cancel')}</Button>
+                <Button onClick={onSave}>{t('Save')}</Button>
             </DialogActions>
         </Dialog>
     )

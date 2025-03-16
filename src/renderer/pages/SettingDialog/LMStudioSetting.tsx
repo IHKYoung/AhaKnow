@@ -19,7 +19,7 @@ export function LMStudioHostInput(props: {
     return (
         <>
             <TextFieldReset
-                label={t('api host')}
+                label={t('API Host')}
                 value={props.LMStudioHost}
                 resetValue='http://localhost:1234'
                 onChange={props.setLMStudioHost}
@@ -94,9 +94,9 @@ export function LMStudioModelSelect(props: {
                 </Alert>
             )}
             <FormControl fullWidth variant="outlined" margin="dense">
-                <InputLabel htmlFor="LMStudio-model-select">{t('model')}</InputLabel>
+                <InputLabel htmlFor="LMStudio-model-select">{t('Model')}</InputLabel>
                 <Select
-                    label={t('model')}
+                    label={t('Model')}
                     id="LMStudio-model-select"
                     value={props.LMStudioModel || ''}
                     onChange={(e) =>

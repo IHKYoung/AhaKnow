@@ -109,7 +109,7 @@ export default function InputBox(props: Props) {
                             }}
                             tooltipTitle={
                                 <Typography variant="caption">
-                                    {t('[Enter] send, [Shift+Enter] line break, [Ctrl+Enter] send without generating')}
+                                    {t('[Enter] Send, [Shift+Enter] Line Break, [Ctrl+Enter] Send Without Generating')}
                                 </Typography>
                             }
                             tooltipPlacement='top'

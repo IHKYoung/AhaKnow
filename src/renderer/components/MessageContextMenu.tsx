@@ -34,9 +34,9 @@ export default function MessageContextMenu(props: Props) {
     if (!selectedText) return
     
     // 生成来源信息，例如 "AI回复 #3" 或 "用户问题 #2"
-    const sourceType = sourceMessage.role === 'assistant' ? t('助手回复') : 
-                      sourceMessage.role === 'user' ? t('用户问题') : 
-                      t('系统信息')
+    const sourceType = sourceMessage.role === 'assistant' ? t('Assistant Reply') : 
+                      sourceMessage.role === 'user' ? t('User Question') : 
+                      t('System Information')
     const source = `${sourceType} #${messageIndex + 1}`
     
     // 添加到引用列表
@@ -63,7 +63,7 @@ export default function MessageContextMenu(props: Props) {
       }
     >
       <MenuItem onClick={handleAddToReferences} disabled={!selectedText}>
-        {t('添加到引用区域')}
+        {t('Add to Deep Chat')}
       </MenuItem>
     </Menu>
   )
