@@ -95,12 +95,24 @@ const createWindow = async () => {
         icon: getAssetPath('icon.png'),
         webPreferences: {
             spellcheck: true,
-            webSecurity: false,
+            webSecurity: true,
             allowRunningInsecureContent: false,
+            contextIsolation: true,
+            nodeIntegration: false,
             preload: app.isPackaged
                 ? path.join(__dirname, 'preload.js')
                 : path.join(__dirname, '../../.erb/dll/preload.js'),
         },
+    })
+
+    // 设置内容安全策略 (CSP)
+    session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+        callback({
+            responseHeaders: {
+                ...details.responseHeaders,
+                'Content-Security-Policy': ["default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://unpkg.com blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.ahaknow.com https://*.ingest.sentry.io https://o180365.ingest.sentry.io; worker-src 'self' blob:; font-src 'self' data:"]
+            },
+        })
     })
 
     mainWindow.loadURL(resolveHtmlPath('index.html'))
@@ -135,14 +147,6 @@ const createWindow = async () => {
     // Remove this if your app does not use auto updates
     // eslint-disable-next-line
     new AppUpdater()
-
-    session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
-        callback({
-            responseHeaders: {
-                ...details.responseHeaders,
-            },
-        })
-    })
 
     nativeTheme.on('updated', () => {
         mainWindow?.webContents.send('system-theme-updated')
