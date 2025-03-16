@@ -234,7 +234,10 @@
     "Add to Deep Chat": "添加到深度对话",
     "Clear Deep Chat": "清空深度对话",
     "Select Text and Right Click to Add to Deep Chat": "选择文本并右键点击添加到深度对话",
-    "Assistant Reply": "智己",
-    "User Question": "我",
+    "Show Context": "显示上下文",
+    "Hide Context": "隐藏上下文",
+    "Add your note here": "在此添加你的补充说明",
+    "Assistant Reply": "智己回复",
+    "User Question": "我的疑惑",
     "System Information": "系统信息"
 }

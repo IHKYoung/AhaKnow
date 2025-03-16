@@ -3,22 +3,34 @@
  * 
  * 此组件用于显示用户从聊天消息中选择的引用内容，支持多个引用的管理。
  * 用户可以添加、删除和清空引用，以便在深度讨论中引用多个内容点。
+ * 支持显示引用的上下文信息，并允许用户添加补充说明。
+ * 支持多智己对话引用，可以从不同的会话中引用内容，并保留引用来源信息。
  */
 
-import React from 'react'
-import { Box, Typography, IconButton, Paper, Tooltip } from '@mui/material'
+import React, { useState } from 'react'
+import { Box, Typography, IconButton, Paper, Tooltip, TextField, Button, Collapse, Link } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete'
 import CloseIcon from '@mui/icons-material/Close'
+import EditIcon from '@mui/icons-material/Edit'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import ExpandLessIcon from '@mui/icons-material/ExpandLess'
+import LaunchIcon from '@mui/icons-material/Launch'
 import { useTranslation } from 'react-i18next'
-import { useAtom } from 'jotai'
+import { useAtom, useSetAtom } from 'jotai'
 import * as atoms from '../stores/atoms'
 import { ReferenceItem } from '../stores/atoms'
 import { v4 as uuidv4 } from 'uuid'
+import { currentSessionIdAtom } from '../stores/atoms'
+import { referencePanelWidth } from '../MainPane'
 
 export default function ReferencePanel() {
     const { t } = useTranslation()
     const [references, setReferences] = useAtom(atoms.referencesAtom)
     const [isOpen, setIsOpen] = useAtom(atoms.referencePanelOpenAtom)
+    const [editingId, setEditingId] = useState<string | null>(null)
+    const [editNote, setEditNote] = useState('')
+    const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({})
+    const setCurrentSessionId = useSetAtom(currentSessionIdAtom)
 
     if (!isOpen) {
         return null
@@ -39,16 +51,94 @@ export default function ReferencePanel() {
         setReferences([])
     }
 
+    /**
+     * 开始编辑引用的补充说明
+     * @param ref 要编辑的引用项
+     */
+    const handleStartEdit = (ref: ReferenceItem) => {
+        setEditingId(ref.id)
+        setEditNote(ref.userNote || '')
+    }
+
+    /**
+     * 取消编辑
+     */
+    const handleCancelEdit = () => {
+        setEditingId(null)
+        setEditNote('')
+    }
+
+    /**
+     * 保存用户补充说明
+     */
+    const handleSaveNote = () => {
+        if (!editingId) return
+
+        setReferences(references.map(ref => {
+            if (ref.id === editingId) {
+                return { ...ref, userNote: editNote }
+            }
+            return ref
+        }))
+
+        setEditingId(null)
+        setEditNote('')
+    }
+
+    /**
+     * 切换展开/折叠状态
+     * @param id 引用项ID
+     */
+    const toggleExpand = (id: string) => {
+        setExpandedItems(prev => ({
+            ...prev,
+            [id]: !prev[id]
+        }))
+    }
+
+    /**
+     * 跳转到原始引用消息
+     * @param sessionId 会话ID
+     * @param messageId 消息ID
+     */
+    const handleNavigateToSource = (sessionId?: string, messageId?: string) => {
+        if (!sessionId) return
+        
+        // 切换到原始会话
+        setCurrentSessionId(sessionId)
+        
+        // 不再关闭引用面板，保持深度对话打开状态
+        // setIsOpen(false)
+        
+        // 如果有消息ID，可以添加滚动到指定消息的逻辑
+        if (messageId) {
+            // 这里可以添加滚动到指定消息的逻辑
+            // 例如：scrollToMessage(messageId)
+            setTimeout(() => {
+                const element = document.getElementById(`message-${messageId}`)
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                    // 可以添加高亮效果
+                    element.classList.add('highlight-message')
+                    setTimeout(() => {
+                        element.classList.remove('highlight-message')
+                    }, 2000)
+                }
+            }, 300)
+        }
+    }
+
     return (
         <Box
-            className="reference-panel"
             sx={{
-                width: '300px',
+                width: `${referencePanelWidth}px`,
                 height: '100%',
+                bgcolor: 'background.paper',
                 borderLeft: '1px solid',
                 borderColor: 'divider',
                 display: 'flex',
                 flexDirection: 'column',
+                zIndex: 1000,
             }}
         >
             <Box
@@ -96,32 +186,118 @@ export default function ReferencePanel() {
                                 padding: '12px',
                                 marginBottom: '8px',
                                 position: 'relative',
-                                '&:hover .delete-btn': {
-                                    display: 'flex',
+                                '&:hover .reference-actions': {
+                                    opacity: 1,
                                 },
                             }}
                         >
                             <Box
-                                className="delete-btn"
                                 sx={{
-                                    position: 'absolute',
-                                    top: '4px',
-                                    right: '4px',
-                                    display: 'none',
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    marginBottom: '8px',
                                 }}
                             >
-                                <IconButton
-                                    size="small"
-                                    onClick={() => handleRemoveReference(ref.id)}
-                                    sx={{ padding: '2px' }}
+                                {/* 引用源信息和导航按钮 - 左上角 */}
+                                <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                                    {ref.sessionId && (
+                                        <Tooltip title={t('Go to original message')}>
+                                            <IconButton 
+                                                size="small" 
+                                                onClick={() => handleNavigateToSource(ref.sessionId, ref.messageId)}
+                                                sx={{ marginRight: '4px' }}
+                                            >
+                                                <LaunchIcon fontSize="small" />
+                                            </IconButton>
+                                        </Tooltip>
+                                    )}
+                                    {ref.source && (
+                                        <Typography variant="caption" color="text.secondary">
+                                            {ref.source}
+                                        </Typography>
+                                    )}
+                                </Box>
+                                
+                                {/* 编辑和删除按钮 - 右上角 */}
+                                <Box 
+                                    className="reference-actions"
+                                    sx={{
+                                        display: 'flex',
+                                        opacity: 0,
+                                        transition: 'opacity 0.2s',
+                                    }}
                                 >
-                                    <DeleteIcon fontSize="small" />
-                                </IconButton>
+                                    <Tooltip title={t('Edit')}>
+                                        <IconButton 
+                                            size="small" 
+                                            onClick={() => handleStartEdit(ref)}
+                                            sx={{ padding: '2px' }}
+                                        >
+                                            <EditIcon fontSize="small" />
+                                        </IconButton>
+                                    </Tooltip>
+                                    <Tooltip title={t('Delete')}>
+                                        <IconButton 
+                                            size="small" 
+                                            onClick={() => handleRemoveReference(ref.id)}
+                                            sx={{ padding: '2px' }}
+                                        >
+                                            <DeleteIcon fontSize="small" />
+                                        </IconButton>
+                                    </Tooltip>
+                                </Box>
                             </Box>
-                            <Typography variant="caption" color="text.secondary" gutterBottom>
-                                {ref.source}
+
+                            <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                                {ref.content}
                             </Typography>
-                            <Typography variant="body2">{ref.content}</Typography>
+
+                            {/* 上下文信息 */}
+                            {ref.context && (
+                                <Box sx={{ mt: 1 }}>
+                                    <Button
+                                        size="small"
+                                        onClick={() => toggleExpand(ref.id)}
+                                        endIcon={expandedItems[ref.id] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                                        sx={{ textTransform: 'none', p: 0, minWidth: 'auto' }}
+                                    >
+                                        {expandedItems[ref.id] ? t('Hide Context') : t('Show Context')}
+                                    </Button>
+                                    <Collapse in={expandedItems[ref.id]}>
+                                        <Box sx={{ mt: 1, p: 1, bgcolor: 'action.hover', borderRadius: 1 }}>
+                                            <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-wrap' }}>
+                                                {ref.context}
+                                            </Typography>
+                                        </Box>
+                                    </Collapse>
+                                </Box>
+                            )}
+
+                            {/* 用户补充说明 */}
+                            {editingId === ref.id ? (
+                                <Box sx={{ mt: 1 }}>
+                                    <TextField
+                                        fullWidth
+                                        multiline
+                                        size="small"
+                                        placeholder={String(t('Add your note here'))}
+                                        value={editNote}
+                                        onChange={(e) => setEditNote(e.target.value)}
+                                        variant="outlined"
+                                        sx={{ mb: 1 }}
+                                    />
+                                    <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
+                                        <Button size="small" onClick={handleCancelEdit}>{t('Cancel')}</Button>
+                                        <Button size="small" variant="contained" onClick={handleSaveNote}>{t('Save')}</Button>
+                                    </Box>
+                                </Box>
+                            ) : ref.userNote ? (
+                                <Box sx={{ mt: 1, p: 1, bgcolor: 'primary.light', color: 'primary.contrastText', borderRadius: 1 }}>
+                                    <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
+                                        {ref.userNote}
+                                    </Typography>
+                                </Box>
+                            ) : null}
                         </Paper>
                     ))
                 )}
@@ -134,12 +310,21 @@ export default function ReferencePanel() {
  * 添加引用到引用列表
  * @param content 引用内容
  * @param source 引用来源
+ * @param context 引用的上下文信息
+ * @param sessionId 引用来源的会话ID
+ * @param messageId 引用来源的消息ID
+ * @param userNote 用户补充说明
+ * @returns 新添加的引用项
  */
-export function addReference(content: string, source: string): ReferenceItem {
+export function addReference(content: string, source: string, context?: string, sessionId?: string, messageId?: string, userNote?: string): ReferenceItem {
     const newRef: ReferenceItem = {
         id: uuidv4(),
         content,
         source,
+        context,
+        sessionId,
+        messageId,
+        userNote
     }
     return newRef
 }

@@ -124,6 +124,10 @@ export interface ReferenceItem {
     id: string
     content: string
     source: string // 来源信息，例如 "AI回复 #3" 或 "用户问题 #2"
+    context?: string // 引用的上下文信息
+    userNote?: string // 用户对引用的补充说明
+    sessionId?: string // 引用来源的会话ID
+    messageId?: string // 引用来源的消息ID
 }
 
 export const referencesAtom = atomWithStorage<ReferenceItem[]>(StorageKey.References, [], storage)

@@ -19,6 +19,7 @@ import {
     showWordCountAtom,
     openSettingDialogAtom,
     enableMarkdownRenderingAtom,
+    currentSessionNameAtom,
 } from '../stores/atoms'
 import { currsentSessionPicUrlAtom, showTokenUsedAtom } from '../stores/atoms'
 import * as scrollActions from '../stores/scrollActions'
@@ -50,11 +51,12 @@ export default function Message(props: Props) {
     const showMessageTimestamp = useAtomValue(showMessageTimestampAtom)
     const showModelName = useAtomValue(showModelNameAtom)
     const showTokenCount = useAtomValue(showTokenCountAtom)
-    const showWordCount = useAtomValue(showWordCountAtom)
     const showTokenUsed = useAtomValue(showTokenUsedAtom)
+    const showWordCount = useAtomValue(showWordCountAtom)
     const enableMarkdownRendering = useAtomValue(enableMarkdownRenderingAtom)
     const currentSessionPicUrl = useAtomValue(currsentSessionPicUrlAtom)
     const setOpenSettingWindow = useSetAtom(openSettingDialogAtom)
+    const sessionName = useAtomValue(currentSessionNameAtom)
 
     const { msg, className, collapseThreshold, hiddenButtonGroup, small, messageIndex = 0 } = props
 
@@ -261,6 +263,8 @@ export default function Message(props: Props) {
                 selectedText={selectedText}
                 sourceMessage={msg}
                 messageIndex={messageIndex}
+                sessionId={props.sessionId}
+                sessionName={sessionName}
             />
         </Box>
     )
