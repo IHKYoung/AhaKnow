@@ -78,29 +78,27 @@ export async function listPersonas(lang: string) {
  * @param detail 角色详情
  */
 export async function recordPersonaShare(detail: PersonaDetail) {
+    devLog.log('recordPersonaShare 函数被调用！！！！')
+    
     try {
-        // 记录详细的分享内容，便于调试
-        devLog.info('分享角色详情:', JSON.stringify(detail, null, 2))
+        devLog.log('分享角色详情:', JSON.stringify(detail, null, 2))
+        devLog.log('开始发送请求到:', `${API_ORIGIN}/api/personas/share-record`)
         
-        // 添加请求超时设置
         const response = await ofetch(`${API_ORIGIN}/api/personas/share-record`, {
             method: 'POST',
-            body: {
-                detail: detail,
-            },
-            // 使用标准的 fetch 选项而不是 ofetch 特有的选项
+            body: { detail: detail },  // 封装数据
             signal: AbortSignal.timeout(10000), // 10秒超时
         })
         
-        devLog.info('分享角色成功，响应:', response)
+        devLog.log('分享角色成功，响应:', response)
         return response
     } catch (error) {
         // 记录详细错误信息
-        devLog.error('分享角色失败:', error)
+        devLog.log('分享角色失败:', error)
         if (error instanceof Error) {
-            devLog.error('错误详情:', error.message)
+            devLog.log('错误详情:', error.message)
             if ('cause' in error) {
-                devLog.error('错误原因:', error.cause)
+                devLog.log('错误原因:', error.cause)
             }
         }
         throw error // 重新抛出错误，让调用者知道发生了错误

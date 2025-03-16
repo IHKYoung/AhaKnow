@@ -37,6 +37,7 @@ import * as sessionActions from '../stores/sessionActions'
 import { useAtomValue } from 'jotai'
 import platform from '../packages/platform'
 import { trackingEvent } from '@/packages/event'
+import devLog from '../../shared/utils/logger'
 
 interface Props {
     open: boolean
@@ -81,9 +82,19 @@ export default function PersonaWindow(props: Props) {
 
     const usePersona = (detail: PersonaDetail) => {
         const newDetail = { ...detail, usedCount: (detail.usedCount || 0) + 1 }
-        if (newDetail.shared) {
-            remote.recordPersonaShare(newDetail)
-        }
+        
+        // 添加调试日志
+        devLog.info('使用角色，详情:', JSON.stringify(newDetail, null, 2))
+        devLog.info('shared 属性值:', newDetail.shared)
+        
+        devLog.info('使用角色时不触发分享功能')
+        // if (newDetail.shared) {
+        //     devLog.info('使用的角色将要触发 recordPersonaShare 函数')
+        //     remote.recordPersonaShare(newDetail)
+        // } else {
+        //     devLog.info('未触发分享功能，因为 shared 属性为 false')
+        // }
+        
         store.addOrUpdate(newDetail)
         createChatSessionWithPersona(newDetail)
         props.close()
@@ -389,6 +400,7 @@ interface PersonaFormProps {
 function PersonaForm(props: PersonaFormProps) {
     const { t } = useTranslation()
     const theme = useTheme()
+    const language = useAtomValue(atoms.languageAtom) // 获取当前语言设置
     const [personaEdit, setPersonaEdit] = useState<PersonaDetail>(props.personaDetail)
     useEffect(() => {
         setPersonaEdit(props.personaDetail)
@@ -422,6 +434,18 @@ function PersonaForm(props: PersonaFormProps) {
                 prompt: <p style={{ color: 'red' }}>{t('cannot be empty')}</p>,
             })
             return
+        }
+        // 在保存角色时检查是否需要分享
+        if (personaEdit.shared) {
+            devLog.info('保存角色时分享，详情:', JSON.stringify(personaEdit, null, 2))
+            // 添加语言属性
+            const personaWithLanguage = {
+                ...personaEdit,
+                language: language // 使用在组件内部获取的语言设置
+            }
+            remote.recordPersonaShare(personaWithLanguage)
+        } else {
+            devLog.info('保存角色时不分享，因为 shared 属性为 false')
         }
         props.save(personaEdit)
         trackingEvent('create_persona', { event_category: 'user' })

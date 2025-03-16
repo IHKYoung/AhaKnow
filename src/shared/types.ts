@@ -182,6 +182,7 @@ export interface PersonaDetail {
     starred?: boolean
     usedCount: number
     shared?: boolean
+    language?: string
 }
 
 export interface Toast {
