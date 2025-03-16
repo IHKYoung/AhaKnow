@@ -29,6 +29,7 @@ import * as dateFns from "date-fns"
 import { cn } from '@/lib/utils'
 import { estimateTokensFromMessages } from '@/packages/token'
 import { countWord } from '@/packages/word-count'
+import MessageContextMenu from './MessageContextMenu'
 
 export interface Props {
     id?: string
@@ -39,6 +40,7 @@ export interface Props {
     collapseThreshold?: number
     hiddenButtonGroup?: boolean
     small?: boolean
+    messageIndex?: number
 }
 
 export default function Message(props: Props) {
@@ -54,12 +56,16 @@ export default function Message(props: Props) {
     const currentSessionPicUrl = useAtomValue(currsentSessionPicUrlAtom)
     const setOpenSettingWindow = useSetAtom(openSettingDialogAtom)
 
-    const { msg, className, collapseThreshold, hiddenButtonGroup, small } = props
+    const { msg, className, collapseThreshold, hiddenButtonGroup, small, messageIndex = 0 } = props
 
     const needCollapse = collapseThreshold
         && (JSON.stringify(msg.content)).length > collapseThreshold
         && (JSON.stringify(msg.content)).length - collapseThreshold > 50
     const [isCollapsed, setIsCollapsed] = useState(needCollapse)
+
+    // 右键菜单相关状态
+    const [contextMenuPosition, setContextMenuPosition] = useState<{ mouseX: number; mouseY: number } | null>(null)
+    const [selectedText, setSelectedText] = useState('')
 
     const ref = useRef<HTMLDivElement>(null)
 
@@ -122,6 +128,24 @@ export default function Message(props: Props) {
         </span>
     )
 
+    // 处理右键点击事件
+    const handleContextMenu = (event: React.MouseEvent) => {
+        event.preventDefault()
+        
+        // 获取选中的文本
+        const selection = window.getSelection()
+        if (selection && selection.toString()) {
+            setSelectedText(selection.toString())
+            setContextMenuPosition({ mouseX: event.clientX, mouseY: event.clientY })
+        }
+    }
+
+    // 关闭右键菜单
+    const handleCloseContextMenu = () => {
+        setContextMenuPosition(null)
+        setSelectedText('')
+    }
+
     return (
         <Box
             ref={ref}
@@ -147,55 +171,54 @@ export default function Message(props: Props) {
                     paddingX: '0.3rem',
                 },
             }}
+            onContextMenu={handleContextMenu}
         >
             <Grid container wrap="nowrap" spacing={1.5}>
                 <Grid item>
                     <Box sx={{ marginTop: '8px' }}>
-                        {
-                            {
-                                assistant: currentSessionPicUrl ? (
-                                    <Avatar
-                                        src={currentSessionPicUrl}
-                                        sx={{
-                                            width: '28px',
-                                            height: '28px',
-                                        }}
-                                    />
-                                ) : (
-                                    <Avatar
-                                        sx={{
-                                            backgroundColor: theme.palette.primary.main,
-                                            width: '28px',
-                                            height: '28px',
-                                        }}
-                                    >
-                                        <SmartToyIcon fontSize='small' />
-                                    </Avatar>
-                                ),
-                                user: (
-                                    <Avatar
-                                        sx={{
-                                            width: '28px',
-                                            height: '28px',
-                                        }}
-                                        className='cursor-pointer'
-                                        onClick={() => setOpenSettingWindow('chat')}
-                                    >
-                                        <PersonIcon fontSize='small' />
-                                    </Avatar>
-                                ),
-                                system:
-                                        <Avatar
-                                            sx={{
-                                                backgroundColor: theme.palette.warning.main,
-                                                width: '28px',
-                                                height: '28px',
-                                            }}
-                                        >
-                                            <SettingsIcon fontSize='small' />
-                                        </Avatar>
-                            }[msg.role]
-                        }
+                        {{
+                            assistant: currentSessionPicUrl ? (
+                                <Avatar
+                                    src={currentSessionPicUrl}
+                                    sx={{
+                                        width: '28px',
+                                        height: '28px',
+                                    }}
+                                />
+                            ) : (
+                                <Avatar
+                                    sx={{
+                                        backgroundColor: theme.palette.primary.main,
+                                        width: '28px',
+                                        height: '28px',
+                                    }}
+                                >
+                                    <SmartToyIcon fontSize='small' />
+                                </Avatar>
+                            ),
+                            user: (
+                                <Avatar
+                                    sx={{
+                                        width: '28px',
+                                        height: '28px',
+                                    }}
+                                    className='cursor-pointer'
+                                    onClick={() => setOpenSettingWindow('chat')}
+                                >
+                                    <PersonIcon fontSize='small' />
+                                </Avatar>
+                            ),
+                            system:
+                                <Avatar
+                                    sx={{
+                                        backgroundColor: theme.palette.warning.main,
+                                        width: '28px',
+                                        height: '28px',
+                                    }}
+                                >
+                                    <SettingsIcon fontSize='small' />
+                                </Avatar>
+                        }[msg.role]}
                     </Box>
                 </Grid>
                 <Grid item xs sm container sx={{ width: '0px', paddingRight: '15px' }}>
@@ -230,6 +253,15 @@ export default function Message(props: Props) {
                     </Grid>
                 </Grid>
             </Grid>
+
+            {/* 右键菜单 */}
+            <MessageContextMenu
+                anchorPosition={contextMenuPosition}
+                onClose={handleCloseContextMenu}
+                selectedText={selectedText}
+                sourceMessage={msg}
+                messageIndex={messageIndex}
+            />
         </Box>
     )
 }

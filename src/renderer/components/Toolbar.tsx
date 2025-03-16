@@ -1,17 +1,20 @@
 import Box from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
-import { useAtomValue, useSetAtom } from 'jotai'
+import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import * as atoms from '../stores/atoms'
 import { useTranslation } from 'react-i18next'
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import StyledMenu from './StyledMenu'
 import { useState } from 'react'
-import { MenuItem } from '@mui/material'
+import { MenuItem, Tooltip } from '@mui/material'
 import CleaningServicesIcon from '@mui/icons-material/CleaningServices';
+import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
+import BookmarkIcon from '@mui/icons-material/Bookmark';
 
 export default function Toolbar() {
     const { t } = useTranslation()
     const currentSession = useAtomValue(atoms.currentSessionAtom)
+    const [referencePanelOpen, setReferencePanelOpen] = useAtom(atoms.referencePanelOpenAtom)
 
     const setSessionCleanDialog = useSetAtom(atoms.sessionCleanDialogAtom)
 
@@ -31,8 +34,23 @@ export default function Toolbar() {
         handleMoreMenuClose()
     }
 
+    // 切换引用面板的显示状态
+    const toggleReferencePanel = () => {
+        setReferencePanelOpen(!referencePanelOpen)
+    }
+
     return (
-        <Box>
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Tooltip title={referencePanelOpen ? t('关闭引用区域') : t('打开引用区域')}>
+                <IconButton
+                    color="inherit"
+                    onClick={toggleReferencePanel}
+                    sx={{ mr: 1 }}
+                >
+                    {referencePanelOpen ? <BookmarkIcon /> : <BookmarkBorderIcon />}
+                </IconButton>
+            </Tooltip>
+            
             <IconButton
                 edge="start"
                 color="inherit"

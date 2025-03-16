@@ -42,7 +42,6 @@ export const licenseDetailAtom = focusAtom(settingsAtom, (optic) => optic.prop('
 export const myPersonasAtom = atomWithStorage<PersonaDetail[]>(StorageKey.MyPersonas, [], storage)
 
 // sessions
-
 const _sessionsAtom = atomWithStorage<Session[]>(StorageKey.ChatSessions, [], storage)
 export const sessionsAtom = atom(
     (get) => {
@@ -107,11 +106,9 @@ export const currentMessageListAtom = selectAtom(currentSessionAtom, (s) => {
 })
 
 // toasts
-
 export const toastsAtom = atom<Toast[]>([])
 
 // theme
-
 export const activeThemeAtom = atom<'light' | 'dark'>('light')
 
 export const configVersionAtom = atomWithStorage<number>(StorageKey.ConfigVersion, 0, storage)
@@ -121,3 +118,13 @@ export const messageListRefAtom = atom<null | React.MutableRefObject<HTMLDivElem
 export const openSettingDialogAtom = atom<SettingWindowTab | null>(null)
 export const sessionCleanDialogAtom = atom<Session | null>(null)
 export const chatConfigDialogAtom = atom<Session | null>(null)
+
+// 引用面板相关状态
+export interface ReferenceItem {
+    id: string
+    content: string
+    source: string // 来源信息，例如 "AI回复 #3" 或 "用户问题 #2"
+}
+
+export const referencesAtom = atomWithStorage<ReferenceItem[]>(StorageKey.References, [], storage)
+export const referencePanelOpenAtom = atomWithStorage<boolean>(StorageKey.ReferencePanelOpen, false, storage)

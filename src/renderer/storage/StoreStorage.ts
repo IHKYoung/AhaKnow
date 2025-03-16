@@ -9,6 +9,8 @@ export enum StorageKey {
     MyPersonas = 'myPersonas',
     ConfigVersion = 'configVersion',
     RemoteConfig = 'remoteConfig',
+    References = 'references',
+    ReferencePanelOpen = 'reference-panel-open',
 }
 
 export default class StoreStorage extends BaseStorage {
