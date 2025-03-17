@@ -154,6 +154,7 @@ export interface Settings extends ModelSettings {
     userPreferences?: string // 用户偏好设置
 
     enableMarkdownRendering: boolean
+    enableLatexRendering: boolean
 
     autoGenerateTitle: boolean
 }

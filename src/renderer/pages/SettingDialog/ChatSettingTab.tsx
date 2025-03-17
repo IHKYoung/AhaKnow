@@ -81,6 +81,18 @@ export default function ChatSettingTab(props: {
                     }}
                 />
             </FormGroup>
+            <FormGroup>
+                <FormControlLabel
+                    control={<Switch />}
+                    label={t('LaTeX Rendering (Requires Markdown)')}
+                    checked={settingsEdit.enableLatexRendering}
+                    disabled={!settingsEdit.enableMarkdownRendering}
+                    onChange={(e, checked) => {
+                        settingsEdit.enableLatexRendering = checked
+                        setSettingsEdit({ ...settingsEdit })
+                    }}
+                />
+            </FormGroup>
         </Box>
     )
 }

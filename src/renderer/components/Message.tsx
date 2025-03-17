@@ -11,18 +11,20 @@ import SmartToyIcon from '@mui/icons-material/SmartToy'
 import SettingsIcon from '@mui/icons-material/Settings'
 import { useTranslation } from 'react-i18next'
 import { Message, SessionType } from '../../shared/types'
-import { useAtomValue, useSetAtom } from 'jotai'
+import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import {
     showMessageTimestampAtom,
     showModelNameAtom,
     showTokenCountAtom,
     showWordCountAtom,
+    showTokenUsedAtom,
     openSettingDialogAtom,
     enableMarkdownRenderingAtom,
     currentSessionNameAtom,
     settingsAtom,
+    currsentSessionPicUrlAtom,
+    temporaryDisableLatexAtom
 } from '../stores/atoms'
-import { currsentSessionPicUrlAtom, showTokenUsedAtom } from '../stores/atoms'
 import * as scrollActions from '../stores/scrollActions'
 import Markdown from '@/components/Markdown'
 import '../static/Block.css'
@@ -49,16 +51,17 @@ export default function Message(props: Props) {
     const { t } = useTranslation()
     const theme = useTheme()
 
-    const showMessageTimestamp = useAtomValue(showMessageTimestampAtom)
-    const showModelName = useAtomValue(showModelNameAtom)
-    const showTokenCount = useAtomValue(showTokenCountAtom)
-    const showTokenUsed = useAtomValue(showTokenUsedAtom)
-    const showWordCount = useAtomValue(showWordCountAtom)
-    const enableMarkdownRendering = useAtomValue(enableMarkdownRenderingAtom)
-    const currentSessionPicUrl = useAtomValue(currsentSessionPicUrlAtom)
-    const settings = useAtomValue(settingsAtom)
+    const [showMessageTimestamp, setShowMessageTimestamp] = useAtom(showMessageTimestampAtom)
+    const [showModelName, setShowModelName] = useAtom(showModelNameAtom)
+    const [showTokenCount, setShowTokenCount] = useAtom(showTokenCountAtom)
+    const [showTokenUsed, setShowTokenUsed] = useAtom(showTokenUsedAtom)
+    const [showWordCount, setShowWordCount] = useAtom(showWordCountAtom)
+    const [enableMarkdownRendering, setEnableMarkdownRendering] = useAtom(enableMarkdownRenderingAtom)
+    const [currentSessionPicUrl, setCurrentSessionPicUrl] = useAtom(currsentSessionPicUrlAtom)
+    const [settings, setSettings] = useAtom(settingsAtom)
     const setOpenSettingWindow = useSetAtom(openSettingDialogAtom)
-    const sessionName = useAtomValue(currentSessionNameAtom)
+    const [sessionName, setSessionName] = useAtom(currentSessionNameAtom)
+    const [temporaryDisableLatex, setTemporaryDisableLatex] = useAtom(temporaryDisableLatexAtom)
 
     const { msg, className, collapseThreshold, hiddenButtonGroup, small, messageIndex = 0 } = props
 
@@ -70,6 +73,7 @@ export default function Message(props: Props) {
     // 右键菜单相关状态
     const [contextMenuPosition, setContextMenuPosition] = useState<{ mouseX: number; mouseY: number } | null>(null)
     const [selectedText, setSelectedText] = useState('')
+    const [selectedRange, setSelectedRange] = useState<{start: number, end: number} | null>(null)
 
     const ref = useRef<HTMLDivElement>(null)
 
@@ -135,12 +139,39 @@ export default function Message(props: Props) {
     // 处理右键点击事件
     const handleContextMenu = (event: React.MouseEvent) => {
         event.preventDefault()
-        
-        // 获取选中的文本
         const selection = window.getSelection()
         if (selection && selection.toString()) {
-            setSelectedText(selection.toString())
-            setContextMenuPosition({ mouseX: event.clientX, mouseY: event.clientY })
+            let selectedText = selection.toString()
+            let range = selection.getRangeAt(0)
+            
+            // 获取选中文本的原始内容，包括LaTeX公式
+            const container = range.commonAncestorContainer
+            const parentElement = container.nodeType === Node.TEXT_NODE ? container.parentElement : container as Element
+            
+            // 检查是否选中了包含LaTeX公式的文本
+            if (parentElement && parentElement.querySelectorAll('.katex').length > 0) {
+                // 如果选中的文本包含LaTeX公式，尝试获取原始LaTeX代码
+                const elements = parentElement.querySelectorAll('.katex-mathml annotation')
+                if (elements.length > 0) {
+                    // 从annotation元素中提取原始LaTeX代码
+                    const latexCodes = Array.from(elements).map(el => el.textContent)
+                    // 替换选中文本中的渲染后的LaTeX公式为原始LaTeX代码
+                    for (let i = 0; i < latexCodes.length; i++) {
+                        const latexCode = latexCodes[i]
+                        if (latexCode) {
+                            // 根据公式类型添加适当的分隔符
+                            const isInline = !latexCode.includes('\n')
+                            const wrappedLatex = isInline ? `$${latexCode}$` : `$$${latexCode}$$`
+                            // 替换渲染后的公式为原始LaTeX代码
+                            selectedText = selectedText.replace(/[\s\S]*/, wrappedLatex)
+                        }
+                    }
+                }
+            }
+            
+            setContextMenuPosition({ mouseX: event.clientX + 2, mouseY: event.clientY - 6 })
+            setSelectedText(selectedText)
+            setSelectedRange({ start: range.startOffset, end: range.endOffset })
         }
     }
 
@@ -148,6 +179,19 @@ export default function Message(props: Props) {
     const handleCloseContextMenu = () => {
         setContextMenuPosition(null)
         setSelectedText('')
+        setSelectedRange(null)
+    }
+
+    // 处理鼠标按下事件，禁用LaTeX渲染
+    const handleMouseDown = (event: React.MouseEvent) => {
+        // 当用户开始选择文本时，禁用LaTeX渲染
+        setTemporaryDisableLatex(true)
+    }
+
+    // 不再在鼠标抬起时自动恢复LaTeX渲染
+    // 而是在添加到深度对话后才恢复
+    const handleMouseUp = (event: React.MouseEvent) => {
+        // 不做任何操作，保持LaTeX渲染禁用状态
     }
 
     return (
@@ -176,6 +220,8 @@ export default function Message(props: Props) {
                 },
             }}
             onContextMenu={handleContextMenu}
+            onMouseDown={handleMouseDown}
+            onMouseUp={handleMouseUp}
         >
             <Grid container wrap="nowrap" spacing={1.5}>
                 <Grid item>
@@ -274,6 +320,7 @@ export default function Message(props: Props) {
                 anchorPosition={contextMenuPosition}
                 onClose={handleCloseContextMenu}
                 selectedText={selectedText}
+                selectedRange={selectedRange}
                 sourceMessage={msg}
                 messageIndex={messageIndex}
                 sessionId={props.sessionId}

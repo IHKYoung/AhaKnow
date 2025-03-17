@@ -47,6 +47,7 @@ export function settings(): Settings {
         allowReportingAndTracking: true,
 
         enableMarkdownRendering: true,
+        enableLatexRendering: true,
 
         siliconCloudHost: 'https://api.siliconflow.cn',
         siliconCloudKey: '',

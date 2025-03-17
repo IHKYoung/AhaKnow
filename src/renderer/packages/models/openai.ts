@@ -46,15 +46,16 @@ export default class OpenAI extends Base {
             ? this.options.openaiCustomModel || ''
             : this.options.model
 
-        rawMessages = injectModelSystemPrompt(model, rawMessages)
+        // 使用基类的injectSystemPrompt方法
+        const processedMessages = this.injectSystemPrompt(model, rawMessages)
 
         if (model.startsWith('o1')) {
-            const messages = await populateO1Message(rawMessages)
-            return this.requestChatCompletionsNotStream({ model, messages }, signal, onResultChange)
+            const o1Messages = await populateO1Message(processedMessages)
+            return this.requestChatCompletionsNotStream({ model, messages: o1Messages }, signal, onResultChange)
         }
-        const messages = await populateGPTMessage(rawMessages)
+        const gptMessages = await populateGPTMessage(processedMessages)
         return this.requestChatCompletionsStream({
-            messages,
+            messages: gptMessages,
             model,
             // vision 模型的默认 max_tokens 极低，基本很难回答完整，因此手动设置为模型最大值
             max_tokens: this.options.model === 'gpt-4-vision-preview'
@@ -284,23 +285,6 @@ export async function populateO1Message(rawMessages: Message[]): Promise<OpenAIM
         content: m.content,
     }))
     return messages
-}
-
-export function injectModelSystemPrompt(model: string, messages: Message[]) {
-    const metadataPrompt = `
-Current model: ${model}
-Current date: ${new Date().toISOString()}
-
-`
-    let hasInjected = false
-    return messages.map((m) => {
-        if (m.role === 'system' && !hasInjected) {
-            m = { ...m }
-            m.content = metadataPrompt + m.content
-            hasInjected = true
-        }
-        return m
-    })
 }
 
 export interface OpenAIMessage {

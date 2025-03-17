@@ -2,6 +2,7 @@ import { Message } from 'src/shared/types'
 import { ApiError, NetworkError, AIProviderNoImplementedPaintError, BaseError, AIProviderNoImplementedChatError } from './errors'
 import { createParser } from 'eventsource-parser'
 import _ from 'lodash'
+import { latexConfig } from './config'
 
 export default class Base {
     public name = 'Unknown'
@@ -15,6 +16,7 @@ export default class Base {
 
     async chat(messages: Message[], onResultUpdated?: (data: { text: string, cancel(): void }) => void): Promise<string> {
         messages = await this.preprocessMessage(messages)
+        messages = this.injectSystemPrompt(this.name, messages)
         return await this._chat(messages, onResultUpdated)
     }
 
@@ -47,6 +49,30 @@ export default class Base {
 
     async preprocessMessage(messages: Message[]): Promise<Message[]> {
         return messages
+    }
+
+    /**
+     * 在系统提示中添加模型信息和全局配置
+     * @param model 模型名称
+     * @param messages 消息数组
+     * @returns 处理后的消息数组
+     */
+    protected injectSystemPrompt(model: string, messages: Message[]): Message[] {
+        const metadataPrompt = `
+Current model: ${model}
+Current date: ${new Date().toISOString()}
+${latexConfig.getLatexInstructions()}
+`
+        
+        let hasInjected = false
+        return messages.map((m) => {
+            if (m.role === 'system' && !hasInjected) {
+                m = { ...m }
+                m.content = metadataPrompt + m.content
+                hasInjected = true
+            }
+            return m
+        })
     }
 
     async handleSSE(response: Response, onMessage: (message: string) => void) {

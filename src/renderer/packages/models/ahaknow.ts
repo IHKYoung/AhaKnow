@@ -33,14 +33,18 @@ export default class AhaKnow extends Base {
     }
 
     async callChatCompletion(rawMessages: Message[], signal?: AbortSignal, onResultChange?: onResultChange): Promise<string> {
-        const messages = await populateAhaKnowMessage(rawMessages)
+        // 使用基类的injectSystemPrompt方法
+        const model = this.options.ahaknowModel || 'ahaknow-3.5'
+        const messages = super.injectSystemPrompt(model, rawMessages)
+        const ahaknowMessages = await populateAhaKnowMessage(messages)
+        
         const response = await this.post(
             `${API_ORIGIN}/api/ai/chat`,
             this.getHeaders(),
             {
                 uuid: this.config.uuid,
                 model: this.options.ahaknowModel || 'ahaknow-3.5',
-                messages,
+                messages: ahaknowMessages,
                 temperature: this.options.temperature,
                 language: this.options.language,
                 stream: true,

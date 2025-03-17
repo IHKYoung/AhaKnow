@@ -1,51 +1,68 @@
+import React, { useMemo } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import rehypeKatex from 'rehype-katex'
-import remarkMath from 'remark-math'
 import remarkBreaks from 'remark-breaks'
+import remarkMath from 'remark-math'
+import rehypeKatex from 'rehype-katex'
+import { useAtomValue } from 'jotai'
+import { enableLatexRenderingAtom, temporaryDisableLatexAtom } from '../stores/atoms'
+import { sanitizeUrl } from '@braintree/sanitize-url'
+import 'katex/dist/katex.min.css' // `rehype-katex` does not import the CSS for you
+import { copyToClipboard } from '@/packages/navigator'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '@mui/material'
-import { useMemo } from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { a11yDark, atomDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import ContentCopyIcon from '@mui/icons-material/ContentCopy'
+import CheckIcon from '@mui/icons-material/Check'
 import * as toastActions from '../stores/toastActions'
-import { sanitizeUrl } from '@braintree/sanitize-url'
-
-import 'katex/dist/katex.min.css' // `rehype-katex` does not import the CSS for you
-import { copyToClipboard } from '@/packages/navigator'
 
 export default function Markdown(props: {
     children: string
     hiddenCodeCopyButton?: boolean
     className?: string
+    disableLatex?: boolean // 是否禁用LaTeX渲染，用于引用面板等场景
 }) {
-    const { children, hiddenCodeCopyButton, className } = props
-    return useMemo(() => (
-        <ReactMarkdown
-            remarkPlugins={
-                [remarkGfm, remarkMath, remarkBreaks]
-            }
-            rehypePlugins={[rehypeKatex]}
-            className={`break-words ${className || ''}`}
-            urlTransform={(url) => sanitizeUrl(url)}
-            components={{
-                code: (props: any) => CodeBlock({ ...props, hiddenCodeCopyButton }),
-                a: ({ node, ...props }) => (
-                    <a
-                        {...props}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(e) => {
-                            e.stopPropagation()
-                        }}
-                    />
-                ),
-            }}
-        >
-            { children }
-        </ReactMarkdown>
-    ), [children])
+    const { children, hiddenCodeCopyButton, className, disableLatex } = props
+    const enableLatex = useAtomValue(enableLatexRenderingAtom)
+    const temporaryDisableLatex = useAtomValue(temporaryDisableLatexAtom)
+    
+    return useMemo(() => {
+        // 定义基本的remark插件
+        const remarkPlugins: any[] = [remarkGfm, remarkBreaks]
+        
+        // 如果启用LaTeX渲染且未明确禁用，添加remarkMath插件
+        if (enableLatex && !disableLatex && !temporaryDisableLatex) {
+            remarkPlugins.push(remarkMath)
+        }
+        
+        // 如果启用LaTeX渲染且未明确禁用，使用rehypeKatex插件
+        const rehypePlugins: any[] = (enableLatex && !disableLatex && !temporaryDisableLatex) ? [rehypeKatex] : []
+        
+        return (
+            <ReactMarkdown
+                remarkPlugins={remarkPlugins}
+                rehypePlugins={rehypePlugins}
+                className={`break-words ${className || ''}`}
+                urlTransform={(url) => sanitizeUrl(url)}
+                components={{
+                    code: (props: any) => <CodeBlock {...props} />,
+                    a: ({ node, ...props }) => (
+                        <a
+                            {...props}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => {
+                                e.stopPropagation()
+                            }}
+                        />
+                    ),
+                }}
+            >
+                { children }
+            </ReactMarkdown>
+        )
+    }, [children, enableLatex, hiddenCodeCopyButton, className, disableLatex, temporaryDisableLatex])
 }
 
 export function CodeBlock(props: any) {
@@ -63,7 +80,7 @@ export function CodeBlock(props: any) {
                     style={{
                         backgroundColor: theme.palette.mode === 'dark' ? 'var(--gray-800)' : 'var(--gray-100)',
                         padding: '2px 4px',
-                        marigin: '0 4px',
+                        margin: '0 4px',
                         borderRadius: '4px',
                         border: '1px solid',
                         borderColor: theme.palette.mode === 'dark' ? 'var(--gray-700)' : 'var(--gray-300)',

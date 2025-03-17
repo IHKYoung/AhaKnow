@@ -45,20 +45,21 @@ export default class SiliconFlow extends Base {
         signal?: AbortSignal,
         onResultChange?: onResultChange
     ): Promise<string> {
-        let messages = await populateSiliconFlowMessage(rawMessages, this.options.siliconCloudModel)
-
         const model =
             this.options.siliconCloudModel === 'custom-model'
                 ? this.options.siliconflowCustomModel || ''
                 : this.options.siliconCloudModel
-        messages = injectModelSystemPrompt(model, messages)
+
+        // 使用基类的injectSystemPrompt方法
+        const messages = super.injectSystemPrompt(model, rawMessages)
+        const siliconFlowMessages = await populateSiliconFlowMessage(messages, this.options.siliconCloudModel)
 
         const apiPath = this.options.apiPath || '/v1/chat/completions'
         const response = await this.post(
             `${this.options.apiHost}${apiPath}`,
             this.getHeaders(),
             {
-                messages,
+                messages: siliconFlowMessages,
                 model,
                 max_tokens: undefined,
                 temperature: this.options.temperature,
@@ -141,18 +142,6 @@ export async function populateSiliconFlowMessageText(rawMessages: Message[]): Pr
         role: m.role,
         content: m.content,
     }))
-    return messages
-}
-
-export function injectModelSystemPrompt(model: string, messages: SiliconFlowMessage[]) {
-    for (const message of messages) {
-        if (message.role === 'system') {
-            if (typeof message.content == 'string') {
-                message.content = `Current model: ${model}\n\n` + message.content
-            }
-            break
-        }
-    }
     return messages
 }
 

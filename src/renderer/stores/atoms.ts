@@ -34,6 +34,8 @@ export const fontSizeAtom = focusAtom(settingsAtom, (optic) => optic.prop('fontS
 export const spellCheckAtom = focusAtom(settingsAtom, (optic) => optic.prop('spellCheck'))
 export const allowReportingAndTrackingAtom = focusAtom(settingsAtom, (optic) => optic.prop('allowReportingAndTracking'))
 export const enableMarkdownRenderingAtom = focusAtom(settingsAtom, (optic) => optic.prop('enableMarkdownRendering'))
+export const enableLatexRenderingAtom = focusAtom(settingsAtom, (optic) => optic.prop('enableLatexRendering'))
+export const temporaryDisableLatexAtom = atom<boolean>(false) // 临时禁用LaTeX渲染，用于选择文本时
 export const autoGenerateTitleAtom = focusAtom(settingsAtom, (optic) => optic.prop('autoGenerateTitle'))
 
 export const licenseDetailAtom = focusAtom(settingsAtom, (optic) => optic.prop('licenseDetail'))
@@ -128,6 +130,7 @@ export interface ReferenceItem {
     userNote?: string // 用户对引用的补充说明
     sessionId?: string // 引用来源的会话ID
     messageId?: string // 引用来源的消息ID
+    containsLatex?: boolean // 是否包含LaTeX标记，用于决定是否禁用LaTeX渲染
 }
 
 export const referencesAtom = atomWithStorage<ReferenceItem[]>(StorageKey.References, [], storage)

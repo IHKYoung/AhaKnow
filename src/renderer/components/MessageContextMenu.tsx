@@ -12,6 +12,7 @@ import { Menu, MenuItem } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { useSetAtom, useAtom } from 'jotai'
 import * as atoms from '../stores/atoms'
+import { temporaryDisableLatexAtom } from '../stores/atoms'
 import { addReference } from './ReferencePanel'
 import { Message } from '../../shared/types'
 
@@ -22,6 +23,7 @@ interface Props {
   } | null
   onClose: () => void
   selectedText: string
+  selectedRange: {start: number, end: number} | null
   sourceMessage: Message
   messageIndex: number
   sessionId?: string
@@ -56,17 +58,29 @@ function getMessageContext(message: Message, selectedText: string): string {
 
 export default function MessageContextMenu(props: Props) {
   const { t } = useTranslation()
-  const { anchorPosition, onClose, selectedText, sourceMessage, messageIndex, sessionId, sessionName } = props
+  const { anchorPosition, onClose, selectedText, selectedRange, sourceMessage, messageIndex, sessionId, sessionName } = props
   const [references, setReferences] = useAtom(atoms.referencesAtom)
   const [isOpen, setIsOpen] = useAtom(atoms.referencePanelOpenAtom)
+  const setTemporaryDisableLatex = useSetAtom(temporaryDisableLatexAtom)
+
+  // 在组件卸载时关闭LaTeX渲染
+  useEffect(() => {
+    return () => {
+      // 当组件卸载时，关闭LaTeX渲染
+      setTemporaryDisableLatex(false)
+    }
+  }, [])
+
+  // 处理关闭菜单事件
+  const handleClose = () => {
+    // 当用户关闭菜单时，关闭LaTeX渲染
+    setTemporaryDisableLatex(false)
+    onClose()
+  }
 
   const handleAddToReferences = () => {
-    if (!selectedText) return
-    
-    // 生成来源信息，例如 "AI回复 #3" 或 "用户问题 #2"
-    const sourceType = sourceMessage.role === 'assistant' ? t('Assistant Reply') as string : 
-                      sourceMessage.role === 'user' ? t('User Question') as string : 
-                      t('System Information') as string
+    // 确定消息来源类型（AI或用户）
+    const sourceType = sourceMessage.role === 'assistant' ? t('AI Reply') : t('User Question')
     
     // 如果有会话名称，则添加到来源信息中
     const sessionInfo = sessionName ? ` (${sessionName})` : ''
@@ -75,7 +89,7 @@ export default function MessageContextMenu(props: Props) {
     // 获取消息的上下文信息
     const context = getMessageContext(sourceMessage, selectedText)
     
-    // 添加到引用列表
+    // 添加到引用列表 - 直接使用原始文本，不进行LaTeX渲染
     const newRef = addReference(selectedText, source, context, sessionId, sourceMessage.id)
     setReferences([...references, newRef])
     
@@ -84,13 +98,16 @@ export default function MessageContextMenu(props: Props) {
       setIsOpen(true)
     }
     
-    onClose()
+    // 添加到深度对话前，关闭LaTeX渲染
+    setTemporaryDisableLatex(false)
+    
+    handleClose()
   }
 
   return (
     <Menu
       open={anchorPosition !== null}
-      onClose={onClose}
+      onClose={handleClose}
       anchorReference="anchorPosition"
       anchorPosition={
         anchorPosition !== null

@@ -25,6 +25,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { currentSessionIdAtom } from '../stores/atoms'
 import { referencePanelWidth } from '../MainPane'
 import { headerHeight } from '../Sidebar'
+import Markdown from './Markdown'
 
 export default function ReferencePanel() {
     const { t } = useTranslation()
@@ -276,9 +277,19 @@ export default function ReferencePanel() {
                                 </Box>
                             </Box>
 
-                            <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-                                {ref.content}
-                            </Typography>
+                            {/* 引用内容 */}
+                            <Box sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                                {ref.containsLatex && (
+                                    <Box sx={{ mb: 1, p: 1, bgcolor: 'info.main', color: 'info.contrastText', borderRadius: 1, fontSize: '0.8rem' }}>
+                                        <Typography variant="caption">
+                                            注意：引用内容中包含LaTeX公式，已禁用渲染以确保原始内容的准确性
+                                        </Typography>
+                                    </Box>
+                                )}
+                                <Markdown disableLatex={ref.containsLatex}>
+                                    {ref.content}
+                                </Markdown>
+                            </Box>
 
                             {/* 上下文信息 */}
                             {ref.context && (
@@ -293,9 +304,9 @@ export default function ReferencePanel() {
                                     </Button>
                                     <Collapse in={expandedItems[ref.id]}>
                                         <Box sx={{ mt: 1, p: 1, bgcolor: 'action.hover', borderRadius: 1 }}>
-                                            <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: 'pre-wrap' }}>
+                                            <Markdown disableLatex={ref.containsLatex}>
                                                 {ref.context}
-                                            </Typography>
+                                            </Markdown>
                                         </Box>
                                     </Collapse>
                                 </Box>
@@ -320,10 +331,16 @@ export default function ReferencePanel() {
                                     </Box>
                                 </Box>
                             ) : ref.userNote ? (
-                                <Box sx={{ mt: 1, p: 1, bgcolor: 'primary.main', color: 'primary.contrastText', borderRadius: 1 }}>
-                                    <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
-                                        {ref.userNote}
-                                    </Typography>
+                                <Box sx={{ mt: 1, display: 'flex', alignItems: 'flex-start' }}>
+                                    <TipsAndUpdatesOutlinedIcon 
+                                        fontSize="small" 
+                                        sx={{ mr: 1, mt: 0.5, color: 'text.secondary' }} 
+                                    />
+                                    <Box>
+                                        <Markdown disableLatex={ref.containsLatex}>
+                                            {ref.userNote}
+                                        </Markdown>
+                                    </Box>
                                 </Box>
                             ) : null}
                         </Paper>
@@ -345,6 +362,11 @@ export default function ReferencePanel() {
  * @returns 新添加的引用项
  */
 export function addReference(content: string, source: string, context?: string, sessionId?: string, messageId?: string, userNote?: string): ReferenceItem {
+    // 检测内容是否包含LaTeX公式
+    const latexRegex = /\$\$[\s\S]*?\$\$|\$[^\$\n]+?\$/g
+    const containsLatex = latexRegex.test(content) || 
+                        (context ? latexRegex.test(context) : false)
+
     const newRef: ReferenceItem = {
         id: uuidv4(),
         content,
@@ -352,7 +374,8 @@ export function addReference(content: string, source: string, context?: string, 
         context,
         sessionId,
         messageId,
-        userNote
+        userNote,
+        containsLatex // 标记是否包含LaTeX公式，用于渲染时的处理
     }
     return newRef
 }
