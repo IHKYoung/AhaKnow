@@ -20,6 +20,7 @@ import {
     openSettingDialogAtom,
     enableMarkdownRenderingAtom,
     currentSessionNameAtom,
+    settingsAtom,
 } from '../stores/atoms'
 import { currsentSessionPicUrlAtom, showTokenUsedAtom } from '../stores/atoms'
 import * as scrollActions from '../stores/scrollActions'
@@ -55,6 +56,7 @@ export default function Message(props: Props) {
     const showWordCount = useAtomValue(showWordCountAtom)
     const enableMarkdownRendering = useAtomValue(enableMarkdownRenderingAtom)
     const currentSessionPicUrl = useAtomValue(currsentSessionPicUrlAtom)
+    const settings = useAtomValue(settingsAtom)
     const setOpenSettingWindow = useSetAtom(openSettingDialogAtom)
     const sessionName = useAtomValue(currentSessionNameAtom)
 
@@ -198,14 +200,25 @@ export default function Message(props: Props) {
                                     <SmartToyIcon fontSize='small' />
                                 </Avatar>
                             ),
-                            user: (
+                            user: settings.userAvatar ? (
                                 <Avatar
+                                    src={settings.userAvatar}
                                     sx={{
                                         width: '28px',
                                         height: '28px',
                                     }}
                                     className='cursor-pointer'
-                                    onClick={() => setOpenSettingWindow('chat')}
+                                    onClick={() => setOpenSettingWindow('profile')}
+                                />
+                            ) : (
+                                <Avatar
+                                    sx={{
+                                        backgroundColor: theme.palette.primary.main,
+                                        width: '28px',
+                                        height: '28px',
+                                    }}
+                                    className='cursor-pointer'
+                                    onClick={() => setOpenSettingWindow('profile')}
                                 >
                                     <PersonIcon fontSize='small' />
                                 </Avatar>

@@ -95,7 +95,7 @@ html[data-theme='dark'] {
 .loading {
     width: 20px;
     height: 20px;
-    border: 2px solid #1976d2;
+    border: 2px solid #3f87d5;
     border-bottom-color: transparent;
     border-radius: 50%;
     display: inline-block;

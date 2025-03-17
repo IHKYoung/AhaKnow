@@ -52,12 +52,52 @@ export function getThemeDesign(realTheme: 'light' | 'dark', fontSize: number): T
     return {
         palette: {
             mode: realTheme,
+            // 舒适的蓝色主色调
+            primary: {
+                main: realTheme === 'light' ? '#3f87d5' : '#82b1ff', // 舒适蓝
+                light: realTheme === 'light' ? '#6fb0ff' : '#b6e3ff',
+                dark: realTheme === 'light' ? '#1565c0' : '#5472d3',
+                contrastText: '#ffffff',
+            },
+            // 舒适的绿色次要色调
+            secondary: {
+                main: realTheme === 'light' ? '#4caf50' : '#81c784', // 舒适绿
+                light: realTheme === 'light' ? '#80e27e' : '#b2fab4',
+                dark: realTheme === 'light' ? '#087f23' : '#519657',
+                contrastText: '#ffffff',
+            },
+            // 功能色
+            error: {
+                main: realTheme === 'light' ? '#e57373' : '#ff8a80', // 柔和红
+            },
+            warning: {
+                main: realTheme === 'light' ? '#ffb74d' : '#ffd180', // 温和橙
+            },
+            info: {
+                main: realTheme === 'light' ? '#64b5f6' : '#80d8ff', // 浅蓝
+            },
+            success: {
+                main: realTheme === 'light' ? '#81c784' : '#b2fab4', // 温和绿
+            },
             ...(realTheme === 'light'
-                ? {}
+                ? {
+                    background: {
+                        default: '#ffffff', // 恢复为白色背景
+                        paper: '#ffffff',
+                    },
+                    text: {
+                        primary: 'rgba(0, 0, 0, 0.87)',
+                        secondary: 'rgba(0, 0, 0, 0.6)',
+                    },
+                }
                 : {
                     background: {
                         default: 'rgb(40, 40, 40)',
                         paper: 'rgb(40, 40, 40)',
+                    },
+                    text: {
+                        primary: '#ffffff',
+                        secondary: 'rgba(255, 255, 255, 0.7)',
                     },
                 }),
         },

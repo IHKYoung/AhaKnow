@@ -147,11 +147,11 @@ export interface Settings extends ModelSettings {
 
     userAvatarKey?: string
     
-    // u7528u6237u4fe1u606fu76f8u5173u5b57u6bb5
-    userAvatar?: string // u7528u6237u5934u50cfu6570u636euff08base64u683cu5f0fuff09
-    userName?: string // u7528u6237u540du79f0
-    userDescription?: string // u7528u6237u81eau6211u4ecbu7ecd
-    userPreferences?: string // u7528u6237u504fu597du8bbeu7f6e
+    // 用户信息相关字段
+    userAvatar?: string // 用户头像数据（base64格式）
+    userName?: string // 用户名称
+    userDescription?: string // 用户自我介绍
+    userPreferences?: string // 用户偏好设置
 
     enableMarkdownRendering: boolean
 
