@@ -6,7 +6,7 @@ import * as atoms from '../stores/atoms'
 import { useSetAtom } from 'jotai'
 import * as sessionActions from '../stores/sessionActions'
 import {
-    Bot,
+    BotMessageSquare,
     Settings2,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -127,7 +127,7 @@ export default function InputBox(props: Props) {
                             }
                             tooltipPlacement='top'
                         >
-                            <Settings2 size='22' strokeWidth={1} />
+                            <Settings2 size='24' strokeWidth={1} />
                         </MiniButton>
                     </div>
                     <div className='flex flex-row items-center'>
@@ -143,7 +143,7 @@ export default function InputBox(props: Props) {
                             tooltipPlacement='top'
                             onClick={() => handleSubmit()}
                         >
-                            <Bot size='22' strokeWidth={2} />
+                            <BotMessageSquare size='24' strokeWidth={2} />
                         </MiniButton>
                     </div>
                 </div>
