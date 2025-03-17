@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useRef, useState, useEffect } from 'react'
 import { Typography, useTheme, Box } from '@mui/material'
 import { SessionType, createMessage } from '../../shared/types'
 import { useTranslation } from 'react-i18next'
@@ -41,13 +41,37 @@ export default function InputBox(props: Props) {
         trackingEvent('send_message', { event_category: 'user' })
     }
 
+    // 设置文本区域的最小和最大高度
     const minTextareaHeight = 66
-    const maxTextareaHeight = 96
+    const maxTextareaHeight = 200 // 增加最大高度限制
 
+    // 自动调整文本区域高度的函数
+    const adjustTextareaHeight = () => {
+        const textarea = inputRef.current
+        if (textarea) {
+            // 重置高度以获取正确的scrollHeight
+            textarea.style.height = minTextareaHeight + 'px'
+            // 计算新高度，但不超过最大高度
+            const newHeight = Math.min(textarea.scrollHeight, maxTextareaHeight)
+            textarea.style.height = newHeight + 'px'
+        }
+    }
+
+    // 监听输入变化，调整高度
     const onMessageInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
         const input = event.target.value
         setMessageInput(input)
     }
+
+    // 在输入内容变化时调整高度
+    useEffect(() => {
+        adjustTextareaHeight()
+    }, [messageInput])
+
+    // 组件挂载时初始化高度
+    useEffect(() => {
+        adjustTextareaHeight()
+    }, [])
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
         if (
@@ -126,16 +150,16 @@ export default function InputBox(props: Props) {
                 <div className='w-full pl-1 pb-2'>
                     <textarea
                         className={cn(
-                            `w-full max-h-[${maxTextareaHeight}px]`,
-                            'overflow-y resize-none border-none outline-none',
+                            'w-full overflow-y-auto resize-none border-none outline-none',
                             'bg-transparent p-1'
                         )}
                         value={messageInput} onChange={onMessageInput}
                         onKeyDown={onKeyDown}
                         ref={inputRef}
                         style={{
-                            height: 'auto',
-                            minHeight: minTextareaHeight + 'px',
+                            height: minTextareaHeight + 'px', // 初始高度
+                            maxHeight: maxTextareaHeight + 'px',
+                            overflowY: messageInput && inputRef.current && inputRef.current.scrollHeight > maxTextareaHeight ? 'auto' : 'hidden',
                             color: theme.palette.text.primary,
                             fontFamily: theme.typography.fontFamily,
                             fontSize: theme.typography.body1.fontSize,

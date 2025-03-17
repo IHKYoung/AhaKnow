@@ -17,7 +17,7 @@ export default function MainPane(props: Props) {
     const [referencePanelOpen] = useAtom(atoms.referencePanelOpenAtom)
     const [sidebarExpanded] = useAtom(atoms.sidebarExpandedAtom)
 
-    // 
+    // 左侧收缩/展开状态下的宽度
     const currentDrawerWidth = sidebarExpanded ? drawerWidth : collapsedDrawerWidth
 
     return (
