@@ -6,7 +6,7 @@ import * as atoms from '../stores/atoms'
 import { useSetAtom } from 'jotai'
 import * as sessionActions from '../stores/sessionActions'
 import {
-    SendHorizontal,
+    Bot,
     Settings2,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -100,7 +100,7 @@ export default function InputBox(props: Props) {
             sx={{
                 padding: '16px',
                 backgroundColor: theme.palette.background.paper,
-                boxShadow: '0 -4px 6px -1px rgba(0, 0, 0, 0.05)',
+                boxShadow: `var(--shadow-top)`,
                 position: 'relative',
                 zIndex: 10,
                 marginTop: '2px',
@@ -109,14 +109,15 @@ export default function InputBox(props: Props) {
             <div className={cn('w-full mx-auto flex flex-col')}>
                 <div className='flex flex-row flex-nowrap justify-between py-1'>
                     <div className='flex flex-row items-center'>
-                        <MiniButton className='mr-2 hover:bg-transparent' style={{ color: theme.palette.text.primary }}
+                        <div 
+                            className='flex items-center justify-center cursor-pointer mr-2'
                             onClick={() => {
-                                setEasterEgg(true)
-                                setTimeout(() => setEasterEgg(false), 1000)
+                                setEasterEgg(true);
+                                setTimeout(() => setEasterEgg(false), 500);
                             }}
                         >
-                            <img className={cn('w-5 h-5', easterEgg ? 'animate-spin' : '')} src={icon} />
-                        </MiniButton>
+                            <img className={cn('w-6 h-6', easterEgg ? 'bounce' : '')} src={icon} />
+                        </div>
                         <MiniButton className='mr-2' style={{ color: theme.palette.text.primary }}
                             onClick={() => setChatConfigDialogSession(sessionActions.getCurrentSession())}
                             tooltipTitle={
@@ -132,8 +133,7 @@ export default function InputBox(props: Props) {
                     <div className='flex flex-row items-center'>
                         <MiniButton className='w-8 ml-2'
                             style={{
-                                color: theme.palette.getContrastText(theme.palette.primary.main),
-                                backgroundColor: theme.palette.primary.main,
+                                color: theme.palette.primary.main,
                             }}
                             tooltipTitle={
                                 <Typography variant="caption">
@@ -143,7 +143,7 @@ export default function InputBox(props: Props) {
                             tooltipPlacement='top'
                             onClick={() => handleSubmit()}
                         >
-                            <SendHorizontal size='22' strokeWidth={1} />
+                            <Bot size='22' strokeWidth={2} />
                         </MiniButton>
                     </div>
                 </div>

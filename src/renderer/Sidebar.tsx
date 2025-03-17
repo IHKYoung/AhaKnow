@@ -65,10 +65,10 @@ export default function Sidebar(props: Props) {
                 width: sidebarExpanded ? `${drawerWidth}rem` : `${collapsedDrawerWidth}rem`,
                 borderRightWidth: '1px',
                 borderRightStyle: 'solid',
-                borderRightColor: 'rgba(0, 0, 0, 0.06)',
+                borderRightColor: `var(--black-alpha-06)`,
                 backgroundColor: theme.palette.background.paper,
                 transition: 'width 0.3s ease-in-out',
-                boxShadow: '0 0 10px rgba(0, 0, 0, 0.03)',
+                boxShadow: `var(--shadow-medium)`,
             }}
         >
             <div className="ToolBar h-full">
@@ -89,9 +89,25 @@ export default function Sidebar(props: Props) {
                             <>
                                 <Box>
                                     <a
-                                        href="https://github.com/IHKYoung/AhaKnow"
+                                        href="https://ahaknow.com"
                                         target="_blank"
                                         className="flex items-center no-underline"
+                                        onClick={(e) => {
+                                            // 阻止默认行为，防止立即跳转
+                                            e.preventDefault();
+                                            // 获取图标元素
+                                            const imgElement = e.currentTarget.querySelector('img');
+                                            if (imgElement) {
+                                                // 添加跳动动画类
+                                                imgElement.classList.add('bounce');
+                                                // 动画结束后移除类
+                                                setTimeout(() => {
+                                                    imgElement.classList.remove('bounce');
+                                                    // 动画结束后跳转
+                                                    window.open('https://ahaknow.com', '_blank');
+                                                }, 500);
+                                            }
+                                        }}
                                     >
                                         <img src={icon} className="w-8 h-8 mr-3" />
                                         <div className="flex flex-col items-start">
@@ -128,7 +144,7 @@ export default function Sidebar(props: Props) {
                         sx={{ 
                             mt: 'auto',
                             pt: 2,
-                            boxShadow: 'inset 0 1px 0 rgba(0, 0, 0, 0.03)',
+                            boxShadow: `var(--shadow-inset)`,
                             backgroundColor: theme.palette.background.paper,
                         }}
                     >

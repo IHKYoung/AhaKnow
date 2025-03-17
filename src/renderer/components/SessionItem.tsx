@@ -109,7 +109,7 @@ function _SessionItem(props: Props) {
                     disableRipple
                     sx={{
                         '&:hover': {
-                            backgroundColor: 'rgba(255, 0, 0, 0.1)',
+                            backgroundColor: 'var(--error-alpha-10)',
                         },
                     }}
                 >

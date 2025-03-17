@@ -1,6 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind CSS 导入 */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@import './theme-variables.css';
 
 body {
     margin: 0;
@@ -24,7 +26,7 @@ html > body {
 
 html[data-theme='dark'] {
     .ToolBar {
-        background-color: rgb(40, 40, 40);
+        background-color: var(--background-default);
     }
 
     ::-webkit-scrollbar {
@@ -40,17 +42,17 @@ html[data-theme='dark'] {
         border-radius: 6px;
     }
     ::-webkit-scrollbar:hover {
-        background-color: #333333;
+        background-color: var(--gray-800);
     }
     ::scrollbar:hover {
-        background-color: #333333;
+        background-color: var(--gray-800);
     }
     ::-webkit-scrollbar-thumb {
-        background-color: #b1b1b1;
+        background-color: var(--gray-500);
         border-radius: 6px;
     }
     ::-webkit-scrollbar-thumb:hover {
-        background-color: #8c8c8c;
+        background-color: var(--gray-400);
     }
     ::-webkit-scrollbar-track {
         border-radius: 6px;
@@ -60,13 +62,13 @@ html[data-theme='dark'] {
     }
 
     a {
-        color: #fff;
+        color: var(--text-primary);
     }
 }
 
 html[data-theme='light'] {
     .ToolBar {
-        background-color: #fff;
+        background-color: var(--background-paper);
     }
 
     ::-webkit-scrollbar {
@@ -82,17 +84,17 @@ html[data-theme='light'] {
         border-radius: 6px;
     }
     ::-webkit-scrollbar:hover {
-        background-color: #f5f5f5;
+        background-color: var(--gray-100);
     }
     ::scrollbar:hover {
-        background-color: #f5f5f5;
+        background-color: var(--gray-100);
     }
     ::-webkit-scrollbar-thumb {
-        background-color: #c6c6c6;
+        background-color: var(--gray-400);
         border-radius: 6px;
     }
     ::-webkit-scrollbar-thumb:hover {
-        background-color: #a0a0a0;
+        background-color: var(--gray-600);
     }
     ::-webkit-scrollbar-track {
         border-radius: 6px;
@@ -102,7 +104,7 @@ html[data-theme='light'] {
     }
 
     a {
-        color: #333;
+        color: var(--text-primary);
     }
 }
 

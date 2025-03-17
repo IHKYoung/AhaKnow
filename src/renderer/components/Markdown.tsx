@@ -61,12 +61,12 @@ export function CodeBlock(props: any) {
                     {...rest}
                     className={className}
                     style={{
-                        backgroundColor: theme.palette.mode === 'dark' ? '#333' : '#f1f1f1',
+                        backgroundColor: theme.palette.mode === 'dark' ? 'var(--gray-800)' : 'var(--gray-100)',
                         padding: '2px 4px',
                         marigin: '0 4px',
                         borderRadius: '4px',
                         border: '1px solid',
-                        borderColor: theme.palette.mode === 'dark' ? '#444' : '#ddd',
+                        borderColor: theme.palette.mode === 'dark' ? 'var(--gray-700)' : 'var(--gray-300)',
                     }}
                 >
                     {children}
@@ -80,7 +80,7 @@ export function CodeBlock(props: any) {
                         display: 'flex',
                         justifyContent: 'space-between',
                         width: '100%',
-                        backgroundColor: 'rgb(50, 50, 50)',
+                        backgroundColor: 'var(--gray-800)',
                         fontFamily:
                             'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
                         borderTopLeftRadius: '0.3rem',
@@ -92,7 +92,7 @@ export function CodeBlock(props: any) {
                     <span
                         style={{
                             textDecoration: 'none',
-                            color: 'gray',
+                            color: 'var(--gray-500)',
                             padding: '2px',
                             margin: '2px 10px 0 10px',
                         }}
@@ -104,13 +104,13 @@ export function CodeBlock(props: any) {
                             <ContentCopyIcon
                                 sx={{
                                     textDecoration: 'none',
-                                    color: 'white',
+                                    color: 'var(--text-primary)',
                                     padding: '1px',
                                     margin: '2px 10px 0 10px',
                                     cursor: 'pointer',
                                     opacity: 0.5,
                                     ':hover': {
-                                        backgroundColor: 'rgb(80, 80, 80)',
+                                        backgroundColor: 'var(--gray-700)',
                                         opacity: 1,
                                     },
                                 }}

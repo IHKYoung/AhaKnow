@@ -137,7 +137,7 @@ export default function ReferencePanel() {
                 width: `${referencePanelWidth}rem`,
                 height: '100%',
                 bgcolor: 'background.paper',
-                boxShadow: '-4px 0 10px -3px rgba(0, 0, 0, 0.05)',
+                boxShadow: `var(--shadow-left)`,
                 display: 'flex',
                 flexDirection: 'column',
                 zIndex: 1000,
@@ -149,11 +149,11 @@ export default function ReferencePanel() {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     padding: '12px 16px',
-                    borderBottom: '1px solid rgba(0, 0, 0, 0.06)',
+                    borderBottom: `1px solid var(--black-alpha-06)`,
                     height: `${headerHeight}rem`,
                     boxSizing: 'border-box',  // 确保边框包含在高度内
                     backgroundColor: 'background.paper',
-                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.02)',
+                    boxShadow: `var(--shadow-light)`,
                     position: 'relative',
                     zIndex: 10,
                 }}
@@ -165,7 +165,7 @@ export default function ReferencePanel() {
                         <Box sx={{ 
                             ml: 1, 
                             bgcolor: 'primary.main', 
-                            color: 'white', 
+                            color: 'primary.contrastText', 
                             borderRadius: '50%', 
                             width: 20, 
                             height: 20, 
@@ -320,7 +320,7 @@ export default function ReferencePanel() {
                                     </Box>
                                 </Box>
                             ) : ref.userNote ? (
-                                <Box sx={{ mt: 1, p: 1, bgcolor: 'primary.light', color: 'primary.contrastText', borderRadius: 1 }}>
+                                <Box sx={{ mt: 1, p: 1, bgcolor: 'primary.main', color: 'primary.contrastText', borderRadius: 1 }}>
                                     <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
                                         {ref.userNote}
                                     </Typography>

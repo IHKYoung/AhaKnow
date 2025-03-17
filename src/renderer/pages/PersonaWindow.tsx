@@ -350,7 +350,7 @@ function MiniItem(props: MiniItemProps) {
                             disableRipple
                             sx={{
                                 '&:hover': {
-                                    backgroundColor: 'rgba(255, 0, 0, 0.1)',
+                                    backgroundColor: 'var(--error-alpha-10)',
                                 },
                             }}
                         >

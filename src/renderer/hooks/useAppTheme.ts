@@ -49,57 +49,86 @@ export default function useAppTheme() {
 }
 
 export function getThemeDesign(realTheme: 'light' | 'dark', fontSize: number): ThemeOptions {
+    // 使用 CSS 变量来定义颜色
+    // 这里的颜色值应与 theme-variables.css 中的变量保持一致
+    const getCssVar = (varName: string): string => {
+        // 获取 CSS 变量的值
+        if (typeof window !== 'undefined') {
+            const value = getComputedStyle(document.documentElement).getPropertyValue(`--${varName}`).trim();
+            if (value) return value;
+        }
+        // 如果是在服务器端渲染，返回默认值
+        const lightDefaults: Record<string, string> = {
+            'primary-main': '#4db6ac',
+            'primary-light': '#82e9de',
+            'primary-dark': '#00867d',
+            'secondary-main': '#4caf50',
+            'secondary-light': '#80e27e',
+            'secondary-dark': '#087f23',
+            'error-main': '#e57373',
+            'warning-main': '#ffb74d',
+            'info-main': '#64b5f6',
+            'success-main': '#81c784',
+            'background-default': '#ffffff',
+            'background-paper': '#ffffff',
+        };
+        
+        const darkDefaults: Record<string, string> = {
+            'primary-main': '#80cbc4',
+            'primary-light': '#b2fef7',
+            'primary-dark': '#4f9a94',
+            'secondary-main': '#81c784',
+            'secondary-light': '#b2fab4',
+            'secondary-dark': '#519657',
+            'error-main': '#ff8a80',
+            'warning-main': '#ffd180',
+            'info-main': '#80d8ff',
+            'success-main': '#b2fab4',
+            'background-default': 'rgb(40, 40, 40)',
+            'background-paper': 'rgb(40, 40, 40)',
+        };
+        
+        return realTheme === 'light' 
+            ? (lightDefaults[varName] || '#000000') 
+            : (darkDefaults[varName] || '#ffffff');
+    };
+
     return {
         palette: {
             mode: realTheme,
-            // 舒适的蓝色主色调
+            // 主色调
             primary: {
-                main: realTheme === 'light' ? '#3f87d5' : '#82b1ff', // 舒适蓝
-                light: realTheme === 'light' ? '#6fb0ff' : '#b6e3ff',
-                dark: realTheme === 'light' ? '#1565c0' : '#5472d3',
+                main: getCssVar('primary-main'),
+                light: getCssVar('primary-light'),
+                dark: getCssVar('primary-dark'),
                 contrastText: '#ffffff',
             },
-            // 舒适的绿色次要色调
+            // 次要色调
             secondary: {
-                main: realTheme === 'light' ? '#4caf50' : '#81c784', // 舒适绿
-                light: realTheme === 'light' ? '#80e27e' : '#b2fab4',
-                dark: realTheme === 'light' ? '#087f23' : '#519657',
+                main: getCssVar('secondary-main'),
+                light: getCssVar('secondary-light'),
+                dark: getCssVar('secondary-dark'),
                 contrastText: '#ffffff',
             },
-            // 功能色
+            // 错误色
             error: {
-                main: realTheme === 'light' ? '#e57373' : '#ff8a80', // 柔和红
+                main: getCssVar('error-main'),
             },
             warning: {
-                main: realTheme === 'light' ? '#ffb74d' : '#ffd180', // 温和橙
+                main: getCssVar('warning-main'),
             },
             info: {
-                main: realTheme === 'light' ? '#64b5f6' : '#80d8ff', // 浅蓝
+                main: getCssVar('info-main'),
             },
             success: {
-                main: realTheme === 'light' ? '#81c784' : '#b2fab4', // 温和绿
+                main: getCssVar('success-main'),
             },
-            ...(realTheme === 'light'
-                ? {
-                    background: {
-                        default: '#ffffff', // 恢复为白色背景
-                        paper: '#ffffff',
-                    },
-                    text: {
-                        primary: 'rgba(0, 0, 0, 0.87)',
-                        secondary: 'rgba(0, 0, 0, 0.6)',
-                    },
-                }
-                : {
-                    background: {
-                        default: 'rgb(40, 40, 40)',
-                        paper: 'rgb(40, 40, 40)',
-                    },
-                    text: {
-                        primary: '#ffffff',
-                        secondary: 'rgba(255, 255, 255, 0.7)',
-                    },
-                }),
+            background: {
+                default: getCssVar('background-default'),
+                paper: getCssVar('background-paper'),
+            },
+            // 文字颜色使用 Material-UI 的默认值
+            // 因为 mode 会影响文字颜色，所以这里不需要手动设置
         },
         typography: {
             fontSize,
