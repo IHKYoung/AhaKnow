@@ -1,7 +1,10 @@
 /* 定义 LXGW WenKai Screen 字体 */
 @font-face {
     font-family: 'LXGW WenKai Screen';
-    src: url('./fonts/LXGWWenKaiScreen.ttf') format('truetype');
+    font-display: swap;
+    src: local('LXGW WenKai Screen'),
+         url('./fonts/LXGWWenKaiScreen.woff2') format('woff2'),
+         url('./fonts/LXGWWenKaiScreen.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }

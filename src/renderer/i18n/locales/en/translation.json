@@ -36,7 +36,7 @@
     "Close": "Close",
     "About Slogan": "All unknown can be understood; knowledge renders it fascinating. For insight, we explore; in boundlessness, new wisdom grows.",
     "About Introduction": "AhaKnow helps you explore the unknown with AI, think deeply, and gain inspiration. Within an infinite world, cultivate wisdom and experience the true joy of knowledge.",
-    "About Author": "Designed and created by <0>Clarke Young</0>",
+    "About Author": "Designed and created by Clarke Young",
     "Author Message": "“Dedicated to those who love deep thinking and yearn for enlightening insights.”",
     "Donate": "Donate",
     "Or Become a Sponsor": "Or become a sponsor",
@@ -236,5 +236,14 @@
     "Select Text and Right Click to Add to Deep Chat": "Select text and right-click to add to Deep Chat",
     "Assistant Reply": "ZhiJi",
     "User Question": "Me",
-    "System Information": "System Information"
+    "System Information": "System Information",
+    "Profile": "Myself",
+    "User Profile": "Define Myself",
+    "Your Name": "My Name",
+    "About You": "About Me",
+    "Your Preferences": "My Preferences",
+    "Upload Avatar": "Upload Avatar",
+    "How would you like the ZhiJi to address you?": "How would you like ZhiJi to call me?",
+    "Tell the ZhiJi about yourself (background, interests, etc.)": "Tell ZhiJi about myself (background, interests, etc.)",
+    "How would you like the ZhiJi to respond? (tone, style, level of detail, etc.)": "How would you like ZhiJi to respond to me? (tone, style, level of detail, etc.)"
 }

@@ -12,7 +12,9 @@ import ChatSettingTab from './ChatSettingTab'
 import DisplaySettingTab from './DisplaySettingTab'
 import ModelSettingTab from './ModelSettingTab'
 import AdvancedSettingTab from './AdvancedSettingTab'
+import UserProfileTab from './UserProfileTab'
 import SettingsIcon from '@mui/icons-material/Settings'
+import PersonIcon from '@mui/icons-material/Person'
 import { trackingEvent } from '@/packages/event'
 
 interface Props {
@@ -118,6 +120,16 @@ export default function SettingWindow(props: Props) {
                                 </span>
                             }
                         />
+                        {/* 考虑开通Premium之后才开启 */}
+                        <Tab
+                            value="profile"
+                            label={
+                                <span className="inline-flex justify-center items-center">
+                                    <PersonIcon fontSize="small" style={{ marginRight: 5 }} />
+                                    <span>{t('Profile')}</span>
+                                </span>
+                            }
+                        />
                         {/* <Tab label={t('Premium')} value='premium' /> */}
                     </Tabs>
                 </Box>
@@ -157,6 +169,15 @@ export default function SettingWindow(props: Props) {
                             setSettingsEdit({ ...settingsEdit, ...updated })
                         }}
                         onCancel={onCancel}
+                    />
+                )}
+
+                {currentTab === 'profile' && (
+                    <UserProfileTab
+                        settingsEdit={settingsEdit}
+                        setSettingsEdit={(updated) => {
+                            setSettingsEdit({ ...settingsEdit, ...updated })
+                        }}
                     />
                 )}
             </DialogContent>

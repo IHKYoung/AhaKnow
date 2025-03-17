@@ -36,7 +36,7 @@
     "Close": "Schließen",
     "About Slogan": "Alles Unbekannte kann erkannt werden; Wissen macht es interessant. Für tiefe Einsicht forschen wir, in Unendlichkeit wächst neue Weisheit.",
     "About Introduction": "AhaKnow hilft dir, das Unbekannte zu erforschen, tief zu denken und Einsichten zu gewinnen. Erlebe die wahre Freude am Wissen in einer grenzenlosen Welt.",
-    "About Author": "Entworfen und entwickelt von <0>Clarke Young</0>",
+    "About Author": "Entworfen und entwickelt von Clarke Young",
     "Author Message": "„Für alle, die tiefes Denken lieben und sich nach erleuchtenden Einsichten sehnen.“",
     "Donate": "Spenden",
     "Or Become a Sponsor": "Oder werden Sie Sponsor",
@@ -236,5 +236,14 @@
     "Select Text and Right Click to Add to Deep Chat": "Text auswählen und per Rechtsklick zum tiefgehenden Chat hinzufügen",
     "Assistant Reply": "ZhiJi",
     "User Question": "Ich",
-    "System Information": "Systeminformationen"
+    "System Information": "Systeminformationen",
+    "Profile": "Ich selbst",
+    "User Profile": "Mich definieren",
+    "Your Name": "Mein Name",
+    "About You": "über mich",
+    "Your Preferences": "Meine Präferenzen",
+    "Upload Avatar": "Avatar hochladen",
+    "How would you like the ZhiJi to address you?": "Wie soll ZhiJi mich ansprechen?",
+    "Tell the ZhiJi about yourself (background, interests, etc.)": "Erzähle ZhiJi über mich (Hintergrund, Interessen usw.)",
+    "How would you like the ZhiJi to respond? (tone, style, level of detail, etc.)": "Wie soll ZhiJi mir antworten? (Ton, Stil, Detailgrad usw.)"
 }

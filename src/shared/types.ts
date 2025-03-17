@@ -36,7 +36,7 @@ export interface Message {
     timestamp?: number
 }
 
-export type SettingWindowTab = 'ai' | 'display' | 'chat' | 'advanced'
+export type SettingWindowTab = 'ai' | 'display' | 'chat' | 'advanced' | 'profile'
 
 export type SessionType = 'chat'
 
@@ -146,6 +146,12 @@ export interface Settings extends ModelSettings {
     allowReportingAndTracking: boolean
 
     userAvatarKey?: string
+    
+    // u7528u6237u4fe1u606fu76f8u5173u5b57u6bb5
+    userAvatar?: string // u7528u6237u5934u50cfu6570u636euff08base64u683cu5f0fuff09
+    userName?: string // u7528u6237u540du79f0
+    userDescription?: string // u7528u6237u81eau6211u4ecbu7ecd
+    userPreferences?: string // u7528u6237u504fu597du8bbeu7f6e
 
     enableMarkdownRendering: boolean
 

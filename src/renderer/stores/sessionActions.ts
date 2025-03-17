@@ -278,16 +278,53 @@ export async function generateName(sessionId: string) {
 
 function genMessageContext(settings: Settings, msgs: Message[]) {
     const {
-        openaiMaxContextMessageCount
+        openaiMaxContextMessageCount,
+        userName,
+        userDescription,
+        userPreferences
     } = settings
     if (msgs.length === 0) {
         throw new Error('No messages to replay')
     }
+
+    // 构建用户信息系统消息
+    let userInfoContent = ''
+    if (userName || userDescription || userPreferences) {
+        userInfoContent = '\n\n# 用户信息\n'
+        
+        if (userName) {
+            userInfoContent += `\n用户名称: ${userName}\n`
+        }
+        
+        if (userDescription) {
+            userInfoContent += `\n用户背景: ${userDescription}\n`
+        }
+        
+        if (userPreferences) {
+            userInfoContent += `\n用户偏好: ${userPreferences}\n`
+        }
+    }
+
     const head = msgs[0].role === 'system' ? msgs[0] : undefined
+    let systemMessage: Message | undefined = head
+
+    // 如果有用户信息且已有系统消息，则合并内容
+    if (userInfoContent && systemMessage) {
+        systemMessage = {
+            ...systemMessage,
+            content: systemMessage.content + userInfoContent
+        }
+    } 
+    // 如果有用户信息但没有系统消息，创建新的系统消息
+    else if (userInfoContent && !systemMessage) {
+        systemMessage = createMessage('system', userInfoContent)
+    }
+
     if (head) {
         msgs = msgs.slice(1)
     }
-    let totalLen = head ? estimateTokensFromMessages([head]) : 0
+
+    let totalLen = systemMessage ? estimateTokensFromMessages([systemMessage]) : 0
     let prompts: Message[] = []
     for (let i = msgs.length - 1; i >= 0; i--) {
         const msg = msgs[i]
@@ -306,8 +343,8 @@ function genMessageContext(settings: Settings, msgs: Message[]) {
         prompts = [msg, ...prompts]
         totalLen += size
     }
-    if (head) {
-        prompts = [head, ...prompts]
+    if (systemMessage) {
+        prompts = [systemMessage, ...prompts]
     }
     return prompts
 }

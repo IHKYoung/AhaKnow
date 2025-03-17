@@ -14,6 +14,7 @@ export function copyToClipboard(text: string) {
     }
 }
 
+//* 这里会触发调试工具的提示
 const ua = navigator.userAgent
 
 export const getOS = (): 'Windows' | 'Mac' | 'Linux' | 'Android' | 'iOS' | 'Unknown' => {

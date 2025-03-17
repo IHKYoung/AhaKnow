@@ -56,6 +56,12 @@ export function settings(): Settings {
         ppioKey: '',
         ppioModel: 'deepseek/deepseek-r1/community',
 
+        // 用户信息配置
+        userAvatar: '',
+        userName: '',
+        userDescription: '',
+        userPreferences: '',
+
         autoGenerateTitle: true,
     }
 }

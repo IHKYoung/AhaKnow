@@ -36,7 +36,7 @@
     "Close": "关闭",
     "About Slogan": "凡未知，皆可识；因知识，而有趣。为洞见，致探索；于无涯，育新智。",
     "About Introduction": "AhaKnow，让AI助你探索未知，深度思考，启发洞见，在无涯世界中孕育智慧，感受知识的真正乐趣。",
-    "About Author": "由 <0>Clarke Young</0> 设计打造",
+    "About Author": "由 Clarke Young 设计打造",
     "Author Message": "“献给热爱深度思考，渴望洞见启发的你。”",
     "Donate": "捐赠",
     "Or Become a Sponsor": "或成为赞助商",
@@ -239,5 +239,14 @@
     "Add your note here": "在此添加你的补充说明",
     "Assistant Reply": "智己回复",
     "User Question": "我的疑惑",
-    "System Information": "系统信息"
+    "System Information": "系统信息",
+    "Profile": "自己",
+    "User Profile": "定义自己",
+    "Your Name": "我的名字",
+    "About You": "关于我",
+    "Your Preferences": "我的偏好",
+    "Upload Avatar": "我的头像",
+    "How would you like the ZhiJi to address you?": "希望智己如何称呼我？",
+    "Tell the ZhiJi about yourself (background, interests, etc.)": "告诉智己关于自己的信息（背景、兴趣等）",
+    "How would you like the ZhiJi to respond? (tone, style, level of detail, etc.)": "希望智己如何回应我？（语气、风格、详细程度等）"
 }

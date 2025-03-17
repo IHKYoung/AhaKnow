@@ -36,7 +36,7 @@
     "Close": "Закрыть",
     "About Slogan": "Всё неведомое можно познать; знание делает мир увлекательным. Ради прозрения мы исследуем; в бесконечности рождаем новую мудрость.",
     "About Introduction": "AhaKnow помогает вам исследовать неизведанное вместе с ИИ, глубоко размышлять и находить вдохновение. В безграничном мире взращивайте мудрость и ощутите истинную радость знания.",
-    "About Author": "Разработано и создано <0>Clarke Young</0>",
+    "About Author": "Разработано и создано Clarke Young",
     "Author Message": "«Посвящается всем, кто любит глубокое размышление и жаждет проницательных открытий.»",
     "Donate": "Пожертвовать",
     "Or Become a Sponsor": "Или стать спонсором",
@@ -234,7 +234,16 @@
     "Add to Deep Chat": "Добавить в глубокий диалог",
     "Clear Deep Chat": "Очистить глубокий диалог",
     "Select Text and Right Click to Add to Deep Chat": "Выделите текст и нажмите правой кнопкой, чтобы добавить в глубокий диалог",
-    "Assistant Reply": "智己",
-    "User Question": "Я",
-    "System Information": "Системная информация"
+    "Assistant Reply": "Ответ помощника",
+    "User Question": "Вопрос пользователя",
+    "System Information": "Системная информация",
+    "Profile": "Профиль",
+    "User Profile": "Профиль пользователя",
+    "Your Name": "Ваше имя",
+    "About You": "О вас",
+    "Your Preferences": "Ваши предпочтения",
+    "Upload Avatar": "Загрузить аватар",
+    "How would you like the ZhiJi to address you?": "Как вы хотите, чтобы ЖиЦзи обращался к вам?",
+    "Tell the ZhiJi about yourself (background, interests, etc.)": "Расскажите ЖиЦзи о себе (опыт, интересы и т.д.)",
+    "How would you like the ZhiJi to respond? (tone, style, level of detail, etc.)": "Как бы вы хотели, чтобы ЖиЦзи отвечал? (тон, стиль, уровень детализации и т.д.)"
 }

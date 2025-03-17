@@ -36,7 +36,7 @@
     "Close": "閉じる",
     "About Slogan": "あらゆる未知は認識可能；知識により面白みに。洞察のために探求し、無涯において新たな智慧を育む。",
     "About Introduction": "AhaKnow は、AI とともに未知を探求し、深く思索し、洞察を得る手助けをします。無限の世界で智慧を育み、知識の真の楽しさを体感しましょう。",
-    "About Author": "デザイン・制作：<0>Clarke Young</0>",
+    "About Author": "デザイン・制作：Clarke Young",
     "Author Message": "「深い思考を愛し、洞察のきらめきを求めるあなたへ捧ぐ。」",
     "Donate": "寄付",
     "Or Become a Sponsor": "もしくはスポンサーになる",
@@ -236,5 +236,14 @@
     "Select Text and Right Click to Add to Deep Chat": "テキストを選択後、右クリックで深度対話に追加",
     "Assistant Reply": "智己",
     "User Question": "私",
-    "System Information": "システム情報"
+    "System Information": "システム情報",
+    "Profile": "自分",
+    "User Profile": "自分を定義",
+    "Your Name": "私の名前",
+    "About You": "私について",
+    "Your Preferences": "私の好み",
+    "Upload Avatar": "アバターをアップロード",
+    "How would you like the ZhiJi to address you?": "智己にどう呼んでほしい？",
+    "Tell the ZhiJi about yourself (background, interests, etc.)": "智己に自分のことを教えて（経歴、興味など）",
+    "How would you like the ZhiJi to respond? (tone, style, level of detail, etc.)": "智己にどのように応答してほしい？（トーン、スタイル、詳細度など）"
 }

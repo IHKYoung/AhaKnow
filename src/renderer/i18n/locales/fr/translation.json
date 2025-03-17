@@ -36,7 +36,7 @@
     "Close": "Fermer",
     "About Slogan": "Tout inconnu peut être compris ; le savoir le rend fascinant. Pour la perspicacité, nous explorons ; dans l’infini, nous faisons germer une nouvelle sagesse.",
     "About Introduction": "AhaKnow, qui permet à l’IA de vous aider à explorer l’inconnu, réfléchir en profondeur et éveiller la perspicacité. Au sein d’un monde illimité, cultivez la sagesse et découvrez la véritable joie du savoir.",
-    "About Author": "Conçu et développé par <0>Clarke Young</0>",
+    "About Author": "Conçu et développé par Clarke Young",
     "Author Message": "« Dédié à ceux qui aiment la réflexion approfondie et aspirent à des éclairages inspirants. »",
     "Donate": "Faire un don",
     "Or Become a Sponsor": "Ou devenir sponsor",
@@ -236,5 +236,14 @@
     "Select Text and Right Click to Add to Deep Chat": "Sélectionnez le texte et cliquez avec le bouton droit pour l’ajouter au dialogue approfondi",
     "Assistant Reply": "ZhiJi",
     "User Question": "Moi",
-    "System Information": "Informations système"
+    "System Information": "Informations système",
+    "Profile": "Moi-même",
+    "User Profile": "Me définir",
+    "Your Name": "Mon nom",
+    "About You": "À propos de moi",
+    "Your Preferences": "Mes préférences",
+    "Upload Avatar": "Télécharger un avatar",
+    "How would you like the ZhiJi to address you?": "Comment souhaitez-vous que ZhiJi vous appelle ?",
+    "Tell the ZhiJi about yourself (background, interests, etc.)": "Parlez de vous à ZhiJi (parcours, intérêts, etc.)",
+    "How would you like the ZhiJi to respond? (tone, style, level of detail, etc.)": "Comment souhaitez-vous que ZhiJi vous réponde ? (ton, style, niveau de détail, etc.)"
 }

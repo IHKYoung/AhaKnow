@@ -8,7 +8,7 @@
  */
 
 import React, { useState } from 'react'
-import { Box, Typography, IconButton, Paper, Tooltip, TextField, Button, Collapse, Link } from '@mui/material'
+import { Box, Typography, IconButton, Paper, Tooltip, TextField, Button, Collapse, Link, Badge } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete'
 import CloseIcon from '@mui/icons-material/Close'
 import EditIcon from '@mui/icons-material/Edit'
@@ -16,6 +16,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 import LaunchIcon from '@mui/icons-material/Launch'
 import TipsAndUpdatesOutlinedIcon from '@mui/icons-material/TipsAndUpdatesOutlined'
+import ForumIcon from '@mui/icons-material/Forum'
 import { useTranslation } from 'react-i18next'
 import { useAtom, useSetAtom } from 'jotai'
 import * as atoms from '../stores/atoms'
@@ -158,8 +159,24 @@ export default function ReferencePanel() {
                 }}
             >
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                    <TipsAndUpdatesOutlinedIcon sx={{ mr: 1, fontSize: '1.2rem' }} />
+                    <ForumIcon sx={{ mr: 1, fontSize: '1.2rem' }} />
                     <Typography variant="subtitle1">{t('Deep Chat')}</Typography>
+                    {references.length > 0 && (
+                        <Box sx={{ 
+                            ml: 1, 
+                            bgcolor: 'primary.main', 
+                            color: 'white', 
+                            borderRadius: '50%', 
+                            width: 20, 
+                            height: 20, 
+                            display: 'flex', 
+                            alignItems: 'center', 
+                            justifyContent: 'center',
+                            fontSize: '0.75rem'
+                        }}>
+                            {references.length}
+                        </Box>
+                    )}
                 </Box>
                 <Box>
                     <Tooltip title={t('Clear Deep Chat')}>

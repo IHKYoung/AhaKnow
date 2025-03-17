@@ -36,7 +36,7 @@
     "Close": "關閉",
     "About Slogan": "凡未知，皆可識；因知識，而有趣。為洞見，致探索；於無涯，育新智。",
     "About Introduction": "AhaKnow，讓 AI 助你探索未知，深度思考，啟發洞見，在無涯世界中孕育智慧，感受知識的真正樂趣。",
-    "About Author": "由 <0>Clarke Young</0> 設計打造",
+    "About Author": "由 Clarke Young 設計打造",
     "Author Message": "「獻給熱愛深度思考，渴望洞見啟發的你。」",
     "Donate": "捐贈",
     "Or Become a Sponsor": "或成為贊助商",
@@ -236,5 +236,14 @@
     "Select Text and Right Click to Add to Deep Chat": "選取文字並按滑鼠右鍵添加到深度對話",
     "Assistant Reply": "智己",
     "User Question": "我",
-    "System Information": "系統資訊"
+    "System Information": "系統資訊",
+    "Profile": "自己",
+    "User Profile": "定義自己",
+    "Your Name": "我的名字",
+    "About You": "關於我",
+    "Your Preferences": "我的偏好",
+    "Upload Avatar": "我的頭像",
+    "How would you like the ZhiJi to address you?": "希望智己如何稱呼我？",
+    "Tell the ZhiJi about yourself (background, interests, etc.)": "告訴智己關於自己的資訊（背景、興趣等）",
+    "How would you like the ZhiJi to respond? (tone, style, level of detail, etc.)": "希望智己如何回應我？（語氣、風格、詳細程度等）"
 }
