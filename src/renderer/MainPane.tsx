@@ -28,13 +28,15 @@ export default function MainPane(props: Props) {
                 marginLeft: `${currentDrawerWidth}rem`,
                 display: 'flex',
                 transition: 'margin-left 0.3s ease-in-out',
+                overflow: 'hidden', /* 防止主面板出现滚动条 */
             }}
         >
             <div 
                 className="flex flex-col h-full flex-grow"
                 style={{
                     width: referencePanelOpen ? `calc(100% - ${referencePanelWidth}rem)` : '100%',
-                    transition: 'width 0.3s ease-in-out'
+                    transition: 'width 0.3s ease-in-out',
+                    overflow: 'hidden', /* 防止子面板出现滚动条 */
                 }}
             >
                 <Header />

@@ -248,5 +248,7 @@
     "Upload Avatar": "我的头像",
     "How would you like the ZhiJi to address you?": "希望智己如何称呼我？",
     "Tell the ZhiJi about yourself (background, interests, etc.)": "告诉智己关于自己的信息（背景、兴趣等）",
-    "How would you like the ZhiJi to respond? (tone, style, level of detail, etc.)": "希望智己如何回应我？（语气、风格、详细程度等）"
+    "How would you like the ZhiJi to respond? (tone, style, level of detail, etc.)": "希望智己如何回应我？（语气、风格、详细程度等）",
+    "Using {{count}} references": "已引用 {{count}} 处内容",
+    "No references selected": "未引用内容"
 }

@@ -8,7 +8,7 @@
  */
 
 import React, { useState } from 'react'
-import { Box, Typography, IconButton, Paper, Tooltip, TextField, Button, Collapse, Link, Badge } from '@mui/material'
+import { Box, Typography, IconButton, Paper, Tooltip, TextField, Button, Collapse, Link, Badge, InputBase } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete'
 import CloseIcon from '@mui/icons-material/Close'
 import EditIcon from '@mui/icons-material/Edit'
@@ -17,6 +17,7 @@ import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 import LaunchIcon from '@mui/icons-material/Launch'
 import TipsAndUpdatesOutlinedIcon from '@mui/icons-material/TipsAndUpdatesOutlined'
 import ForumIcon from '@mui/icons-material/Forum'
+import SendIcon from '@mui/icons-material/Send'
 import { useTranslation } from 'react-i18next'
 import { useAtom, useSetAtom } from 'jotai'
 import * as atoms from '../stores/atoms'
@@ -35,6 +36,7 @@ export default function ReferencePanel() {
     const [editNote, setEditNote] = useState('')
     const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({})
     const setCurrentSessionId = useSetAtom(currentSessionIdAtom)
+    const [deepChatInput, setDeepChatInput] = useState('')
 
     if (!isOpen) {
         return null
@@ -132,6 +134,39 @@ export default function ReferencePanel() {
         }
     }
 
+    /**
+     * 处理深度对话输入变化
+     * @param e 输入事件
+     */
+    const handleDeepChatInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setDeepChatInput(e.target.value)
+    }
+
+    /**
+     * 发送深度对话消息
+     */
+    const handleSendDeepChat = () => {
+        if (!deepChatInput.trim()) return
+        
+        // 这里可以添加发送深度对话消息的逻辑
+        // 例如：sendDeepChatMessage(deepChatInput, references)
+        console.log('发送深度对话:', deepChatInput, references)
+        
+        // 清空输入
+        setDeepChatInput('')
+    }
+
+    /**
+     * 处理按键事件，支持回车发送
+     * @param e 键盘事件
+     */
+    const handleKeyDown = (e: React.KeyboardEvent) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault()
+            handleSendDeepChat()
+        }
+    }
+
     return (
         <Box
             sx={{
@@ -142,6 +177,7 @@ export default function ReferencePanel() {
                 display: 'flex',
                 flexDirection: 'column',
                 zIndex: 1000,
+                overflow: 'hidden', // 防止引用面板整体出现滚动条
             }}
         >
             <Box
@@ -346,6 +382,51 @@ export default function ReferencePanel() {
                         </Paper>
                     ))
                 )}
+            </Box>
+            <Box sx={{ 
+                padding: '8px', 
+                bgcolor: 'background.paper',
+                borderTop: '1px solid var(--black-alpha-06)',
+                boxShadow: 'var(--shadow-up-light)',
+                display: 'flex',
+                flexDirection: 'column',
+                position: 'relative',
+            }}>
+                <InputBase
+                    fullWidth
+                    multiline
+                    rows={2}
+                    placeholder={String(t('Type your message...'))}
+                    value={deepChatInput}
+                    onChange={handleDeepChatInputChange}
+                    onKeyDown={handleKeyDown}
+                    sx={{ 
+                        padding: '8px 12px', 
+                        borderRadius: '8px', 
+                        border: '1px solid var(--black-alpha-12)',
+                        bgcolor: 'action.hover',
+                        '&:focus-within': {
+                            border: '1px solid var(--primary-main)',
+                            boxShadow: '0 0 0 2px var(--primary-light)',
+                        }
+                    }}
+                />
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 1 }}>
+                    <Typography variant="caption" color="text.secondary">
+                        {references.length > 0 ? 
+                            String(t('Using {{count}} references', { count: references.length })) : 
+                            String(t('No references selected'))}
+                    </Typography>
+                    <Button
+                        variant="contained"
+                        size="small"
+                        onClick={handleSendDeepChat}
+                        disabled={!deepChatInput.trim() || references.length === 0}
+                        endIcon={<SendIcon fontSize="small" />}
+                    >
+                        {t('Send')}
+                    </Button>
+                </Box>
             </Box>
         </Box>
     )
