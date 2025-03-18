@@ -177,22 +177,84 @@ export default function Message(props: Props) {
 
     // 关闭右键菜单
     const handleCloseContextMenu = () => {
+        // 当用户关闭菜单时，关闭LaTeX渲染
+        setTemporaryDisableLatex(false)
         setContextMenuPosition(null)
         setSelectedText('')
         setSelectedRange(null)
     }
+    
+    // 添加一个状态来跟踪是否正在选择文本
+    const [isSelecting, setIsSelecting] = useState(false)
+    // 添加一个状态来存储鼠标按下的位置
+    const [mouseDownPos, setMouseDownPos] = useState({ x: 0, y: 0 })
 
-    // 处理鼠标按下事件，禁用LaTeX渲染
+    // 处理鼠标按下事件，记录鼠标位置但不立即禁用LaTeX渲染
     const handleMouseDown = (event: React.MouseEvent) => {
-        // 当用户开始选择文本时，禁用LaTeX渲染
-        setTemporaryDisableLatex(true)
+        // 记录鼠标按下的位置
+        setMouseDownPos({ x: event.clientX, y: event.clientY })
+        setIsSelecting(false) // 重置选择状态
     }
 
-    // 不再在鼠标抬起时自动恢复LaTeX渲染
-    // 而是在添加到深度对话后才恢复
-    const handleMouseUp = (event: React.MouseEvent) => {
-        // 不做任何操作，保持LaTeX渲染禁用状态
+    // 处理鼠标移动事件，检测是否正在进行选择操作
+    const handleMouseMove = (event: React.MouseEvent) => {
+        // 如果鼠标按下且移动了一定距离，认为用户正在选择文本
+        if (event.buttons === 1) { // 左键按下
+            const dx = event.clientX - mouseDownPos.x
+            const dy = event.clientY - mouseDownPos.y
+            const distance = Math.sqrt(dx * dx + dy * dy)
+            
+            // 如果移动距离超过5像素，认为是在选择文本
+            if (distance > 5 && !isSelecting) {
+                setIsSelecting(true)
+                // 禁用LaTeX渲染
+                setTemporaryDisableLatex(true)
+            }
+        }
     }
+
+    // 处理鼠标释放事件，如果有选中的文本则重置LaTeX渲染
+    const handleMouseUp = (event: React.MouseEvent) => {
+        // 如果用户有选中的文本，则重置LaTeX渲染
+        const selection = window.getSelection()
+        if (!selection || !selection.toString().trim()) {
+            setTemporaryDisableLatex(false)
+        }
+        setIsSelecting(false)
+    }
+
+    // 添加一个状态来跟踪自动重置计时器
+    const autoResetTimerRef = useRef<NodeJS.Timeout | null>(null)
+    // 清除自动重置计时器
+    const clearAutoResetTimer = () => {
+        if (autoResetTimerRef.current) {
+            clearTimeout(autoResetTimerRef.current)
+            autoResetTimerRef.current = null
+        }
+    }
+
+    // 设置自动重置计时器
+    const setAutoResetTimer = () => {
+        clearAutoResetTimer() // 先清除现有的计时器
+        
+        // 设置10秒后自动重置LaTeX渲染
+        autoResetTimerRef.current = setTimeout(() => {
+            setTemporaryDisableLatex(false)
+            autoResetTimerRef.current = null
+        }, 10000) // 10秒后自动重置
+    }
+
+    // 在禁用LaTeX渲染时设置自动重置计时器
+    useEffect(() => {
+        if (temporaryDisableLatex) {
+            setAutoResetTimer()
+        } else {
+            clearAutoResetTimer()
+        }
+        
+        // 组件卸载时清除计时器
+        return () => clearAutoResetTimer()
+    }, [temporaryDisableLatex])
 
     return (
         <Box
@@ -221,6 +283,7 @@ export default function Message(props: Props) {
             }}
             onContextMenu={handleContextMenu}
             onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
         >
             <Grid container wrap="nowrap" spacing={1.5}>
