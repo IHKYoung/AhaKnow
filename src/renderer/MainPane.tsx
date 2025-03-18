@@ -28,7 +28,8 @@ export default function MainPane(props: Props) {
                 marginLeft: `${currentDrawerWidth}rem`,
                 display: 'flex',
                 transition: 'margin-left 0.3s ease-in-out',
-                overflow: 'hidden', /* 防止主面板出现滚动条 */
+                maxWidth: `calc(100vw - ${currentDrawerWidth}rem)`, // 限制最大宽度，避免超出屏幕
+                position: 'relative', // 添加相对位置属性以容纳ReferencePanel的绝对定位
             }}
         >
             <div 
@@ -36,7 +37,7 @@ export default function MainPane(props: Props) {
                 style={{
                     width: referencePanelOpen ? `calc(100% - ${referencePanelWidth}rem)` : '100%',
                     transition: 'width 0.3s ease-in-out',
-                    overflow: 'hidden', /* 防止子面板出现滚动条 */
+                    overflow: 'hidden' 
                 }}
             >
                 <Header />

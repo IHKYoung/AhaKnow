@@ -167,17 +167,25 @@ export default function ReferencePanel() {
         }
     }
 
+    // 定义底部输入区域高度（rem）
+    const inputAreaHeight = 7 // 大约是输入框高度+按钮+padding的总和
+
     return (
         <Box
             sx={{
                 width: `${referencePanelWidth}rem`,
                 height: '100%',
-                bgcolor: 'background.paper',
+                backgroundColor: 'background.paper',
+                borderLeft: '1px solid var(--black-alpha-06)',
                 boxShadow: `var(--shadow-left)`,
                 display: 'flex',
                 flexDirection: 'column',
                 zIndex: 1000,
-                overflow: 'hidden', // 防止引用面板整体出现滚动条
+                position: 'absolute', // 使用绝对定位
+                right: 0, // 固定在右侧
+                top: 0, // 固定在顶部
+                bottom: 0, // 固定在底部
+                overflow: 'hidden', // 隐藏溢出内容
             }}
         >
             <Box
@@ -236,6 +244,7 @@ export default function ReferencePanel() {
                     flexGrow: 1,
                     overflow: 'auto',
                     padding: '8px',
+                    maxHeight: `calc(100% - ${headerHeight}rem - ${inputAreaHeight}rem)`, // 减去顶部标题栏高度和底部输入区高度
                 }}
             >
                 {references.length === 0 ? (
@@ -318,7 +327,7 @@ export default function ReferencePanel() {
                                 {ref.containsLatex && (
                                     <Box sx={{ mb: 1, p: 1, bgcolor: 'info.main', color: 'info.contrastText', borderRadius: 1, fontSize: '0.8rem' }}>
                                         <Typography variant="caption">
-                                            注意：引用内容中包含LaTeX公式，已禁用渲染以确保原始内容的准确性
+                                            {t('Note: The reference content contains LaTeX formulas. Rendering has been disabled to ensure the accuracy of the original content.')}
                                         </Typography>
                                     </Box>
                                 )}
@@ -391,6 +400,8 @@ export default function ReferencePanel() {
                 display: 'flex',
                 flexDirection: 'column',
                 position: 'relative',
+                height: `${inputAreaHeight}rem`,
+                boxSizing: 'border-box',
             }}>
                 <InputBase
                     fullWidth
