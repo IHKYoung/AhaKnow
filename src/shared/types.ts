@@ -36,7 +36,7 @@ export interface Message {
     timestamp?: number
 }
 
-export type SettingWindowTab = 'ai' | 'display' | 'chat' | 'advanced' | 'profile'
+export type SettingWindowTab = 'ai' | 'display' | 'chat' | 'profile' | 'miscellaneous'
 
 export type SessionType = 'chat'
 
@@ -147,11 +147,15 @@ export interface Settings extends ModelSettings {
 
     userAvatarKey?: string
     
-    // 用户信息相关字段
+    // 用户自己的相关设置
     userAvatar?: string // 用户头像数据（base64格式）
     userName?: string // 用户名称
     userDescription?: string // 用户自我介绍
     userPreferences?: string // 用户偏好设置
+
+    // 智己相关设置
+    assistantAvatar?: string // 智己头像数据（base64格式）
+    
 
     enableMarkdownRendering: boolean
     enableLatexRendering: boolean

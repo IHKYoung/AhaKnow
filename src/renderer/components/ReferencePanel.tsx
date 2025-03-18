@@ -168,7 +168,7 @@ export default function ReferencePanel() {
     }
 
     // 定义底部输入区域高度（rem）
-    const inputAreaHeight = 7 // 大约是输入框高度+按钮+padding的总和
+    const inputAreaHeight = 6.5 // 大约是输入框高度+按钮+padding的总和
 
     return (
         <Box
@@ -416,13 +416,21 @@ export default function ReferencePanel() {
                         borderRadius: '8px', 
                         border: '1px solid var(--black-alpha-12)',
                         bgcolor: 'action.hover',
+                        height: '3.5rem', 
+                        boxSizing: 'border-box', 
                         '&:focus-within': {
                             border: '1px solid var(--primary-main)',
                             boxShadow: '0 0 0 2px var(--primary-light)',
+                            height: '3.5rem', 
                         }
                     }}
                 />
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 1 }}>
+                <Box sx={{ 
+                    display: 'flex', 
+                    justifyContent: 'space-between', 
+                    mt: 1,
+                    height: '1.5rem', // 
+                }}>
                     <Typography variant="caption" color="text.secondary">
                         {references.length > 0 ? 
                             String(t('Using {{count}} references', { count: references.length })) : 

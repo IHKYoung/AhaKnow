@@ -120,7 +120,6 @@
     "View More Plans": "查看更多方案",
     "Custom Model": "自定义模型",
     "Custom Model Name": "自定义模型名",
-    "Advanced": "进阶",
     "Network Proxy": "代理设置",
     "Proxy Address": "代理地址",
     "Data Backup and Restore": "数据备份与恢复",
@@ -240,6 +239,7 @@
     "Assistant Reply": "智己回复",
     "User Question": "我的疑惑",
     "System Information": "系统信息",
+    "Miscellaneous": "杂项",
     "Profile": "自己",
     "User Profile": "定义自己",
     "Your Name": "我的名字",
@@ -250,5 +250,8 @@
     "Tell the ZhiJi about yourself (background, interests, etc.)": "告诉智己关于自己的信息（背景、兴趣等）",
     "How would you like the ZhiJi to respond? (tone, style, level of detail, etc.)": "希望智己如何回应我？（语气、风格、详细程度等）",
     "Using {{count}} references": "已引用 {{count}} 处内容",
-    "No references selected": "未引用内容"
+    "No references selected": "未引用内容",
+    "Note: The reference content contains LaTeX formulas. Rendering has been disabled to ensure the accuracy of the original content.": "注意：引用内容中包含LaTeX公式，已禁用渲染以确保原始内容的准确性",
+    "Assistant Avatar": "智己头像",
+    "Image size should be less than 2MB": "图片大小应小于2MB"
 }

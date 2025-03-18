@@ -290,7 +290,15 @@ export default function Message(props: Props) {
                 <Grid item>
                     <Box sx={{ marginTop: '8px' }}>
                         {{
-                            assistant: currentSessionPicUrl ? (
+                            assistant: settings.assistantAvatar ? (
+                                <Avatar
+                                    src={settings.assistantAvatar}
+                                    sx={{
+                                        width: '28px',
+                                        height: '28px',
+                                    }}
+                                />
+                            ) : currentSessionPicUrl ? (
                                 <Avatar
                                     src={currentSessionPicUrl}
                                     sx={{

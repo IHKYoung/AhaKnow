@@ -11,8 +11,8 @@ import ChatOutlinedIcon from '@mui/icons-material/ChatOutlined'
 import ChatSettingTab from './ChatSettingTab'
 import DisplaySettingTab from './DisplaySettingTab'
 import ModelSettingTab from './ModelSettingTab'
-import AdvancedSettingTab from './AdvancedSettingTab'
-import UserProfileTab from './UserProfileTab'
+import MiscellaneousSettingTab from './MiscellaneousSettingTab'
+import ProfileSettingTab from './ProfileSettingTab'
 import SettingsIcon from '@mui/icons-material/Settings'
 import PersonIcon from '@mui/icons-material/Person'
 import { trackingEvent } from '@/packages/event'
@@ -112,11 +112,11 @@ export default function SettingWindow(props: Props) {
                             }
                         />
                         <Tab
-                            value="advanced"
+                            value="miscellaneous"
                             label={
                                 <span className="inline-flex justify-center items-center">
                                     <SettingsIcon fontSize="small" style={{ marginRight: 5 }} />
-                                    <span>{t('Advanced')}</span>
+                                    <span>{t('Miscellaneous')}</span>
                                 </span>
                             }
                         />
@@ -162,8 +162,8 @@ export default function SettingWindow(props: Props) {
                     />
                 )}
 
-                {currentTab === 'advanced' && (
-                    <AdvancedSettingTab
+                {currentTab === 'miscellaneous' && (
+                    <MiscellaneousSettingTab
                         settingsEdit={settingsEdit}
                         setSettingsEdit={(updated) => {
                             setSettingsEdit({ ...settingsEdit, ...updated })
@@ -173,7 +173,7 @@ export default function SettingWindow(props: Props) {
                 )}
 
                 {currentTab === 'profile' && (
-                    <UserProfileTab
+                    <ProfileSettingTab
                         settingsEdit={settingsEdit}
                         setSettingsEdit={(updated) => {
                             setSettingsEdit({ ...settingsEdit, ...updated })

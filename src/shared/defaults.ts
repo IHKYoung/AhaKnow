@@ -72,7 +72,7 @@ export function newConfigs(): Config {
 }
 
 export function getDefaultPrompt() {
-    return 'You are a helpful assistant. You can help me by answering my questions. You can also ask me questions.'
+    return '你是智己，我的智慧知己，帮助我深入探讨各种问题，启发我的思考，并助力我成长为更智慧的自己。'
 }
 
 export function sessions(): Session[] {

@@ -4,7 +4,7 @@ import { Settings } from '../../../shared/types'
 import { useTranslation } from 'react-i18next'
 import { AccountCircle, PhotoCamera } from '@mui/icons-material'
 
-export default function UserProfileTab(props: {
+export default function ProfileSettingTab(props: {
     settingsEdit: Settings
     setSettingsEdit: (settings: Settings) => void
 }) {
@@ -17,6 +17,11 @@ export default function UserProfileTab(props: {
     const handleAvatarUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0]
         if (file) {
+            // 检查文件大小，限制在2MB以内
+            if (file.size > 2 * 1024 * 1024) {
+                alert(t('Image size should be less than 2MB'))
+                return
+            }
             const reader = new FileReader()
             reader.onload = (e) => {
                 const base64 = e.target?.result as string
@@ -35,11 +40,7 @@ export default function UserProfileTab(props: {
     }
 
     return (
-        <Box>
-            <Typography variant="h6" gutterBottom>
-                {t('User Profile')}
-            </Typography>
-            
+        <Box>            
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 3 }}>
                 <Avatar 
                     src={settingsEdit.userAvatar || ''} 

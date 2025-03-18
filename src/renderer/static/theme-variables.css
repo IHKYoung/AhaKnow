@@ -1,10 +1,11 @@
 /**
+ * 起作用的还是getThemeDesign
  * 主题颜色变量
  * 这个文件定义了应用中使用的所有颜色变量
  * 通过 CSS 变量实现颜色的统一管理
  */
 
-:root {
+ :root {
     /* 主色调 - 远峰蓝 */
     --primary-main: #5B9BD5;
     --primary-light: #8BB8E8;

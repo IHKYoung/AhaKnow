@@ -113,15 +113,19 @@ export function getThemeDesign(realTheme: 'light' | 'dark', fontSize: number): T
             // 错误色
             error: {
                 main: getCssVar('error-main'),
+                contrastText: '#ffffff',
             },
             warning: {
                 main: getCssVar('warning-main'),
+                contrastText: '#000000', // 警告色通常使用深色文本以获得更好的对比度
             },
             info: {
                 main: getCssVar('info-main'),
+                contrastText: '#ffffff',
             },
             success: {
                 main: getCssVar('success-main'),
+                contrastText: '#000000', // 成功色通常使用深色文本以获得更好的对比度
             },
             background: {
                 default: getCssVar('background-default'),
