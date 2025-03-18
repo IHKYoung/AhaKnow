@@ -3,7 +3,6 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 @import './theme-colors.css';
-@import './theme-variables.css';
 
 body {
     margin: 0;

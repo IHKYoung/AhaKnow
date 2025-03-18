@@ -22,7 +22,7 @@
     }
 }
 
-/* // markdown table */
+/* markdown table */
 html[data-theme='light'] .msg-block {
     table {
         background-color: var(--gray-100);
@@ -86,7 +86,7 @@ html[data-theme='light'] .user-msg {
 }
 
 html[data-theme='dark'] .assistant-msg {
-    background-color: var(--gray-100);
+    background-color: var(--background-paper);
     border: 1px solid var(--shadow-inset);
 }
 

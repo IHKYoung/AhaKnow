@@ -51,19 +51,24 @@ export default function SettingWindow(props: Props) {
 
     const onSave = () => {
         setSettings(settingsEdit)
+        // 现在点击保存时，使用 updateThemeAtom=true 来更新主题设置并应用
+        switchTheme(settingsEdit.theme ?? Theme.FollowSystem, true)
         props.close()
     }
 
     const onCancel = () => {
         props.close()
+        // 需要保持在取消时，恢复到之前的设置，不更新 themeAtom
+        // 首先恢复设置编辑状态
         setSettingsEdit(settings)
-        // need to restore the previous theme
-        switchTheme(settings.theme ?? Theme.FollowSystem)
+        // 然后保持当前主题不变
+        switchTheme(settings.theme ?? Theme.FollowSystem, false)
     }
 
     const changeThemeWithPreview = (newMode: Theme) => {
         setSettingsEdit({ ...settingsEdit, theme: newMode })
-        switchTheme(newMode)
+        // 只更新 activeThemeAtom 来预览，不更新 themeAtom
+        switchTheme(newMode, false)
     }
 
     return (

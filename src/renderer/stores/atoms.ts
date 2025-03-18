@@ -6,16 +6,20 @@ import { focusAtom } from 'jotai-optics'
 import * as defaults from '../../shared/defaults'
 import storage, { StorageKey } from '../storage'
 import platform from '../packages/platform'
+import devLog from 'src/shared/utils/logger'
+
 
 const _settingsAtom = atomWithStorage<Settings>(StorageKey.Settings, defaults.settings(), storage)
 export const settingsAtom = atom(
     (get) => {
         const settings = get(_settingsAtom)
+        devLog.debug('[Settings Debug] Reading settings:', settings);
         return Object.assign({}, defaults.settings(), settings)
     },
     (get, set, update: SetStateAction<Settings>) => {
         const settings = get(_settingsAtom)
         let newSettings = typeof update === 'function' ? update(settings) : update
+        devLog.debug('[Settings Debug] Writing settings:', newSettings);
         if (newSettings.proxy !== settings.proxy) {
             platform.ensureProxyConfig({ proxy: newSettings.proxy })
         }
