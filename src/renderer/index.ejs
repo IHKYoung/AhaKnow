@@ -21,6 +21,14 @@
 </head>
 
 <style>  
+  :root {
+    /* 加载页面颜色 */
+    --loading-primary: var(--primary-main, #5B9BD5);
+    --loading-text: var(--text-primary, rgba(0, 0, 0, 0.87));
+    --loading-background: var(--background-default, #ffffff);
+    --loading-spinner-border: var(--black-alpha-10, rgba(0, 0, 0, 0.1));
+  }
+  
   @keyframes pulse {
       0% { transform: scale(1); opacity: 0.8; }
       50% { transform: scale(1.05); opacity: 1; }
@@ -51,9 +59,9 @@
       width: 40px;
       height: 40px;
       margin: 20px auto;
-      border: 3px solid rgba(0, 0, 0, 0.1);
+      border: 3px solid var(--loading-spinner-border);
       border-radius: 50%;
-      border-top-color: #3498db;
+      border-top-color: var(--loading-primary);
       animation: spin 1s ease-in-out infinite;
   }
   
@@ -67,7 +75,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background-color: white;
+      background-color: var(--loading-background);
       z-index: 9999;
       display: flex;
       flex-direction: column;
@@ -83,12 +91,12 @@
 
 <body>
     <div id="loading-screen">
-        <h1 class="logo-pulse" style="font-family: 'LXGW WenKai Screen', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; color: #333; margin: 0; font-size: 3rem;" >
+        <h1 class="logo-pulse" style="font-family: 'LXGW WenKai Screen', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 700; color: var(--loading-primary); margin: 0; font-size: 3rem;" >
             AhaKnow
         </h1>
         <div class="loading-container">
             <div class="loading-spinner"></div>
-            <p class="loading-text" style="font-family: 'LXGW WenKai Screen', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 400; color: #333; text-align: center;" >
+            <p class="loading-text" style="font-family: 'LXGW WenKai Screen', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 400; color: var(--loading-text); text-align: center;" >
                 Loading...
             </p>
         </div>
