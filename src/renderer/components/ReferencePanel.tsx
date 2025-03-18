@@ -27,6 +27,8 @@ import { currentSessionIdAtom } from '../stores/atoms'
 import { referencePanelWidth } from '../MainPane'
 import { headerHeight } from '../Sidebar'
 import Markdown from './Markdown'
+import { createMessage } from '../../shared/types'
+import * as sessionActions from '../stores/sessionActions'
 
 export default function ReferencePanel() {
     const { t } = useTranslation()
@@ -37,6 +39,7 @@ export default function ReferencePanel() {
     const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({})
     const setCurrentSessionId = useSetAtom(currentSessionIdAtom)
     const [deepChatInput, setDeepChatInput] = useState('')
+    const currentSession = sessionActions.getCurrentSession()
 
     if (!isOpen) {
         return null
@@ -143,18 +146,99 @@ export default function ReferencePanel() {
     }
 
     /**
+     * 合并具有相同上下文的引用
+     * @returns 合并后的引用列表
+     */
+    const mergeReferencesWithSameContext = () => {
+        const mergedRefs: ReferenceItem[] = [];
+        const contextMap: Record<string, ReferenceItem[]> = {};
+        
+        // 按照上下文分组
+        references.forEach(ref => {
+            const contextKey = ref.context || '';
+            if (!contextMap[contextKey]) {
+                contextMap[contextKey] = [];
+            }
+            contextMap[contextKey].push(ref);
+        });
+        
+        // 合并分组
+        Object.values(contextMap).forEach(group => {
+            if (group.length === 1) {
+                // 如果只有一个引用，则直接添加
+                mergedRefs.push(group[0]);
+            } else {
+                // 合并多个引用
+                const mergedContent = group.map(ref => ref.content).join('\n\n');
+                const mergedSource = group.map(ref => ref.source).join(', ');
+                const mergedUserNotes = group
+                    .filter(ref => ref.userNote)
+                    .map(ref => ref.userNote)
+                    .join('\n\n');
+                
+                mergedRefs.push({
+                    id: uuidv4(),
+                    content: mergedContent,
+                    source: mergedSource,
+                    context: group[0].context,
+                    userNote: mergedUserNotes || undefined,
+                    containsLatex: group.some(ref => ref.containsLatex)
+                });
+            }
+        });
+        
+        return mergedRefs;
+    };
+
+    /**
      * 发送深度对话消息
      */
     const handleSendDeepChat = () => {
-        if (!deepChatInput.trim()) return
+        if (!deepChatInput.trim() || references.length === 0) return;
         
-        // 这里可以添加发送深度对话消息的逻辑
-        // 例如：sendDeepChatMessage(deepChatInput, references)
-        console.log('发送深度对话:', deepChatInput, references)
+        // 合并具有相同上下文的引用
+        const mergedRefs = mergeReferencesWithSameContext();
+        
+        // 构造深度对话的提示
+        let prompt = `## 深度对话
+
+            我需要对以下内容进行深入讨论。请基于我提供的引用内容和上下文进行分析和回答。重点关注【】标注的部分。
+
+            我的问题是：${deepChatInput}
+
+            ## 引用内容
+
+            `;
+
+        // 添加合并后的引用内容
+        mergedRefs.forEach((ref, index) => {
+            prompt += `### 引用 ${index + 1}${ref.source ? ` (来源: ${ref.source})` : ''} ${ref.content}`;
+
+            // 添加用户补充说明
+            if (ref.userNote) {
+                prompt += `我的补充说明：${ref.userNote}`;
+            }
+
+            // 添加上下文信息
+            if (ref.context) {
+                prompt += `上下文信息：${ref.context}`;
+            }
+        });
+        
+        // 发送深度对话消息
+        const newMessage = createMessage('user', prompt);
+        sessionActions.submitNewUserMessage({
+            currentSessionId: currentSession.id,
+            newUserMsg: newMessage,
+            needGenerating: true,
+        });
         
         // 清空输入
-        setDeepChatInput('')
-    }
+        setDeepChatInput('');
+        
+        // 关闭引用面板
+        setIsOpen(false);
+    };
 
     /**
      * 处理按键事件，支持回车发送
@@ -181,10 +265,6 @@ export default function ReferencePanel() {
                 display: 'flex',
                 flexDirection: 'column',
                 zIndex: 1000,
-                position: 'absolute', // 使用绝对定位
-                right: 0, // 固定在右侧
-                top: 0, // 固定在顶部
-                bottom: 0, // 固定在底部
                 overflow: 'hidden', // 隐藏溢出内容
             }}
         >

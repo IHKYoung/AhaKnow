@@ -109,6 +109,36 @@
         const minLoadTime = 3000; // 3秒
         const startTime = Date.now();
         
+        // 在加载页面时应用保存的主题设置
+        (function() {
+          try {
+            const settingsStr = localStorage.getItem('settings');
+            if (settingsStr) {
+              const settings = JSON.parse(settingsStr);
+              const theme = settings.theme;
+              // 0 = 跟随系统, 1 = 深色模式, 2 = 浅色模式
+              if (theme === 1) { // 深色模式
+                document.documentElement.classList.add('dark');
+                document.documentElement.setAttribute('data-theme', 'dark');
+              } else if (theme === 2) { // 浅色模式
+                document.documentElement.classList.remove('dark');
+                document.documentElement.setAttribute('data-theme', 'light');
+              } else { // 跟随系统
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                  document.documentElement.classList.add('dark');
+                  document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
+                  document.documentElement.setAttribute('data-theme', 'light');
+                }
+              }
+            }
+          } catch (e) {
+            console.error('Error applying theme:', e);
+          }
+        })();
+        
         window.addEventListener('load', function() {
             const loadingScreen = document.getElementById('loading-screen');
             const elapsedTime = Date.now() - startTime;

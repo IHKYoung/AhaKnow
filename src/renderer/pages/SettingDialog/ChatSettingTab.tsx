@@ -49,7 +49,7 @@ export default function ChatSettingTab(props: {
                         width: 100, 
                         height: 100, 
                         mb: 2,
-                        bgcolor: theme.palette.secondary.main
+                        bgcolor: theme.palette.primary.main 
                     }}
                 >
                     {!settingsEdit.assistantAvatar && <SmartToy sx={{ fontSize: 50 }} />}

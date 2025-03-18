@@ -74,15 +74,25 @@ html[data-theme='dark'] .msg-block {
     }
 }
 
-/* // message */
+/* message */
 html[data-theme='light'] .assistant-msg {
-    background-color: var(--gray-100);
-    border: 1px solid var(--gray-200);
+    background-color: var(--background-paper);
+    border: 1px solid var(--shadow-inset);
+}
+
+html[data-theme='light'] .user-msg {
+    background-color: var(--gray-200);
+    border: 1px solid var(--shadow-inset);
 }
 
 html[data-theme='dark'] .assistant-msg {
-    background-color: var(--gray-800);
-    border: 1px solid var(--gray-700);
+    background-color: var(--gray-100);
+    border: 1px solid var(--shadow-inset);
+}
+
+html[data-theme='dark'] .user-msg {
+    background-color: var(--gray-200);
+    border: 1px solid var(--shadow-inset);
 }
 
 .loading {

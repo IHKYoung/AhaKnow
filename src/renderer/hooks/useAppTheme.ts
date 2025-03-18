@@ -1,4 +1,4 @@
-import { useMemo, useLayoutEffect } from 'react'
+import { useMemo, useLayoutEffect, useEffect } from 'react'
 import { getDefaultStore, useAtomValue } from 'jotai'
 import { activeThemeAtom, themeAtom, fontSizeAtom } from '../stores/atoms'
 import { createTheme } from '@mui/material/styles'
@@ -21,6 +21,10 @@ export default function useAppTheme() {
     const fontSize = useAtomValue(fontSizeAtom)
     const activeTheme = useAtomValue(activeThemeAtom)
 
+    useEffect(() => {
+        switchTheme(theme)
+    }, [])
+
     useLayoutEffect(() => {
         switchTheme(theme)
     }, [theme])
@@ -34,9 +38,7 @@ export default function useAppTheme() {
     }, [])
 
     useLayoutEffect(() => {
-        // update material-ui theme
         document.querySelector('html')?.setAttribute('data-theme', activeTheme)
-        // update tailwindcss theme
         if (activeTheme === 'dark') {
             document.documentElement.classList.add('dark')
         } else {
@@ -48,95 +50,183 @@ export default function useAppTheme() {
     return themeObj
 }
 
+const lightThemeValues = {
+    '--primary-main': '#5B9BD5',
+    '--primary-dark': '#4A7DAF',
+    '--primary-light': '#7CAEE2',
+    '--primary-contrast': '#FFFFFF',
+    '--secondary-main': '#F8C471',
+    '--secondary-dark': '#F5B041',
+    '--secondary-light': '#FAD7A0',
+    '--secondary-contrast': '#000000',
+    '--error-main': '#E74C3C',
+    '--error-dark': '#C0392B',
+    '--error-light': '#F1948A',
+    '--error-contrast': '#FFFFFF',
+    '--warning-main': '#F39C12',
+    '--warning-dark': '#D68910',
+    '--warning-light': '#F8C471',
+    '--warning-contrast': '#000000',
+    '--info-main': '#3498DB',
+    '--info-dark': '#2980B9',
+    '--info-light': '#85C1E9',
+    '--info-contrast': '#FFFFFF',
+    '--success-main': '#2ECC71',
+    '--success-dark': '#27AE60',
+    '--success-light': '#82E0AA',
+    '--success-contrast': '#000000',
+    '--text-primary': 'rgba(0, 0, 0, 0.87)',
+    '--text-secondary': 'rgba(0, 0, 0, 0.6)',
+    '--text-disabled': 'rgba(0, 0, 0, 0.38)',
+    '--background-default': '#FFFFFF',
+    '--background-paper': '#F5F5F5',
+    '--divider': 'rgba(0, 0, 0, 0.12)',
+    '--white-alpha-05': 'rgba(255, 255, 255, 0.05)',
+    '--white-alpha-10': 'rgba(255, 255, 255, 0.1)',
+    '--black-alpha-01': 'rgba(0, 0, 0, 0.01)',
+    '--black-alpha-06': 'rgba(0, 0, 0, 0.06)',
+    '--black-alpha-10': 'rgba(0, 0, 0, 0.1)',
+    '--black-alpha-12': 'rgba(0, 0, 0, 0.12)',
+    '--black-alpha-125': 'rgba(0, 0, 0, 0.125)',
+    '--gray-100': '#f3f4f6',
+    '--gray-300': '#d1d5db',
+    '--gray-500': '#6b7280',
+    '--gray-700': '#374151',
+    '--gray-800': '#1f2937',
+    '--shadow-inset': 'rgba(0, 0, 0, 0.06)',
+    '--shadow-light': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+    '--shadow-medium': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+    '--shadow-top': '0 -1px 2px 0 rgba(0, 0, 0, 0.05)',
+    '--shadow-left': '-1px 0 2px 0 rgba(0, 0, 0, 0.05)',
+    '--shadow-up-light': '0 -1px 2px 0 rgba(0, 0, 0, 0.05)',
+    '--shadow-menu': '0px 5px 5px -3px rgba(0,0,0,0.2), 0px 8px 10px 1px rgba(0,0,0,0.14), 0px 3px 14px 2px rgba(0,0,0,0.12)',
+};
+
+const darkThemeValues = {
+    '--primary-main': '#6CA0D4',
+    '--primary-dark': '#5B9BD5',
+    '--primary-light': '#7CAEE2',
+    '--primary-contrast': '#FFFFFF',
+    '--secondary-main': '#F8C471',
+    '--secondary-dark': '#F5B041',
+    '--secondary-light': '#FAD7A0',
+    '--secondary-contrast': '#000000',
+    '--error-main': '#E74C3C',
+    '--error-dark': '#C0392B',
+    '--error-light': '#F1948A',
+    '--error-contrast': '#FFFFFF',
+    '--warning-main': '#F39C12',
+    '--warning-dark': '#D68910',
+    '--warning-light': '#F8C471',
+    '--warning-contrast': '#000000',
+    '--info-main': '#3498DB',
+    '--info-dark': '#2980B9',
+    '--info-light': '#85C1E9',
+    '--info-contrast': '#FFFFFF',
+    '--success-main': '#2ECC71',
+    '--success-dark': '#27AE60',
+    '--success-light': '#82E0AA',
+    '--success-contrast': '#000000',
+    '--text-primary': '#FFFFFF',
+    '--text-secondary': 'rgba(255, 255, 255, 0.7)',
+    '--text-disabled': 'rgba(255, 255, 255, 0.5)',
+    '--background-default': '#121212',
+    '--background-paper': '#1E1E1E',
+    '--divider': 'rgba(255, 255, 255, 0.12)',
+    '--white-alpha-05': 'rgba(255, 255, 255, 0.05)',
+    '--white-alpha-10': 'rgba(255, 255, 255, 0.1)',
+    '--black-alpha-01': 'rgba(255, 255, 255, 0.01)',
+    '--black-alpha-06': 'rgba(255, 255, 255, 0.06)',
+    '--black-alpha-10': 'rgba(255, 255, 255, 0.1)',
+    '--black-alpha-12': 'rgba(255, 255, 255, 0.12)',
+    '--black-alpha-125': 'rgba(255, 255, 255, 0.125)',
+    '--gray-100': '#374151',
+    '--gray-300': '#6b7280',
+    '--gray-500': '#9ca3af',
+    '--gray-700': '#d1d5db',
+    '--gray-800': '#1f2937',
+    '--shadow-inset': 'rgba(255, 255, 255, 0.06)',
+    '--shadow-light': '0 1px 2px 0 rgba(0, 0, 0, 0.5)',
+    '--shadow-medium': '0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.36)',
+    '--shadow-top': '0 -1px 2px 0 rgba(0, 0, 0, 0.5)',
+    '--shadow-left': '-1px 0 2px 0 rgba(0, 0, 0, 0.5)',
+    '--shadow-up-light': '0 -1px 2px 0 rgba(0, 0, 0, 0.5)',
+    '--shadow-menu': '0px 5px 5px -3px rgba(0,0,0,0.5), 0px 8px 10px 1px rgba(0,0,0,0.44), 0px 3px 14px 2px rgba(0,0,0,0.32)',
+};
+
 export function getThemeDesign(realTheme: 'light' | 'dark', fontSize: number): ThemeOptions {
-    // 使用 CSS 变量来定义颜色
-    // 这里的颜色值应与 theme-variables.css 中的变量保持一致
-    const getCssVar = (varName: string): string => {
-        // 获取 CSS 变量的值
-        if (typeof window !== 'undefined') {
-            const value = getComputedStyle(document.documentElement).getPropertyValue(`--${varName}`).trim();
-            if (value) return value;
-        }
-        // 如果是在服务器端渲染，返回默认值
-        const lightDefaults: Record<string, string> = {
-            'primary-main': '#5B9BD5',
-            'primary-light': '#8BB8E8',
-            'primary-dark': '#3A7CBE',
-            'secondary-main': '#4caf50',
-            'secondary-light': '#80e27e',
-            'secondary-dark': '#087f23',
-            'error-main': '#e57373',
-            'warning-main': '#ffb74d',
-            'info-main': '#64b5f6',
-            'success-main': '#81c784',
-            'background-default': '#ffffff',
-            'background-paper': '#ffffff',
-        };
-        
-        const darkDefaults: Record<string, string> = {
-            'primary-main': '#6CA0D4',
-            'primary-light': '#9DC2E8',
-            'primary-dark': '#4682B4',
-            'secondary-main': '#81c784',
-            'secondary-light': '#b2fab4',
-            'secondary-dark': '#519657',
-            'error-main': '#ff8a80',
-            'warning-main': '#ffd180',
-            'info-main': '#80d8ff',
-            'success-main': '#b2fab4',
-            'background-default': 'rgb(40, 40, 40)',
-            'background-paper': 'rgb(40, 40, 40)',
-        };
-        
-        return realTheme === 'light' 
-            ? (lightDefaults[varName] || '#000000') 
-            : (darkDefaults[varName] || '#ffffff');
+    const getThemeValue = (varName: string): string => {
+        const themeValues = realTheme === 'light' ? lightThemeValues : darkThemeValues;
+        // 修复类型错误，使用类型断言
+        return (themeValues as Record<string, string>)[varName] || (realTheme === 'light' ? '#000000' : '#ffffff');
     };
+
+    Object.entries(realTheme === 'light' ? lightThemeValues : darkThemeValues).forEach(([key, value]) => {
+        document.documentElement.style.setProperty(key, value);
+    });
 
     return {
         palette: {
             mode: realTheme,
-            // 主色调
             primary: {
-                main: getCssVar('primary-main'),
-                light: getCssVar('primary-light'),
-                dark: getCssVar('primary-dark'),
-                contrastText: '#ffffff',
+                main: getThemeValue('--primary-main'),
+                dark: getThemeValue('--primary-dark'),
+                light: getThemeValue('--primary-light'),
+                contrastText: getThemeValue('--primary-contrast'),
             },
-            // 次要色调
             secondary: {
-                main: getCssVar('secondary-main'),
-                light: getCssVar('secondary-light'),
-                dark: getCssVar('secondary-dark'),
-                contrastText: '#ffffff',
+                main: getThemeValue('--secondary-main'),
+                dark: getThemeValue('--secondary-dark'),
+                light: getThemeValue('--secondary-light'),
+                contrastText: getThemeValue('--secondary-contrast'),
             },
-            // 错误色
             error: {
-                main: getCssVar('error-main'),
-                contrastText: '#ffffff',
+                main: getThemeValue('--error-main'),
+                dark: getThemeValue('--error-dark'),
+                light: getThemeValue('--error-light'),
+                contrastText: getThemeValue('--error-contrast'),
             },
             warning: {
-                main: getCssVar('warning-main'),
-                contrastText: '#000000', // 警告色通常使用深色文本以获得更好的对比度
+                main: getThemeValue('--warning-main'),
+                dark: getThemeValue('--warning-dark'),
+                light: getThemeValue('--warning-light'),
+                contrastText: getThemeValue('--warning-contrast'),
             },
             info: {
-                main: getCssVar('info-main'),
-                contrastText: '#ffffff',
+                main: getThemeValue('--info-main'),
+                dark: getThemeValue('--info-dark'),
+                light: getThemeValue('--info-light'),
+                contrastText: getThemeValue('--info-contrast'),
             },
             success: {
-                main: getCssVar('success-main'),
-                contrastText: '#000000', // 成功色通常使用深色文本以获得更好的对比度
+                main: getThemeValue('--success-main'),
+                dark: getThemeValue('--success-dark'),
+                light: getThemeValue('--success-light'),
+                contrastText: getThemeValue('--success-contrast'),
+            },
+            text: {
+                primary: getThemeValue('--text-primary'),
+                secondary: getThemeValue('--text-secondary'),
+                disabled: getThemeValue('--text-disabled'),
             },
             background: {
-                default: getCssVar('background-default'),
-                paper: getCssVar('background-paper'),
+                default: getThemeValue('--background-default'),
+                paper: getThemeValue('--background-paper'),
             },
-            // 文字颜色使用 Material-UI 的默认值
-            // 因为 mode 会影响文字颜色，所以这里不需要手动设置
+            divider: getThemeValue('--divider'),
         },
         typography: {
             fontSize,
-            fontFamily: '"LXGW WenKai Screen", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif',
+            fontFamily: [
+                'LXGW WenKai Screen',
+                '-apple-system',
+                'BlinkMacSystemFont',
+                '"Segoe UI"',
+                'Roboto',
+                '"Helvetica Neue"',
+                'Arial',
+                'sans-serif',
+            ].join(','),
         },
     }
 }
