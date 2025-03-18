@@ -5,10 +5,10 @@
  */
 
 :root {
-    /* 主色调 - 绿色 */
-    --primary-main: #4db6ac;
-    --primary-light: #82e9de;
-    --primary-dark: #00867d;
+    /* 主色调 - 远峰蓝 */
+    --primary-main: #5B9BD5;
+    --primary-light: #8BB8E8;
+    --primary-dark: #3A7CBE;
     --primary-contrast: #ffffff;
     
     /* 次要色调 - 绿色 */
@@ -88,10 +88,10 @@
 
 /* 深色模式变量 */
 html[data-theme='dark'] {
-    /* 主色调 - 绿色 */
-    --primary-main: #80cbc4;
-    --primary-light: #b2fef7;
-    --primary-dark: #4f9a94;
+    /* 主色调 - 远峰蓝 */
+    --primary-main: #6CA0D4;
+    --primary-light: #9DC2E8;
+    --primary-dark: #4682B4;
     --primary-contrast: #000000;
     
     /* 次要色调 - 绿色 */

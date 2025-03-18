@@ -166,7 +166,7 @@ export default function ReferencePanel() {
                         <Box sx={{ 
                             ml: 1, 
                             bgcolor: 'primary.main', 
-                            color: 'primary.contrastText', 
+                            color: 'primary.contrast', 
                             borderRadius: '50%', 
                             width: 20, 
                             height: 20, 

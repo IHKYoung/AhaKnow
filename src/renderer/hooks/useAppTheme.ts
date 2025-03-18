@@ -59,9 +59,9 @@ export function getThemeDesign(realTheme: 'light' | 'dark', fontSize: number): T
         }
         // 如果是在服务器端渲染，返回默认值
         const lightDefaults: Record<string, string> = {
-            'primary-main': '#4db6ac',
-            'primary-light': '#82e9de',
-            'primary-dark': '#00867d',
+            'primary-main': '#5B9BD5',
+            'primary-light': '#8BB8E8',
+            'primary-dark': '#3A7CBE',
             'secondary-main': '#4caf50',
             'secondary-light': '#80e27e',
             'secondary-dark': '#087f23',
@@ -74,9 +74,9 @@ export function getThemeDesign(realTheme: 'light' | 'dark', fontSize: number): T
         };
         
         const darkDefaults: Record<string, string> = {
-            'primary-main': '#80cbc4',
-            'primary-light': '#b2fef7',
-            'primary-dark': '#4f9a94',
+            'primary-main': '#6CA0D4',
+            'primary-light': '#9DC2E8',
+            'primary-dark': '#4682B4',
             'secondary-main': '#81c784',
             'secondary-light': '#b2fab4',
             'secondary-dark': '#519657',
