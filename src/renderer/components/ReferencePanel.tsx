@@ -374,22 +374,12 @@ ${deepChatInput}
                                 sx={{
                                     display: 'flex',
                                     justifyContent: 'space-between',
-                                    marginBottom: '8px',
+                                    alignItems: 'center',
+                                    mb: 1
                                 }}
                             >
-                                {/* 引用源信息和导航按钮 - 左上角 */}
+                                {/* 引用来源信息 - 左上角 */}
                                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                                    {ref.sessionId && (
-                                        <Tooltip title={t('Go to original message')}>
-                                            <IconButton 
-                                                size="small" 
-                                                onClick={() => handleNavigateToSource(ref.sessionId, ref.messageId)}
-                                                sx={{ marginRight: '4px' }}
-                                            >
-                                                <LaunchIcon fontSize="small" />
-                                            </IconButton>
-                                        </Tooltip>
-                                    )}
                                     {ref.source && (
                                         <Typography variant="caption" color="text.secondary">
                                             {ref.source}
@@ -397,46 +387,31 @@ ${deepChatInput}
                                     )}
                                 </Box>
                                 
-                                {/* 编辑和删除按钮 - 右上角 */}
-                                <Box 
-                                    className="reference-actions"
-                                    sx={{
-                                        display: 'flex',
-                                        opacity: 0,
-                                        transition: 'opacity 0.2s',
-                                    }}
-                                >
-                                    <Tooltip title={t('Edit')}>
-                                        <IconButton 
-                                            size="small" 
-                                            onClick={() => handleStartEdit(ref)}
-                                            sx={{ padding: '2px' }}
-                                        >
-                                            <EditIcon fontSize="small" />
-                                        </IconButton>
-                                    </Tooltip>
-                                    <Tooltip title={t('Delete')}>
-                                        <IconButton 
-                                            size="small" 
-                                            onClick={() => handleRemoveReference(ref.id)}
-                                            sx={{ padding: '2px' }}
-                                        >
-                                            <DeleteIcon fontSize="small" />
-                                        </IconButton>
-                                    </Tooltip>
+                                {/* 跳转到原始引用消息的按钮 - 右上角 */}
+                                <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                                    {ref.sessionId && (
+                                        <Tooltip title={t('Go to original message')}>
+                                            <IconButton 
+                                                size="small" 
+                                                onClick={() => handleNavigateToSource(ref.sessionId, ref.messageId)}
+                                            >
+                                                <LaunchIcon fontSize="small" />
+                                            </IconButton>
+                                        </Tooltip>
+                                    )}
                                 </Box>
                             </Box>
 
                             {/* 引用内容 */}
                             <Box sx={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-                                {ref.containsLatex && (
+                                {(ref.content && (ref.content.includes('$$') || ref.content.includes('$'))) && (
                                     <Box sx={{ mb: 1, p: 1, bgcolor: 'info.main', color: 'info.contrastText', borderRadius: 1, fontSize: '0.8rem' }}>
                                         <Typography variant="caption">
                                             {t('Note: The reference content contains LaTeX formulas. Rendering has been disabled to ensure the accuracy of the original content.')}
                                         </Typography>
                                     </Box>
                                 )}
-                                <Markdown disableLatex={ref.containsLatex}>
+                                <Markdown disableLatex={!!(ref.content && (ref.content.includes('$$') || ref.content.includes('$')))}>
                                     {ref.content}
                                 </Markdown>
                             </Box>
@@ -444,17 +419,39 @@ ${deepChatInput}
                             {/* 上下文信息 */}
                             {ref.context && (
                                 <Box sx={{ mt: 1 }}>
-                                    <Button
-                                        size="small"
-                                        onClick={() => toggleExpand(ref.id)}
-                                        endIcon={expandedItems[ref.id] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
-                                        sx={{ textTransform: 'none', p: 0, minWidth: 'auto' }}
-                                    >
-                                        {expandedItems[ref.id] ? t('Hide Context') : t('Show Context')}
-                                    </Button>
+                                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                        <Button
+                                            size="small"
+                                            onClick={() => toggleExpand(ref.id)}
+                                            endIcon={expandedItems[ref.id] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                                            sx={{ textTransform: 'none', p: 0, minWidth: 'auto' }}
+                                        >
+                                            {expandedItems[ref.id] ? t('Hide Context') : t('Show Context')}
+                                        </Button>
+                                        <Box className="reference-actions" sx={{ display: 'flex', opacity: 0, transition: 'opacity 0.2s' }}>
+                                            <Tooltip title={t('Edit')}>
+                                                <IconButton 
+                                                    size="small" 
+                                                    onClick={() => handleStartEdit(ref)}
+                                                    sx={{ padding: '2px' }}
+                                                >
+                                                    <EditIcon fontSize="small" />
+                                                </IconButton>
+                                            </Tooltip>
+                                            <Tooltip title={t('Delete')}>
+                                                <IconButton 
+                                                    size="small" 
+                                                    onClick={() => handleRemoveReference(ref.id)}
+                                                    sx={{ padding: '2px' }}
+                                                >
+                                                    <DeleteIcon fontSize="small" />
+                                                </IconButton>
+                                            </Tooltip>
+                                        </Box>
+                                    </Box>
                                     <Collapse in={expandedItems[ref.id]}>
                                         <Box sx={{ mt: 1, p: 1, bgcolor: 'action.hover', borderRadius: 1 }}>
-                                            <Markdown disableLatex={ref.containsLatex}>
+                                            <Markdown disableLatex={!!(ref.context && (ref.context.includes('$$') || ref.context.includes('$')))}>
                                                 {ref.context}
                                             </Markdown>
                                         </Box>
@@ -487,7 +484,7 @@ ${deepChatInput}
                                         sx={{ mr: 1, mt: 0.5, color: 'text.secondary' }} 
                                     />
                                     <Box>
-                                        <Markdown disableLatex={ref.containsLatex}>
+                                        <Markdown disableLatex={!!(ref.userNote && (ref.userNote.includes('$$') || ref.userNote.includes('$')))}>
                                             {ref.userNote}
                                         </Markdown>
                                     </Box>

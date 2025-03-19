@@ -1,5 +1,5 @@
 import { Button, TextField, Box, FormControlLabel, Switch, FormGroup, Badge, IconButton, useTheme, Avatar, Divider, Typography } from '@mui/material'
-import { PhotoCamera, SmartToy } from '@mui/icons-material'
+import { PhotoCamera, FaceRetouchingNatural } from '@mui/icons-material'
 import { Settings } from '../../../shared/types'
 import { useTranslation } from 'react-i18next'
 import { useRef } from 'react'
@@ -52,7 +52,7 @@ export default function ChatSettingTab(props: {
                         bgcolor: theme.palette.primary.main 
                     }}
                 >
-                    {!settingsEdit.assistantAvatar && <SmartToy sx={{ fontSize: 50 }} />}
+                    {!settingsEdit.assistantAvatar && <FaceRetouchingNatural sx={{ fontSize: 50 }} />}
                 </Avatar>
                 
                 <Button

@@ -7,6 +7,8 @@ export interface Props {
     className?: string
 }
 
+//* 控制上下文对话加入当前对话的数量
+//* 可能需要加一个提示，上下文数量越多，token消耗越大，回应越慢
 export default function MaxContextMessageCountSlider(props: Props) {
     const { t } = useTranslation()
     return (
@@ -34,10 +36,10 @@ export default function MaxContextMessageCountSlider(props: Props) {
                         valueLabelDisplay="auto"
                         step={2}
                         min={0}
-                        max={22}
+                        max={52}
                         marks
                         valueLabelFormat={(value) => {
-                            if (value === 22) {
+                            if (value === 52) {
                                 return t('No Limit')
                             }
                             return value
@@ -46,7 +48,7 @@ export default function MaxContextMessageCountSlider(props: Props) {
                 </Box>
                 <TextField
                     sx={{ marginLeft: 2, width: '100px' }}
-                    value={props.value > 20 ? t('No Limit') : props.value}
+                    value={props.value > 50 ? t('No Limit') : props.value}
                     onChange={(event) => {
                         const s = event.target.value.trim()
                         const v = parseInt(s)
@@ -59,6 +61,11 @@ export default function MaxContextMessageCountSlider(props: Props) {
                     size="small"
                     variant="outlined"
                 />
+            </Box>
+            <Box sx={{ mt: 1 }}>
+                <Typography variant="caption" color="text.secondary">
+                    {t('Tip: Balance between context richness and performance - more messages mean higher token usage and longer response times.')}
+                </Typography>
             </Box>
         </Box>
     )

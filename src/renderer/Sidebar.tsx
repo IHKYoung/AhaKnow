@@ -16,7 +16,7 @@ import SettingsIcon from '@mui/icons-material/Settings'
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
 import { useTranslation } from 'react-i18next'
 import icon from './static/icon.png'
-import SmartToyIcon from '@mui/icons-material/SmartToy'
+import FaceRetouchingNaturalIcon from '@mui/icons-material/FaceRetouchingNatural'
 import AddIcon from '@mui/icons-material/AddCircleOutline'
 import useVersion from './hooks/useVersion'
 import SessionList from './components/SessionList'
@@ -165,7 +165,7 @@ export default function Sidebar(props: Props) {
                                 <MenuItem onClick={props.openPersonaWindow} sx={{ padding: '0.2rem 0.1rem', margin: '0.1rem' }}>
                                     <ListItemIcon>
                                         <IconButton>
-                                            <SmartToyIcon fontSize="small" />
+                                            <FaceRetouchingNaturalIcon fontSize="small" />
                                         </IconButton>
                                     </ListItemIcon>
                                     <ListItemText>
@@ -214,7 +214,7 @@ export default function Sidebar(props: Props) {
                         ) : (
                             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 2, gap: 2 }}>
                                 <IconButton onClick={props.openPersonaWindow}>
-                                    <SmartToyIcon />
+                                    <FaceRetouchingNaturalIcon />
                                 </IconButton>
                                 <IconButton onClick={() => props.setOpenSettingWindow('ai')}>
                                     <SettingsIcon />

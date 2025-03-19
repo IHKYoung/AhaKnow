@@ -7,7 +7,7 @@ import {
     useTheme,
 } from '@mui/material'
 import PersonIcon from '@mui/icons-material/Person'
-import SmartToyIcon from '@mui/icons-material/SmartToy'
+import FaceRetouchingNaturalIcon from '@mui/icons-material/FaceRetouchingNatural'
 import SettingsIcon from '@mui/icons-material/Settings'
 import { useTranslation } from 'react-i18next'
 import { Message, SessionType } from '../../shared/types'
@@ -287,72 +287,51 @@ export default function Message(props: Props) {
             onMouseUp={handleMouseUp}
         >
             <Grid container wrap="nowrap" spacing={1.5}>
-                <Grid item>
-                    <Box sx={{ marginTop: '8px' }}>
-                        {{
-                            assistant: settings.assistantAvatar ? (
-                                <Avatar
-                                    src={settings.assistantAvatar}
-                                    sx={{
-                                        width: '28px',
-                                        height: '28px',
-                                    }}
-                                />
-                            ) : currentSessionPicUrl ? (
-                                <Avatar
-                                    src={currentSessionPicUrl}
-                                    sx={{
-                                        width: '28px',
-                                        height: '28px',
-                                    }}
-                                />
-                            ) : (
-                                <Avatar
-                                    sx={{
-                                        backgroundColor: theme.palette.primary.main,
-                                        width: '28px',
-                                        height: '28px',
-                                    }}
-                                >
-                                    <SmartToyIcon fontSize='small' />
-                                </Avatar>
-                            ),
-                            user: settings.userAvatar ? (
-                                <Avatar
-                                    src={settings.userAvatar}
-                                    sx={{
-                                        width: '28px',
-                                        height: '28px',
-                                    }}
-                                    className='cursor-pointer'
-                                    onClick={() => setOpenSettingWindow('profile')}
-                                />
-                            ) : (
-                                <Avatar
-                                    sx={{
-                                        backgroundColor: theme.palette.primary.main,
-                                        width: '28px',
-                                        height: '28px',
-                                    }}
-                                    className='cursor-pointer'
-                                    onClick={() => setOpenSettingWindow('profile')}
-                                >
-                                    <PersonIcon fontSize='small' />
-                                </Avatar>
-                            ),
-                            system:
-                                <Avatar
-                                    sx={{
-                                        backgroundColor: theme.palette.warning.main,
-                                        width: '28px',
-                                        height: '28px',
-                                    }}
-                                >
-                                    <SettingsIcon fontSize='small' />
-                                </Avatar>
-                        }[msg.role]}
-                    </Box>
-                </Grid>
+                {msg.role !== 'user' && (
+                    <Grid item>
+                        <Box sx={{ marginTop: '8px' }}>
+                            {{
+                                assistant: settings.assistantAvatar ? (
+                                    <Avatar
+                                        src={settings.assistantAvatar}
+                                        sx={{
+                                            width: '28px',
+                                            height: '28px',
+                                        }}
+                                    />
+                                ) : currentSessionPicUrl ? (
+                                    <Avatar
+                                        src={currentSessionPicUrl}
+                                        sx={{
+                                            width: '28px',
+                                            height: '28px',
+                                        }}
+                                    />
+                                ) : (
+                                    <Avatar
+                                        sx={{
+                                            backgroundColor: theme.palette.primary.main,
+                                            width: '28px',
+                                            height: '28px',
+                                        }}
+                                    >
+                                        <FaceRetouchingNaturalIcon fontSize='small' />
+                                    </Avatar>
+                                ),
+                                system:
+                                    <Avatar
+                                        sx={{
+                                            backgroundColor: theme.palette.warning.main,
+                                            width: '28px',
+                                            height: '28px',
+                                        }}
+                                    >
+                                        <SettingsIcon fontSize='small' />
+                                    </Avatar>
+                            }[msg.role]}
+                        </Box>
+                    </Grid>
+                )}
                 <Grid item xs sm container sx={{ width: '0px', paddingRight: '15px' }}>
                     <Grid item xs>
                         <Box className={cn('msg-content', { 'msg-content-small': small })} sx={
@@ -384,6 +363,35 @@ export default function Message(props: Props) {
                         </Typography>
                     </Grid>
                 </Grid>
+                {msg.role === 'user' && (
+                    <Grid item>
+                        <Box sx={{ marginTop: '8px' }}>
+                            {settings.userAvatar ? (
+                                <Avatar
+                                    src={settings.userAvatar}
+                                    sx={{
+                                        width: '28px',
+                                        height: '28px',
+                                    }}
+                                    className='cursor-pointer'
+                                    onClick={() => setOpenSettingWindow('profile')}
+                                />
+                            ) : (
+                                <Avatar
+                                    sx={{
+                                        backgroundColor: theme.palette.primary.main,
+                                        width: '28px',
+                                        height: '28px',
+                                    }}
+                                    className='cursor-pointer'
+                                    onClick={() => setOpenSettingWindow('profile')}
+                                >
+                                    <PersonIcon fontSize='small' />
+                                </Avatar>
+                            )}
+                        </Box>
+                    </Grid>
+                )}
             </Grid>
 
             {/* 右键菜单 */}

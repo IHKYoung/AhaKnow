@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useAtom } from 'jotai'
 import { settingsAtom } from '../../stores/atoms'
 import { switchTheme } from '../../hooks/useAppTheme'
-import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined'
+import FaceRetouchingNaturalOutlinedIcon from '@mui/icons-material/FaceRetouchingNaturalOutlined';
 import SettingsBrightnessIcon from '@mui/icons-material/SettingsBrightness'
 import ChatOutlinedIcon from '@mui/icons-material/ChatOutlined'
 import ChatSettingTab from './ChatSettingTab'
@@ -93,7 +93,7 @@ export default function SettingWindow(props: Props) {
                             value="ai"
                             label={
                                 <span className="inline-flex justify-center items-center">
-                                    <SmartToyOutlinedIcon fontSize="small" style={{ marginRight: 5 }} />
+                                    <FaceRetouchingNaturalOutlinedIcon fontSize="small" style={{ marginRight: 5 }} />
                                     <span>{t('Model')}</span>
                                 </span>
                             }

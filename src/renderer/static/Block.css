@@ -75,24 +75,22 @@ html[data-theme='dark'] .msg-block {
 }
 
 /* message */
-html[data-theme='light'] .assistant-msg {
+/* 用户消息气泡样式 */
+html[data-theme='light'] .user-msg,
+html[data-theme='dark'] .user-msg {
     background-color: var(--background-paper);
     border: 1px solid var(--shadow-inset);
+    border-radius: 12px 2px 12px 12px;
+    margin-right: 8px;
 }
 
-html[data-theme='light'] .user-msg {
-    background-color: var(--gray-50);
-    border: 1px solid var(--shadow-inset);
-}
-
+/* 智己消息气泡样式 */
+html[data-theme='light'] .assistant-msg,
 html[data-theme='dark'] .assistant-msg {
     background-color: var(--background-paper);
     border: 1px solid var(--shadow-inset);
-}
-
-html[data-theme='dark'] .user-msg {
-    background-color: var(--gray-900);
-    border: 1px solid var(--shadow-inset);
+    border-radius: 2px 12px 12px 12px;
+    margin-left: 8px;
 }
 
 .loading {
