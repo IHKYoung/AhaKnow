@@ -99,7 +99,7 @@ html[data-theme='dark'] .msg-block {
 /* 系统消息容器 */
 .system-msg-container {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     padding: 0 16px;
 }
 
@@ -113,7 +113,7 @@ html[data-theme='dark'] .user-msg {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     position: relative;
     padding: 12px;
-    max-width: 85%;
+    max-width: 95%; /* 用户消息气泡的最大宽度 */
 }
 
 /* 智己消息气泡样式 */
@@ -126,7 +126,7 @@ html[data-theme='dark'] .assistant-msg {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     position: relative;
     padding: 12px;
-    max-width: 85%;
+    max-width: 95%;
 }
 
 /* 系统消息气泡样式 */
@@ -135,11 +135,11 @@ html[data-theme='dark'] .system-msg {
     background-color: var(--background-paper);
     border: 1px solid var(--shadow-inset);
     border-radius: 18px;
-    margin: 16px auto;
+    margin-left: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    max-width: 85%;
     position: relative;
     padding: 12px;
+    max-width: 95%;
 }
 
 /* 消息内容样式 */

@@ -142,33 +142,38 @@ export default function Message(props: Props) {
             )}
             onContextMenu={handleContextMenu}
         >
-            <Grid container wrap="nowrap" spacing={1} alignItems="flex-start">
+            <Grid container wrap="nowrap" spacing={0} alignItems="flex-start" sx={{
+                justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start'
+            }}>
                 {msg.role !== 'user' && (
                     <Grid item>
-                        <Box sx={{ marginTop: '8px' }}>
+                        <Box sx={{ 
+                                marginTop: '4px',
+                                marginLeft: '8px'
+                                }}>
                             {{
                                 assistant: settings.assistantAvatar ? (
                                     <Avatar
                                         src={settings.assistantAvatar}
                                         sx={{
-                                            width: '32px',
-                                            height: '32px',
+                                            width: '40px',
+                                            height: '40px',
                                         }}
                                     />
                                 ) : currentSessionPicUrl ? (
                                     <Avatar
                                         src={currentSessionPicUrl}
                                         sx={{
-                                            width: '32px',
-                                            height: '32px',
+                                            width: '40px',
+                                            height: '40px',
                                         }}
                                     />
                                 ) : (
                                     <Avatar
                                         sx={{
                                             backgroundColor: theme.palette.primary.main,
-                                            width: '32px',
-                                            height: '32px',
+                                            width: '40px',
+                                            height: '40px',
                                         }}
                                     >
                                         <FaceRetouchingNaturalIcon fontSize='small' />
@@ -178,8 +183,8 @@ export default function Message(props: Props) {
                                     <Avatar
                                         sx={{
                                             backgroundColor: theme.palette.warning.main,
-                                            width: '32px',
-                                            height: '32px',
+                                            width: '40px',
+                                            height: '40px',
                                         }}
                                     >
                                         <SettingsIcon fontSize='small' />
@@ -188,14 +193,15 @@ export default function Message(props: Props) {
                         </Box>
                     </Grid>
                 )}
-                <Grid item xs sm container sx={{ width: '0px', position: 'relative' }}>
+                <Grid item sx={{ display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start', position: 'relative' }}>
                     <Box 
                         className="message-delete-button"
                         sx={{
                             position: 'absolute',
-                            top: '-8px',
+                            bottom: '0px',  
                             right: '0px',
-                            zIndex: 10
+                            zIndex: 10,
+                            transform: 'translateY(50%)'  
                         }}
                     >
                         <IconButton 
@@ -214,53 +220,54 @@ export default function Message(props: Props) {
                             <DeleteIcon fontSize="small" />
                         </IconButton>
                     </Box>
-                    <Grid item xs>
-                        <Box className={cn(
+                    <Box className={cn(
+                        {
+                            'user-msg': msg.role === 'user',
+                            'assistant-msg': msg.role === 'assistant',
+                            'system-msg': msg.role === 'system',
+                        }
+                    )} sx={{ alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start', width: 'auto', maxWidth: '95%' }}>
+                        <Box className={cn('msg-content', { 'msg-content-small': small })} sx={
+                            small ? { fontSize: theme.typography.body2.fontSize } : {}
+                        }>
                             {
-                                'user-msg': msg.role === 'user',
-                                'assistant-msg': msg.role === 'assistant',
-                                'system-msg': msg.role === 'system',
+                                enableMarkdownRendering && !isCollapsed ? (
+                                    <Markdown>
+                                        {content}
+                                    </Markdown>
+                                ) : (
+                                    <div>
+                                        {content}
+                                        {
+                                            needCollapse && isCollapsed && (
+                                                CollapseButton
+                                            )
+                                        }
+                                    </div>
+                                )
                             }
-                        )}>
-                            <Box className={cn('msg-content', { 'msg-content-small': small })} sx={
-                                small ? { fontSize: theme.typography.body2.fontSize } : {}
-                            }>
-                                {
-                                    enableMarkdownRendering && !isCollapsed ? (
-                                        <Markdown>
-                                            {content}
-                                        </Markdown>
-                                    ) : (
-                                        <div>
-                                            {content}
-                                            {
-                                                needCollapse && isCollapsed && (
-                                                    CollapseButton
-                                                )
-                                            }
-                                        </div>
-                                    )
-                                }
-                            </Box>
-                            <MessageErrTips msg={msg} />
-                            {
-                                needCollapse && !isCollapsed && CollapseButton
-                            }
-                            <Typography variant="body2" sx={{ opacity: 0.5, paddingBottom: '2rem' }}>
-                                {tips.join(', ')}
-                            </Typography>
                         </Box>
-                    </Grid>
+                        <MessageErrTips msg={msg} />
+                        {
+                            needCollapse && !isCollapsed && CollapseButton
+                        }
+                        <Typography variant="body2" sx={{ opacity: 0.5, paddingBottom: '1rem' }}>
+                            {tips.join(', ')}
+                        </Typography>
+                    </Box>
                 </Grid>
                 {msg.role === 'user' && (
                     <Grid item>
-                        <Box sx={{ marginTop: '8px' }}>
+                        <Box sx={{ 
+                                marginTop: '4px',
+                                marginRight: '8px'
+                            }}>
                             {settings.userAvatar ? (
                                 <Avatar
                                     src={settings.userAvatar}
                                     sx={{
-                                        width: '32px',
-                                        height: '32px',
+                                        width: '40px',
+                                        height: '40px',
                                     }}
                                     className='cursor-pointer'
                                     onClick={() => setOpenSettingDialog('profile')}
@@ -269,8 +276,8 @@ export default function Message(props: Props) {
                                 <Avatar
                                     sx={{
                                         backgroundColor: theme.palette.primary.main,
-                                        width: '32px',
-                                        height: '32px',
+                                        width: '40px',
+                                        height: '40px',
                                     }}
                                     className='cursor-pointer'
                                     onClick={() => setOpenSettingDialog('profile')}
