@@ -276,6 +276,21 @@ export async function generateName(sessionId: string) {
     return _generateName(sessionId, modifyName)
 }
 
+export function deleteMessage(sessionId: string, messageId: string) {
+    const store = getDefaultStore()
+    store.set(atoms.sessionsAtom, (sessions) =>
+        sessions.map((s) => {
+            if (s.id === sessionId) {
+                return {
+                    ...s,
+                    messages: s.messages.filter((m) => m.id !== messageId),
+                }
+            }
+            return s
+        })
+    )
+}
+
 function genMessageContext(settings: Settings, msgs: Message[]) {
     const {
         openaiMaxContextMessageCount,

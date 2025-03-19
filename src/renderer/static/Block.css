@@ -75,13 +75,45 @@ html[data-theme='dark'] .msg-block {
 }
 
 /* message */
+/* 消息气泡样式 */
+.msg-block {
+    margin: 16px 0;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+/* 用户消息容器 */
+.user-msg-container {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 4px;
+}
+
+/* 智己消息容器 */
+.assistant-msg-container {
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 4px;
+}
+
+/* 系统消息容器 */
+.system-msg-container {
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+}
+
 /* 用户消息气泡样式 */
 html[data-theme='light'] .user-msg,
 html[data-theme='dark'] .user-msg {
     background-color: var(--background-paper);
     border: 1px solid var(--shadow-inset);
-    border-radius: 12px 2px 12px 12px;
+    border-radius: 18px 4px 18px 18px;
     margin-right: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    position: relative;
+    padding: 12px;
+    max-width: 85%;
 }
 
 /* 智己消息气泡样式 */
@@ -89,8 +121,41 @@ html[data-theme='light'] .assistant-msg,
 html[data-theme='dark'] .assistant-msg {
     background-color: var(--background-paper);
     border: 1px solid var(--shadow-inset);
-    border-radius: 2px 12px 12px 12px;
+    border-radius: 4px 18px 18px 18px;
     margin-left: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    position: relative;
+    padding: 12px;
+    max-width: 85%;
+}
+
+/* 系统消息气泡样式 */
+html[data-theme='light'] .system-msg,
+html[data-theme='dark'] .system-msg {
+    background-color: var(--background-paper);
+    border: 1px solid var(--shadow-inset);
+    border-radius: 18px;
+    margin: 16px auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    max-width: 85%;
+    position: relative;
+    padding: 12px;
+}
+
+/* 消息内容样式 */
+.msg-content {
+    padding: 8px 4px;
+    word-break: break-word;
+}
+
+/* 删除按钮悬停效果 */
+.message-delete-button {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.msg-block:hover .message-delete-button {
+    opacity: 1;
 }
 
 .loading {

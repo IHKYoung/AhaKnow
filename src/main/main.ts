@@ -59,25 +59,28 @@ if (process.env.NODE_ENV === 'production') {
 
 const isDebug = process.env.NODE_ENV === 'development' || process.env.DEBUG_PROD === 'true'
 
-if (isDebug) {
-    require('electron-debug')()
+// 安装开发者工具扩展
+const installExtensions = async () => {
+    const installer = require('electron-devtools-installer')
+    const forceDownload = !!process.env.UPGRADE_EXTENSIONS
+    const extensions = ['REACT_DEVELOPER_TOOLS']
+
+    return installer
+        .default(
+            extensions.map((name) => installer[name]),
+            forceDownload
+        )
+        .catch(console.log)
 }
 
-// const installExtensions = async () => {
-//     const installer = require('electron-devtools-installer')
-//     const forceDownload = !!process.env.UPGRADE_EXTENSIONS
-//     const extensions = ['REACT_DEVELOPER_TOOLS']
-
-//     return installer
-//         .default(
-//             extensions.map((name) => installer[name]),
-//             forceDownload
-//         )
-//         .catch(console.log)
-// }
+if (isDebug) {
+    require('electron-debug')({ showDevTools: true })
+}
 
 const createWindow = async () => {
     if (isDebug) {
+        // 确保在开发环境中打开开发者工具
+        await installExtensions()
     }
 
     const RESOURCES_PATH = app.isPackaged
@@ -127,6 +130,11 @@ const createWindow = async () => {
             mainWindow.minimize()
         } else {
             mainWindow.show()
+        }
+        
+        // 在开发环境中打开开发者工具
+        if (isDebug) {
+            mainWindow.webContents.openDevTools()
         }
     })
 

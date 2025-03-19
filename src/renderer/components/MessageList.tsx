@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Message from './Message'
 import * as atoms from '../stores/atoms'
+import * as sessionActions from '../stores/sessionActions'
 import { useAtom, useAtomValue } from 'jotai'
 import { cn } from '@/lib/utils'
 
@@ -11,9 +12,18 @@ export default function MessageList(props: Props) {
     const currentMessageList = useAtomValue(atoms.currentMessageListAtom)
     const ref = useRef<HTMLDivElement | null>(null)
     const [, setMessageListRef] = useAtom(atoms.messageListRefAtom)
+    
     useEffect(() => {
         setMessageListRef(ref)
     }, [ref])
+    
+    // 处理删除消息
+    const handleDeleteMessage = (messageId: string) => {
+        if (currentSession && currentSession.id) {
+            sessionActions.deleteMessage(currentSession.id, messageId)
+        }
+    }
+    
     return (
             <div className='overflow-y-auto w-full h-full pr-0 pl-0' ref={ref}>
                 {
@@ -27,6 +37,7 @@ export default function MessageList(props: Props) {
                             className={index === 0 ? 'pt-4' : ''}
                             collapseThreshold={msg.role === 'system' ? 150 : undefined}
                             messageIndex={index}
+                            onDelete={handleDeleteMessage}
                         />
                     ))
                 }
