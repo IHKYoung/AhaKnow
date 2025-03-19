@@ -53,11 +53,17 @@
     --black-alpha-12: rgba(0, 0, 0, 0.12);
     --black-alpha-125: rgba(0, 0, 0, 0.125);
     
+    /* 浅色模式灰度色板 - 基于 Tailwind CSS */
+    --gray-50: #f9fafb;
     --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
     --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
     --gray-500: #6b7280;
+    --gray-600: #4b5563;
     --gray-700: #374151;
     --gray-800: #1f2937;
+    --gray-900: #111827;
     
     --shadow-inset: rgba(0, 0, 0, 0.06);
     --shadow-light: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -73,6 +79,32 @@
     --primary-main: #6CA0D4;
     --primary-dark: #5B9BD5;
     --primary-light: #7CAEE2;
+    --primary-contrast: #FFFFFF;
+    
+    --secondary-main: #F8C471;
+    --secondary-dark: #F5B041;
+    --secondary-light: #FAD7A0;
+    --secondary-contrast: #000000;
+    
+    --error-main: #E74C3C;
+    --error-dark: #C0392B;
+    --error-light: #F1948A;
+    --error-contrast: #FFFFFF;
+    
+    --warning-main: #F39C12;
+    --warning-dark: #D68910;
+    --warning-light: #F8C471;
+    --warning-contrast: #000000;
+    
+    --info-main: #3498DB;
+    --info-dark: #2980B9;
+    --info-light: #85C1E9;
+    --info-contrast: #FFFFFF;
+    
+    --success-main: #2ECC71;
+    --success-dark: #27AE60;
+    --success-light: #82E0AA;
+    --success-contrast: #000000;
     
     --text-primary: #FFFFFF;
     --text-secondary: rgba(255, 255, 255, 0.7);
@@ -82,16 +114,26 @@
     --background-paper: #121212;
     --divider: rgba(255, 255, 255, 0.12);
     
+    --white-alpha-05: rgba(255, 255, 255, 0.05);
+    --white-alpha-10: rgba(255, 255, 255, 0.1);
+    
     --black-alpha-01: rgba(255, 255, 255, 0.01);
     --black-alpha-06: rgba(255, 255, 255, 0.06);
     --black-alpha-10: rgba(255, 255, 255, 0.1);
     --black-alpha-12: rgba(255, 255, 255, 0.12);
     --black-alpha-125: rgba(255, 255, 255, 0.125);
     
-    --gray-100: #374151;
-    --gray-300: #6b7280;
-    --gray-500: #9ca3af;
-    --gray-700: #d1d5db;
+    /* 深色模式灰度色板 */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
     
     --shadow-inset: rgba(255, 255, 255, 0.06);
     --shadow-light: 0 1px 2px 0 rgba(0, 0, 0, 0.5);

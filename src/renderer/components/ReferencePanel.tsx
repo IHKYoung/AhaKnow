@@ -200,30 +200,55 @@ export default function ReferencePanel() {
         const mergedRefs = mergeReferencesWithSameContext();
         
         // 构造深度对话的提示
-        let prompt = `## 深度对话
+        let prompt = `# 更深入的讨论
 
-            我需要对以下内容进行深入讨论。请基于我提供的引用内容和上下文进行分析和回答。重点关注【】标注的部分。
+我需要基于以下引用内容进行深入分析和讨论。
 
-            我的问题是：${deepChatInput}
-
-            ## 引用内容
-
-            `;
+`;
 
         // 添加合并后的引用内容
         mergedRefs.forEach((ref, index) => {
-            prompt += `### 引用 ${index + 1}${ref.source ? ` (来源: ${ref.source})` : ''} ${ref.content}`;
+            prompt += `## 引用 ${index + 1}${ref.source ? ` (来源: ${ref.source})` : ''}
+`;
+
+            // 添加上下文信息，处理Markdown层级问题
+            if (ref.context) {
+                // 将上下文中的Markdown标记降级处理
+                // 例如：将 # 替换为 ####，## 替换为 #####，等等
+                const processedContext = ref.context
+                    .replace(/^#{1,5} /gm, match => '#'.repeat(Math.min(6, match.length + 3)) + ' ')
+                    .replace(/^>/gm, '>>'); // 处理引用块嵌套
+                
+                prompt += `> **上下文背景**：
+> ${processedContext.replace(/\n/g, '\n> ')}
+
+`;
+            }
+
+            // 添加引用内容
+            prompt += `### 引用内容
+${ref.content}
+
+`;
 
             // 添加用户补充说明
             if (ref.userNote) {
-                prompt += `我的补充说明：${ref.userNote}`;
-            }
+                prompt += `### 问题补充
+${ref.userNote}
 
-            // 添加上下文信息
-            if (ref.context) {
-                prompt += `上下文信息：${ref.context}`;
+`;
             }
         });
+        
+        // 添加用户问题和分析要求
+        prompt += `## 我的问题
+${deepChatInput}
+
+## 整体诉求
+1. 请综合分析上述引用内容
+2. 重点解答我的问题
+3. 如果引用内容中有矛盾或不一致的地方，请指出并分析可能的原因
+4. 如果我在问题补充中提到了特定的关注点，请优先分析这些部分`;
         
         // 发送深度对话消息
         const newMessage = createMessage('user', prompt);
@@ -487,7 +512,7 @@ export default function ReferencePanel() {
                     fullWidth
                     multiline
                     rows={2}
-                    placeholder={String(t('Type your message...'))}
+                    placeholder={String(t('Let’s delve deeper...'))}
                     value={deepChatInput}
                     onChange={handleDeepChatInputChange}
                     onKeyDown={handleKeyDown}

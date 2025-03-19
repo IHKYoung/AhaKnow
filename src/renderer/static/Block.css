@@ -81,7 +81,7 @@ html[data-theme='light'] .assistant-msg {
 }
 
 html[data-theme='light'] .user-msg {
-    background-color: var(--gray-200);
+    background-color: var(--gray-50);
     border: 1px solid var(--shadow-inset);
 }
 
@@ -91,7 +91,7 @@ html[data-theme='dark'] .assistant-msg {
 }
 
 html[data-theme='dark'] .user-msg {
-    background-color: var(--gray-200);
+    background-color: var(--gray-900);
     border: 1px solid var(--shadow-inset);
 }
 
