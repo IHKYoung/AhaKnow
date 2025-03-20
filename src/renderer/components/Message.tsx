@@ -1,19 +1,21 @@
-import { useEffect, useState, useRef, useCallback, useMemo } from 'react'
-import Box from '@mui/material/Box'
-import Avatar from '@mui/material/Avatar'
-import {
-    Typography,
-    Grid,
-    useTheme,
-    IconButton,
-} from '@mui/material'
-import PersonIcon from '@mui/icons-material/Person'
-import FaceRetouchingNaturalIcon from '@mui/icons-material/FaceRetouchingNatural'
-import SettingsIcon from '@mui/icons-material/Settings'
-import DeleteIcon from '@mui/icons-material/Delete'
-import { useTranslation } from 'react-i18next'
-import { Message, SessionType } from '../../shared/types'
-import { useAtom, useAtomValue, useSetAtom } from 'jotai'
+import { 
+    Avatar, 
+    Box, 
+    Button,
+    Grid, 
+    IconButton, 
+    Typography, 
+    useTheme 
+} from '@mui/material';
+import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
+import PersonIcon from '@mui/icons-material/Person';
+import FaceRetouchingNaturalIcon from '@mui/icons-material/FaceRetouchingNatural';
+import SettingsIcon from '@mui/icons-material/Settings';
+import DeleteIcon from '@mui/icons-material/Delete';
+import CheckIcon from '@mui/icons-material/Check';
+import { useTranslation } from 'react-i18next';
+import { Message, SessionType } from '../../shared/types';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import {
     settingsAtom,
     openSettingDialogAtom,
@@ -27,16 +29,16 @@ import {
     showWordCountAtom,
     showTokenUsedAtom,
     enableMarkdownRenderingAtom
-} from '../stores/atoms'
-import * as scrollActions from '../stores/scrollActions'
-import Markdown from '@/components/Markdown'
-import '../static/Block.css'
-import MessageErrTips from './MessageErrTips'
-import * as dateFns from "date-fns"
-import { cn } from '@/lib/utils'
-import { estimateTokensFromMessages } from '@/packages/token'
-import { countWord } from '@/packages/word-count'
-import MessageContextMenu from './MessageContextMenu'
+} from '../stores/atoms';
+import * as scrollActions from '../stores/scrollActions';
+import Markdown from './Markdown';
+import '../static/Block.css';
+import MessageErrTips from './MessageErrTips';
+import * as dateFns from "date-fns";
+import { cn } from '@/lib/utils';
+import { estimateTokensFromMessages } from '@/packages/token';
+import { countWord } from '@/packages/word-count';
+import MessageContextMenu from './MessageContextMenu';
 
 export interface Props {
     id?: string
@@ -49,6 +51,8 @@ export interface Props {
     small?: boolean
     messageIndex?: number
     onDelete?: (id: string) => void
+    onCopy?: (text: string) => void
+    onRetry?: () => void
 }
 
 export default function Message(props: Props) {
@@ -57,23 +61,24 @@ export default function Message(props: Props) {
 
     const [settings] = useAtom(settingsAtom)
     const [, setOpenSettingDialog] = useAtom(openSettingDialogAtom)
-    const [selectedText, setSelectedText] = useState('')
-    const [selectedRange, setSelectedRange] = useState<{ start: number, end: number } | null>(null)
-    const [anchorPosition, setAnchorPosition] = useState<{
-        mouseX: number
-        mouseY: number
-    } | null>(null)
     const [currentSessionId] = useAtom(currentSessionIdAtom)
     const [sessionName] = useAtom(currentSessionNameAtom)
     const [currentSessionPicUrl] = useAtom(currsentSessionPicUrlAtom)
     const [temporaryDisableLatex, setTemporaryDisableLatex] = useAtom(temporaryDisableLatexAtom)
 
-    const { msg, className, collapseThreshold, hiddenButtonGroup, small, messageIndex = 0, onDelete } = props
+    const { msg, className, collapseThreshold, hiddenButtonGroup, small, messageIndex = 0, onDelete, onCopy, onRetry } = props
 
     const needCollapse = collapseThreshold
         && (JSON.stringify(msg.content)).length > collapseThreshold
 
     const [isCollapsed, setIsCollapsed] = useState(needCollapse)
+    const [isHovered, setIsHovered] = useState(false);
+    const [deleteConfirmMode, setDeleteConfirmMode] = useState(false);
+    const [messageToDelete, setMessageToDelete] = useState<string | null>(null);
+
+    const [anchorPosition, setAnchorPosition] = useState<{ mouseX: number; mouseY: number } | null>(null);
+    const [selectedText, setSelectedText] = useState('');
+    const [selectedRange, setSelectedRange] = useState<{start: number, end: number} | null>(null);
 
     const handleContextMenu = (event: React.MouseEvent) => {
         event.preventDefault()
@@ -96,20 +101,26 @@ export default function Message(props: Props) {
         setAnchorPosition(null)
     }
 
-    const CollapseButton = (
-        <Typography
-            variant="body2"
-            sx={{
-                cursor: 'pointer',
-                color: theme.palette.primary.main,
-                display: 'inline-block',
-                marginLeft: '0.5rem',
-            }}
-            onClick={() => setIsCollapsed(!isCollapsed)}
-        >
-            {isCollapsed ? t('Show more') : t('Show less')}
-        </Typography>
-    )
+    const handleDeleteClick = (messageId: string) => {
+        if (deleteConfirmMode && messageId === messageToDelete) {
+            // 确认删除
+            if (onDelete) {
+                onDelete(messageId);
+            }
+            setDeleteConfirmMode(false);
+            setMessageToDelete(null);
+        } else {
+            // 进入确认模式
+            setMessageToDelete(messageId);
+            setDeleteConfirmMode(true);
+            
+            // 5秒后自动退出确认模式
+            setTimeout(() => {
+                setDeleteConfirmMode(false);
+                setMessageToDelete(null);
+            }, 5000);
+        }
+    };
 
     const content = msg.content
 
@@ -141,6 +152,8 @@ export default function Message(props: Props) {
                 className
             )}
             onContextMenu={handleContextMenu}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
         >
             <Grid container wrap="nowrap" spacing={0} alignItems="flex-start" sx={{
                 justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start'
@@ -195,30 +208,48 @@ export default function Message(props: Props) {
                 )}
                 <Grid item sx={{ display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start', position: 'relative' }}>
                     <Box 
-                        className="message-delete-button"
+                        className={`message-actions-container ${deleteConfirmMode && messageToDelete === msg.id ? 'confirm-mode' : ''}`}
                         sx={{
                             position: 'absolute',
-                            bottom: '0px',  
-                            right: '0px',
+                            bottom: '0px',
+                            ...(msg.role === 'user' ? { left: '0px' } : { right: '0px' }),
                             zIndex: 10,
-                            transform: 'translateY(50%)'  
+                            transform: 'translateY(50%)',
+                            display: 'flex',
+                            flexDirection: 'row',
+                            gap: '4px'
                         }}
                     >
-                        <IconButton 
-                            size="small" 
-                            onClick={() => onDelete && onDelete(msg.id)}
-                            sx={{ 
-                                padding: '2px',
-                                backgroundColor: theme.palette.background.paper,
-                                boxShadow: '0 1px 3px rgba(0,0,0,0.12)',
-                                '&:hover': {
-                                    backgroundColor: theme.palette.error.light,
-                                    color: theme.palette.error.contrastText
+                        {(isHovered || (deleteConfirmMode && messageToDelete === msg.id)) && (
+                            <IconButton 
+                                size="small" 
+                                onClick={() => handleDeleteClick(msg.id)}
+                                sx={{ 
+                                    padding: '2px',
+                                    boxShadow: '0 1px 3px rgba(0,0,0,0.12)',
+                                    ...(deleteConfirmMode && messageToDelete === msg.id ? {
+                                        backgroundColor: theme.palette.error.light,
+                                        color: theme.palette.error.contrastText,
+                                        '&:hover': {
+                                            backgroundColor: theme.palette.error.main,
+                                            color: theme.palette.error.contrastText
+                                        }
+                                    } : {
+                                        backgroundColor: theme.palette.background.paper,
+                                        '&:hover': {
+                                            backgroundColor: theme.palette.error.light,
+                                            color: theme.palette.error.contrastText
+                                        }
+                                    })
+                                }}
+                            >
+                                {deleteConfirmMode && messageToDelete === msg.id ? 
+                                    <CheckIcon fontSize="small" /> : 
+                                    <DeleteIcon fontSize="small" />
                                 }
-                            }}
-                        >
-                            <DeleteIcon fontSize="small" />
-                        </IconButton>
+                            </IconButton>
+                        )}
+                        {/* 这里可以添加其他按钮 */}
                     </Box>
                     <Box className={cn(
                         {
@@ -240,7 +271,18 @@ export default function Message(props: Props) {
                                         {content}
                                         {
                                             needCollapse && isCollapsed && (
-                                                CollapseButton
+                                                <Typography
+                                                    variant="body2"
+                                                    sx={{
+                                                        cursor: 'pointer',
+                                                        color: theme.palette.primary.main,
+                                                        display: 'inline-block',
+                                                        marginLeft: '0.5rem',
+                                                    }}
+                                                    onClick={() => setIsCollapsed(!isCollapsed)}
+                                                >
+                                                    {t('Show more')}
+                                                </Typography>
                                             )
                                         }
                                     </div>
@@ -249,7 +291,20 @@ export default function Message(props: Props) {
                         </Box>
                         <MessageErrTips msg={msg} />
                         {
-                            needCollapse && !isCollapsed && CollapseButton
+                            needCollapse && !isCollapsed && (
+                                <Typography
+                                    variant="body2"
+                                    sx={{
+                                        cursor: 'pointer',
+                                        color: theme.palette.primary.main,
+                                        display: 'inline-block',
+                                        marginLeft: '0.5rem',
+                                    }}
+                                    onClick={() => setIsCollapsed(!isCollapsed)}
+                                >
+                                    {t('Show more')}
+                                </Typography>
+                            )
                         }
                         <Typography variant="body2" sx={{ opacity: 0.5, paddingBottom: '1rem' }}>
                             {tips.join(', ')}
@@ -272,6 +327,14 @@ export default function Message(props: Props) {
                                     className='cursor-pointer'
                                     onClick={() => setOpenSettingDialog('profile')}
                                 />
+                            ) : currentSessionPicUrl ? (
+                                <Avatar
+                                    src={currentSessionPicUrl}
+                                    sx={{
+                                        width: '40px',
+                                        height: '40px',
+                                    }}
+                                />
                             ) : (
                                 <Avatar
                                     sx={{
@@ -289,18 +352,18 @@ export default function Message(props: Props) {
                     </Grid>
                 )}
             </Grid>
-
-            {/* 右键菜单 */}
-            <MessageContextMenu
-                anchorPosition={anchorPosition}
-                onClose={handleCloseContextMenu}
-                selectedText={selectedText}
-                selectedRange={selectedRange}
-                sourceMessage={msg}
-                messageIndex={messageIndex}
-                sessionId={props.sessionId}
-                sessionName={sessionName}
-            />
+            {anchorPosition && (
+                <MessageContextMenu
+                    anchorPosition={anchorPosition}
+                    selectedText={selectedText}
+                    selectedRange={selectedRange}
+                    onClose={handleCloseContextMenu}
+                    sourceMessage={msg}
+                    messageIndex={messageIndex}
+                    sessionId={props.sessionId || ''}
+                    sessionName={sessionName || ''}
+                />
+            )}
         </div>
     )
 }

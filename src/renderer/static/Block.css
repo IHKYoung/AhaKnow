@@ -148,13 +148,19 @@ html[data-theme='dark'] .system-msg {
     word-break: break-word;
 }
 
-/* 删除按钮悬停效果 */
-.message-delete-button {
-    opacity: 0;
+/* 消息操作按钮容器 */
+.message-actions-container {
+    opacity: 0; /* 默认为不可见 */
     transition: opacity 0.2s ease;
 }
 
-.msg-block:hover .message-delete-button {
+/* 消息块悬停时显示操作按钮 */
+.msg-block:hover .message-actions-container {
+    opacity: 1; /* 悬停时显示 */
+}
+
+/* 确认模式下始终显示操作按钮 */
+.message-actions-container.confirm-mode {
     opacity: 1;
 }
 
