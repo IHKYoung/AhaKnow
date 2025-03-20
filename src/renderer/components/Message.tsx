@@ -211,10 +211,17 @@ export default function Message(props: Props) {
                         className={`message-actions-container ${deleteConfirmMode && messageToDelete === msg.id ? 'confirm-mode' : ''}`}
                         sx={{
                             position: 'absolute',
-                            bottom: '0px',
-                            ...(msg.role === 'user' ? { left: '0px' } : { right: '0px' }),
+                            bottom: '-24px',
+                            ...(msg.role === 'user' 
+                                ? { 
+                                    right: '8px',
+                                    transform: 'translateY(-120%)',
+                                } 
+                                : { 
+                                    left: '8px',
+                                    transform: 'translateY(-120%)',
+                                }),
                             zIndex: 10,
-                            transform: 'translateY(50%)',
                             display: 'flex',
                             flexDirection: 'row',
                             gap: '4px'
