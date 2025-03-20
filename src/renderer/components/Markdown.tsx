@@ -84,6 +84,7 @@ export function CodeBlock(props: any) {
                         borderRadius: '4px',
                         border: '1px solid',
                         borderColor: theme.palette.mode === 'dark' ? 'var(--gray-700)' : 'var(--gray-300)',
+                        fontFamily: "'LXGW WenKai Screen', source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace",
                     }}
                 >
                     {children}
@@ -91,15 +92,17 @@ export function CodeBlock(props: any) {
             )
         }
         return (
-            <div>
+            
+            <div style={{
+                maxWidth: '100%', // 代码栏宽度
+            }}>
                 <div
                     style={{
                         display: 'flex',
                         justifyContent: 'space-between',
                         width: '100%',
                         backgroundColor: 'var(--gray-800)',
-                        fontFamily:
-                            'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+                        fontFamily: "'LXGW WenKai Screen', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
                         borderTopLeftRadius: '0.3rem',
                         borderTopRightRadius: '0.3rem',
                         borderBottomLeftRadius: '0',
@@ -156,7 +159,13 @@ export function CodeBlock(props: any) {
                         borderBottomLeftRadius: '0.3rem',
                         borderBottomRightRadius: '0.3rem',
                         border: 'none',
+                        overflowX: 'auto',
+                        wordWrap: 'normal',
+                        whiteSpace: 'pre',
+                        fontFamily: "'LXGW WenKai Screen', source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace",
                     }}
+                    wrapLines={true}
+                    wrapLongLines={false}
                 />
             </div>
         )

@@ -2,8 +2,8 @@
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
-@import './theme_colors.css';
-@import './theme_animations.css';
+@import './themes.css';
+@import './fonts.css';
 
 body {
     margin: 0;
@@ -15,11 +15,11 @@ body {
 }
 
 code {
-    font-family: 'LXGW WenKai Screen',source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+    font-family: 'LXGW WenKai Screen', source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
 html > body {
-    font-family: 'LXGW WenKai Screen',source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+    font-family: 'LXGW WenKai Screen', source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
     margin: auto;
 }
 

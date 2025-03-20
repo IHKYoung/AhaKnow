@@ -206,7 +206,7 @@ export default function Message(props: Props) {
                         </Box>
                     </Grid>
                 )}
-                <Grid item sx={{ display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start', position: 'relative' }}>
+                <Grid item sx={{ display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start', position: 'relative', width: '100%', overflow: 'hidden' }}>
                     <Box 
                         className={`message-actions-container ${deleteConfirmMode && messageToDelete === msg.id ? 'confirm-mode' : ''}`}
                         sx={{
@@ -264,7 +264,7 @@ export default function Message(props: Props) {
                             'assistant-msg': msg.role === 'assistant',
                             'system-msg': msg.role === 'system',
                         }
-                    )} sx={{ alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start', width: 'auto', maxWidth: '95%' }}>
+                    )} sx={{ alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start', width: 'auto', maxWidth: '95%', overflowX: 'hidden' }}>
                         <Box className={cn('msg-content', { 'msg-content-small': small })} sx={
                             small ? { fontSize: theme.typography.body2.fontSize } : {}
                         }>

@@ -110,8 +110,6 @@ html[data-theme='light'] .user-msg {
     border-radius: 18px 4px 18px 18px;
     margin-right: 8px;
     box-shadow: 
-        0 2px 8px var(--msg-shadow-light-1),
-        0 4px 12px var(--msg-shadow-light-2),
         inset 0 1px 1px var(--msg-shadow-light-inset);
     position: relative;
     padding: 12px;
@@ -124,8 +122,6 @@ html[data-theme='dark'] .user-msg {
     border-radius: 18px 4px 18px 18px;
     margin-right: 8px;
     box-shadow: 
-        0 2px 10px var(--msg-shadow-dark-1),
-        0 4px 20px var(--msg-shadow-dark-2),
         inset 0 1px 0 var(--msg-shadow-dark-inset);
     position: relative;
     padding: 12px;
@@ -139,8 +135,6 @@ html[data-theme='light'] .assistant-msg {
     border-radius: 4px 18px 18px 18px;
     margin-left: 8px;
     box-shadow: 
-        0 2px 8px var(--msg-shadow-light-1),
-        0 4px 12px var(--msg-shadow-light-2),
         inset 0 1px 1px var(--msg-shadow-light-inset);
     position: relative;
     padding: 12px;
@@ -153,8 +147,6 @@ html[data-theme='dark'] .assistant-msg {
     border-radius: 4px 18px 18px 18px;
     margin-left: 8px;
     box-shadow: 
-        0 2px 10px var(--msg-shadow-dark-1),
-        0 4px 20px var(--msg-shadow-dark-2),
         inset 0 1px 0 var(--msg-shadow-dark-inset);
     position: relative;
     padding: 12px;
@@ -168,8 +160,6 @@ html[data-theme='light'] .system-msg {
     border-radius: 18px;
     margin-left: 8px;
     box-shadow: 
-        0 2px 8px var(--msg-shadow-light-1),
-        0 4px 12px var(--msg-shadow-light-2),
         inset 0 1px 1px var(--msg-shadow-light-inset);
     position: relative;
     padding: 12px;
@@ -182,8 +172,6 @@ html[data-theme='dark'] .system-msg {
     border-radius: 18px;
     margin-left: 8px;
     box-shadow: 
-        0 2px 10px var(--msg-shadow-dark-1),
-        0 4px 20px var(--msg-shadow-dark-2),
         inset 0 1px 0 var(--msg-shadow-dark-inset);
     position: relative;
     padding: 12px;
@@ -194,6 +182,9 @@ html[data-theme='dark'] .system-msg {
 .msg-content {
     padding: 8px 4px;
     word-break: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 /* 消息操作按钮容器 */

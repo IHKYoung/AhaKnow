@@ -25,7 +25,7 @@ export default function MessageList(props: Props) {
     }
     
     return (
-            <div className='overflow-y-auto w-full h-full pr-0 pl-0' ref={ref}>
+            <div className='overflow-y-auto overflow-x-hidden w-full h-full pr-0 pl-0' ref={ref}>
                 {
                     currentMessageList.map((msg, index) => (
                         <Message

@@ -146,10 +146,10 @@
 
 /* 消息气泡颜色定义文件 */
 :root {
-    /* 用户消息颜色 - 柔和的淡蓝色 */
-    --user-msg-gradient-light: rgba(91, 155, 213, 0.1);
-    --user-msg-gradient-dark: rgba(91, 155, 213, 0.15);
-    --user-msg-border-dark: rgba(91, 155, 213, 0.2);
+    /* 用户消息颜色 - 柔和的天空蓝 */
+    --user-msg-gradient-light: rgba(135, 206, 250, 0.1);
+    --user-msg-gradient-dark: rgba(135, 206, 250, 0.15);
+    --user-msg-border-dark: rgba(135, 206, 250, 0.2);
     
     /* 助手消息颜色 - 柔和的淡绿色 */
     --assistant-msg-gradient-light: rgba(46, 204, 113, 0.1);
@@ -169,4 +169,18 @@
     --msg-shadow-dark-1: rgba(0, 0, 0, 0.5);
     --msg-shadow-dark-2: rgba(0, 0, 0, 0.3);
     --msg-shadow-dark-inset: rgba(255, 255, 255, 0.1);
+}
+
+/* 跳跃动画 */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.bounce {
+    animation: bounce 0.5s ease;
 }
