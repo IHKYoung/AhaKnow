@@ -5,10 +5,8 @@ import { useTranslation } from 'react-i18next'
 import * as atoms from '../stores/atoms'
 import { useSetAtom } from 'jotai'
 import * as sessionActions from '../stores/sessionActions'
-import {
-    BotMessageSquare,
-    Settings2,
-} from 'lucide-react'
+import SettingsIcon from '@mui/icons-material/Settings'
+import WidgetsIcon from '@mui/icons-material/Widgets'
 import { cn } from '@/lib/utils'
 import icon from '../static/icon.png'
 import { trackingEvent } from '@/packages/event'
@@ -92,8 +90,6 @@ export default function InputBox(props: Props) {
         }
     }
 
-    const [easterEgg, setEasterEgg] = useState(false)
-
     return (
         <Box
             className="w-full"
@@ -109,15 +105,6 @@ export default function InputBox(props: Props) {
             <div className={cn('w-full mx-auto flex flex-col')}>
                 <div className='flex flex-row flex-nowrap justify-between py-1'>
                     <div className='flex flex-row items-center'>
-                        <div 
-                            className='flex items-center justify-center cursor-pointer mr-2'
-                            onClick={() => {
-                                setEasterEgg(true);
-                                setTimeout(() => setEasterEgg(false), 500);
-                            }}
-                        >
-                            <img className={cn('w-6 h-6', easterEgg ? 'bounce' : '')} src={icon} />
-                        </div>
                         <MiniButton className='mr-2' style={{ color: theme.palette.text.primary }}
                             onClick={() => setChatConfigDialogSession(sessionActions.getCurrentSession())}
                             tooltipTitle={
@@ -127,7 +114,7 @@ export default function InputBox(props: Props) {
                             }
                             tooltipPlacement='top'
                         >
-                            <Settings2 size='24' strokeWidth={1} />
+                            <WidgetsIcon style={{ width: '24px', height: '24px' }} />
                         </MiniButton>
                     </div>
                     <div className='flex flex-row items-center'>
@@ -143,7 +130,7 @@ export default function InputBox(props: Props) {
                             tooltipPlacement='top'
                             onClick={() => handleSubmit()}
                         >
-                            <BotMessageSquare size='24' strokeWidth={2} />
+                            <img src={icon} className="w-6 h-6" />
                         </MiniButton>
                     </div>
                 </div>

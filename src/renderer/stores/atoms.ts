@@ -142,3 +142,52 @@ export const referencePanelOpenAtom = atomWithStorage<boolean>(StorageKey.Refere
 
 // 左侧栏展开/收缩状态
 export const sidebarExpandedAtom = atomWithStorage<boolean>(StorageKey.SidebarExpanded, true, storage)
+
+// 应用模式：聊天或写作
+export const appModeAtom = atomWithStorage<'chat' | 'writing'>(StorageKey.WritingMode, 'chat', storage)
+
+// 写作模式的本地目录
+export const writingDirectoryAtom = atomWithStorage<string | null>(StorageKey.WritingDirectory, null, storage)
+
+// 写作模式的文件列表
+export interface WritingFile {
+    id: string
+    path: string
+    name: string
+    content: string
+    lastModified: number
+}
+
+export const writingFilesAtom = atomWithStorage<WritingFile[]>(StorageKey.WritingFiles, [], storage)
+
+// 当前编辑的文件
+export const currentWritingFileIdAtom = atom<string | null>(null)
+
+export const currentWritingFileAtom = atom(
+    (get) => {
+        const fileId = get(currentWritingFileIdAtom)
+        const files = get(writingFilesAtom)
+        return files.find(file => file.id === fileId) || null
+    },
+    (get, set, update: WritingFile | null) => {
+        if (!update) {
+            set(currentWritingFileIdAtom, null)
+            return
+        }
+        
+        const files = get(writingFilesAtom)
+        const index = files.findIndex(file => file.id === update.id)
+        
+        if (index === -1) {
+            // New file
+            set(writingFilesAtom, [...files, update])
+        } else {
+            // Update existing file
+            const newFiles = [...files]
+            newFiles[index] = update
+            set(writingFilesAtom, newFiles)
+        }
+        
+        set(currentWritingFileIdAtom, update.id)
+    }
+)

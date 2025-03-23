@@ -3,7 +3,7 @@ import * as atoms from './stores/atoms'
 import { useAtom, useAtomValue } from 'jotai'
 import InputBox from './components/InputBox'
 import MessageList from './components/MessageList'
-import { drawerWidth, collapsedDrawerWidth } from './Sidebar'
+import { drawerWidth, fixedSidebarWidth } from './Sidebar'
 import Header from './components/Header'
 import ReferencePanel from './components/ReferencePanel'
 
@@ -17,18 +17,18 @@ export default function MainPane(props: Props) {
     const [referencePanelOpen] = useAtom(atoms.referencePanelOpenAtom)
     const [sidebarExpanded] = useAtom(atoms.sidebarExpandedAtom)
 
-    // 左侧收缩/展开状态下的宽度
-    const currentDrawerWidth = sidebarExpanded ? drawerWidth : collapsedDrawerWidth
+    // 左侧侧边栏宽度 (固定宽度 + 可展开部分)
+    const sidebarWidth = fixedSidebarWidth + (sidebarExpanded ? drawerWidth : 0)
 
     return (
         <Box
             className="h-full w-full"
             sx={{
                 flexGrow: 1,
-                marginLeft: `${currentDrawerWidth}rem`,
+                marginLeft: `${sidebarWidth}rem`,
                 display: 'flex',
                 transition: 'margin-left 0.3s ease-in-out',
-                maxWidth: `calc(100vw - ${currentDrawerWidth}rem)`, // 限制最大宽度，避免超出屏幕
+                maxWidth: `calc(100vw - ${sidebarWidth}rem)`, // 限制最大宽度，避免超出屏幕
                 position: 'relative', // 添加相对位置属性以容纳ReferencePanel的绝对定位
             }}
         >

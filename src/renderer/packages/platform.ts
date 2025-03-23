@@ -88,6 +88,22 @@ export class DesktopPlatform {
     public async appLog(level: string, message: string) {
         return this.ipc.invoke('appLog', JSON.stringify({ level, message }))
     }
+
+    public async readFile(path: string): Promise<string> {
+        return this.ipc.invoke('readFile', path)
+    }
+
+    public async writeFile(path: string, content: string): Promise<void> {
+        return this.ipc.invoke('writeFile', path, content)
+    }
+
+    public async readDirectory(path: string): Promise<string[]> {
+        return this.ipc.invoke('readDirectory', path)
+    }
+
+    public async selectDirectory(): Promise<string | null> {
+        return this.ipc.invoke('selectDirectory')
+    }
 }
 
 export default new DesktopPlatform(window.electronAPI as any)

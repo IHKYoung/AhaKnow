@@ -309,7 +309,7 @@ export default function Message(props: Props) {
                                     }}
                                     onClick={() => setIsCollapsed(!isCollapsed)}
                                 >
-                                    {t('Show more')}
+                                    {t('Show less')}
                                 </Typography>
                             )
                         }

@@ -38,10 +38,14 @@ export interface Message {
 
 export type SettingWindowTab = 'ai' | 'display' | 'chat' | 'profile' | 'miscellaneous'
 
-export type SessionType = 'chat'
+export type SessionType = 'chat' | 'writing'
 
 export function isChatSession(session: Session) {
     return session.type === 'chat' || !session.type
+}
+
+export function isWritingSession(session: Session) {
+    return session.type === 'writing'
 }
 
 export interface Session {

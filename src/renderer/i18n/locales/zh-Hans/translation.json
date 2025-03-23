@@ -255,5 +255,7 @@
     "Note: The reference content contains LaTeX formulas. Rendering has been disabled to ensure the accuracy of the original content.": "注意：引用内容中包含LaTeX公式，已禁用渲染以确保原始内容的准确性",
     "Assistant Avatar": "智己头像",
     "Image size should be less than 2MB": "图片大小应小于2MB",
-    "Let’s delve deeper...": "让我们更深入地探讨..."
+    "Let’s delve deeper...": "让我们更深入地探讨...",
+    "Show more": "展开",
+    "Show less": "收起"
 }
