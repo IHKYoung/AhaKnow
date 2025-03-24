@@ -21,17 +21,14 @@ import FaceRetouchingNaturalIcon from '@mui/icons-material/FaceRetouchingNatural
 import AddIcon from '@mui/icons-material/AddCircleOutline'
 import useVersion from './hooks/useVersion'
 import SessionList from './components/SessionList'
-import FileExplorer from './components/FileExplorer'
 import * as sessionActions from './stores/sessionActions'
 import MenuOpenIcon from '@mui/icons-material/MenuOpen'
 import MenuIcon from '@mui/icons-material/Menu'
 import { useAtom, useSetAtom } from 'jotai'
 import * as atoms from './stores/atoms'
-import AddPhotoAlternateIcon from '@mui/icons-material/AddPhotoAlternate'
 import { trackingEvent } from './packages/event'
 import platform from '../renderer/packages/platform'
 import ChatIcon from '@mui/icons-material/Chat'
-import EditNoteIcon from '@mui/icons-material/EditNote'
 
 // 完全展开时的宽度 rem
 export const drawerWidth = 15
@@ -52,7 +49,6 @@ export default function Sidebar(props: Props) {
     const { t } = useTranslation()
     const versionHook = useVersion()
     const [sidebarExpanded, setSidebarExpanded] = useAtom(atoms.sidebarExpandedAtom)
-    const [appMode, setAppMode] = useAtom(atoms.appModeAtom)
 
     const sessionListRef = useRef<HTMLDivElement>(null)
     const handleCreateNewSession = () => {
@@ -115,46 +111,12 @@ export default function Sidebar(props: Props) {
                 </Tooltip>
 
                 {/* 新建按钮 */}
-                <Tooltip title={appMode === 'chat' ? t('New Chat') : t('New File')} placement="right">
+                <Tooltip title={t('New Chat')} placement="right">
                     <IconButton 
-                        onClick={appMode === 'chat' ? handleCreateNewSession : () => {
-                            // Create new file in writing mode
-                            const writingDirectoryAtom = atoms.writingDirectoryAtom
-                            const [writingDirectory] = useAtom(writingDirectoryAtom)
-                            if (!writingDirectory) {
-                                // Need to select directory first
-                                platform.selectDirectory().then((dir: string | null) => {
-                                    if (dir) {
-                                        const [, setWritingDirectory] = useAtom(writingDirectoryAtom)
-                                        setWritingDirectory(dir)
-                                    }
-                                })
-                            }
-                        }}
+                        onClick={handleCreateNewSession}
                         className="my-2"
                     >
                         <AddIcon style={{ fontSize: '24px' }} />
-                    </IconButton>
-                </Tooltip>
-
-                {/* 模式切换按钮 */}
-                <Tooltip title={t('Chat Mode')} placement="right">
-                    <IconButton 
-                        onClick={() => setAppMode('chat')} 
-                        color={appMode === 'chat' ? 'primary' : 'default'}
-                        className="my-2"
-                    >
-                        <ChatIcon style={{ fontSize: '24px' }} />
-                    </IconButton>
-                </Tooltip>
-
-                <Tooltip title={t('Writing Mode')} placement="right">
-                    <IconButton 
-                        onClick={() => setAppMode('writing')} 
-                        color={appMode === 'writing' ? 'primary' : 'default'}
-                        className="my-2"
-                    >
-                        <EditNoteIcon style={{ fontSize: '24px' }} />
                     </IconButton>
                 </Tooltip>
 
@@ -210,17 +172,11 @@ export default function Sidebar(props: Props) {
                             }}
                         >
                             <Typography variant="h6">
-                                {appMode === 'chat' ? t('Chats') : t('Files')}
+                                {t('AhaKnow')}
                             </Typography>
                         </Box>
 
-                        {appMode === 'chat' && (
-                            <SessionList sessionListRef={sessionListRef} />
-                        )}
-
-                        {appMode === 'writing' && (
-                            <FileExplorer />
-                        )}
+                        <SessionList sessionListRef={sessionListRef} />
                     </Stack>
                 </div>
             </div>

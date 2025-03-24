@@ -1,5 +1,6 @@
-import { Theme, Config, Settings, ModelProvider, Session } from './types'
+import { Theme, Config, Settings, ModelProvider, Session, Message } from './types'
 import { v4 as uuidv4 } from 'uuid'
+import i18next from 'i18next';
 
 export function settings(): Settings {
     return {
@@ -71,10 +72,28 @@ export function newConfigs(): Config {
     return { uuid: uuidv4() }
 }
 
+
 export function getDefaultPrompt() {
-    return '你是智己，我的智慧知己，帮助我深入探讨各种问题，启发我的思考，并助力我成长为更智慧的自己。'
+    return i18next.t(
+        'You are Aha, my mindful AI companion, here to deeply explore ideas, spark insights, and empower me to grow wiser and more creative every day.'
+    );
 }
 
 export function sessions(): Session[] {
-    return [{ id: uuidv4(), name: 'Untitled', messages: [], type: 'chat' }]
+    const welcomeMessage: Message = {
+        id: uuidv4(),
+        role: 'assistant',
+        content: i18next.t(
+            "Hi there! I'm Aha, your mindful AI companion. Ask me anything — from sparking wild ideas to exploring deep questions. Let's grow wiser together! 🌱"
+        ),
+    };
+
+    return [
+        {
+            id: uuidv4(),
+            name: 'Aha',
+            messages: [welcomeMessage],
+            type: 'chat'
+        }
+    ];
 }

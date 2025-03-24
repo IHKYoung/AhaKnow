@@ -24,7 +24,7 @@ export default class StoreStorage extends BaseStorage {
     public async getItem<T>(key: string, initialValue: T): Promise<T> {
         let value: T = await super.getItem(key, initialValue)
 
-        if (key === StorageKey.ChatSessions && value === initialValue) {
+        if (key === StorageKey.ChatSessions && (value === initialValue || (Array.isArray(value) && (value as any).length === 0))) {
             const lang = await platform.getLocale().catch(e => 'en')
             if (lang.startsWith('zh')) {
                 value = defaultSessionsForCN as T

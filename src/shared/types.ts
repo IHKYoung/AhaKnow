@@ -40,10 +40,12 @@ export type SettingWindowTab = 'ai' | 'display' | 'chat' | 'profile' | 'miscella
 
 export type SessionType = 'chat' | 'writing'
 
+//* 暂时没使用
 export function isChatSession(session: Session) {
     return session.type === 'chat' || !session.type
 }
 
+//* 暂时没使用
 export function isWritingSession(session: Session) {
     return session.type === 'writing'
 }
