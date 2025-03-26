@@ -16,6 +16,7 @@ export interface Message {
 
     role: MessageRole
     content: string
+    prompt?: string
     name?: string
 
     cancel?: () => void
