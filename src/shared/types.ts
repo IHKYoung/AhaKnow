@@ -160,8 +160,8 @@ export interface Settings extends ModelSettings {
     userDescription?: string // 用户自我介绍
     userPreferences?: string // 用户偏好设置
 
-    // 智己相关设置
-    assistantAvatar?: string // 智己头像数据（base64格式）
+    // Aha相关设置
+    assistantAvatar?: string // Aha头像数据（base64格式）
     
 
     enableMarkdownRendering: boolean

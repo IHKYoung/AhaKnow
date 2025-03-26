@@ -14,7 +14,7 @@ export default function ChatSettingTab(props: {
     const theme = useTheme()
     const fileInputRef = useRef<HTMLInputElement>(null)
 
-    // 智己头像上传处理
+    // Aha头像上传处理
     const handleAvatarUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0]
         if (file) {

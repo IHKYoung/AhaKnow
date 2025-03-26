@@ -89,7 +89,7 @@ html[data-theme='dark'] .msg-block {
     padding-right: 4px;
 }
 
-/* 智己消息容器 */
+/* Aha消息容器 */
 .assistant-msg-container {
     display: flex;
     justify-content: flex-start;
@@ -128,7 +128,7 @@ html[data-theme='dark'] .user-msg {
     max-width: 95%;
 }
 
-/* 智己消息气泡样式 */
+/* Aha消息气泡样式 */
 html[data-theme='light'] .assistant-msg {
     background: linear-gradient(145deg, var(--background-paper), var(--assistant-msg-gradient-light));
     border: 1px solid var(--shadow-inset);

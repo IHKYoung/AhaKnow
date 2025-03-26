@@ -18,6 +18,7 @@ import CheckIcon from '@mui/icons-material/Check';
 import EditIcon from '@mui/icons-material/Edit';
 import PushPinIcon from '@mui/icons-material/PushPin';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { useTranslation } from 'react-i18next';
 import { Message, SessionType } from '../../shared/types';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
@@ -80,6 +81,7 @@ export default function Message(props: Props) {
     const [isHovered, setIsHovered] = useState(false);
     const [deleteConfirmMode, setDeleteConfirmMode] = useState(false);
     const [messageToDelete, setMessageToDelete] = useState<string | null>(null);
+    const [copyConfirmMode, setCopyConfirmMode] = useState(false);
 
     const [anchorPosition, setAnchorPosition] = useState<{ mouseX: number; mouseY: number } | null>(null);
     const [selectedText, setSelectedText] = useState('');
@@ -132,6 +134,65 @@ export default function Message(props: Props) {
     // 判断是否需要启用Markdown渲染
     const enableMarkdownRendering = msg.role !== 'system'
 
+    // 处理复制内容到剪贴板
+    const handleCopyContent = () => {
+        if (content) {
+            navigator.clipboard.writeText(content)
+                .then(() => {
+                    // 复制成功的提示
+                    console.log('Content copied to clipboard');
+                    setCopyConfirmMode(true);
+                    if (onCopy) {
+                        onCopy(content);
+                    }
+                    
+                    // 2秒后自动退出确认模式
+                    setTimeout(() => {
+                        setCopyConfirmMode(false);
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('Failed to copy content: ', err);
+                    // 备用复制方法，兼容性更好
+                    fallbackCopy(content);
+                });
+        }
+    };
+
+    // 备用复制方法，提高跨平台兼容性
+    const fallbackCopy = (text: string) => {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        
+        // 确保元素不可见
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            const successful = document.execCommand('copy');
+            if (successful) {
+                setCopyConfirmMode(true);
+                if (onCopy) {
+                    onCopy(text);
+                }
+                
+                // 2秒后自动退出确认模式
+                setTimeout(() => {
+                    setCopyConfirmMode(false);
+                }, 2000);
+            }
+        } catch (err) {
+            console.error('Fallback: Could not copy text: ', err);
+        }
+        
+        document.body.removeChild(textArea);
+    };
+
     // 提示信息
     const tips: string[] = []
     if (msg.wordCount) {
@@ -171,33 +232,36 @@ export default function Message(props: Props) {
                     position: 'relative',
                     marginBottom: '4px',
                     marginLeft: msg.role === 'user' ? '0' : '8px',
-                    marginRight: msg.role === 'user' ? '8px' : '0'
+                    marginRight: msg.role === 'user' ? '8px' : '0',
+                    height: '36px', // 固定高度以保持一致性
+                    display: 'flex',
+                    alignItems: 'center'
                 }}>
                     {/* 头像 */}
                     {msg.role === 'assistant' && (
-                        <div style={{ position: 'relative' }}>
+                        <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                             {settings.assistantAvatar ? (
                                 <Avatar
                                     src={settings.assistantAvatar}
                                     sx={{
-                                        width: '40px',
-                                        height: '40px',
+                                        width: '36px',
+                                        height: '36px',
                                     }}
                                 />
                             ) : currentSessionPicUrl ? (
                                 <Avatar
                                     src={currentSessionPicUrl}
                                     sx={{
-                                        width: '40px',
-                                        height: '40px',
+                                        width: '36px',
+                                        height: '36px',
                                     }}
                                 />
                             ) : (
                                 <Avatar
                                     sx={{
                                         backgroundColor: theme.palette.primary.main,
-                                        width: '40px',
-                                        height: '40px',
+                                        width: '36px',
+                                        height: '36px',
                                     }}
                                 >
                                     <FaceRetouchingNaturalIcon fontSize='small' />
@@ -211,31 +275,55 @@ export default function Message(props: Props) {
                                     spacing={1} 
                                     sx={{ 
                                         position: 'absolute', 
-                                        left: '45px', 
-                                        top: '5px',
+                                        left: '40px', 
+                                        top: '0px',
+                                        height: '36px',
                                         zIndex: 10,
                                         backgroundColor: theme.palette.background.paper,
                                         borderRadius: '4px',
                                         boxShadow: '0 1px 3px rgba(0,0,0,0.12)',
-                                        padding: '2px'
+                                        padding: '2px',
+                                        display: 'flex',
+                                        alignItems: 'center'
                                     }}
                                 >
-                                    <Tooltip title="Aha+">
+                                    <Tooltip title={t('Aha+')}>
                                         <IconButton size="small">
                                             <AddCircleOutlineIcon fontSize="small" />
                                         </IconButton>
                                     </Tooltip>
-                                    <Tooltip title="编辑">
+                                    <Tooltip title={t('Edit')}>
                                         <IconButton size="small">
                                             <EditIcon fontSize="small" />
                                         </IconButton>
                                     </Tooltip>
-                                    <Tooltip title="置顶">
+                                    <Tooltip title={t('Pin')}>
                                         <IconButton size="small">
                                             <PushPinIcon fontSize="small" />
                                         </IconButton>
                                     </Tooltip>
-                                    <Tooltip title="删除">
+                                    <Tooltip title={copyConfirmMode ? t('Copied') : t('Copy')}>
+                                        <IconButton 
+                                            size="small"
+                                            onClick={handleCopyContent}
+                                            sx={{ 
+                                                ...(copyConfirmMode ? {
+                                                    backgroundColor: theme.palette.success.light,
+                                                    color: theme.palette.success.contrastText,
+                                                    '&:hover': {
+                                                        backgroundColor: theme.palette.success.main,
+                                                        color: theme.palette.success.contrastText
+                                                    }
+                                                } : {})
+                                            }}
+                                        >
+                                            {copyConfirmMode ? 
+                                                <CheckIcon fontSize="small" /> : 
+                                                <ContentCopyIcon fontSize="small" />
+                                            }
+                                        </IconButton>
+                                    </Tooltip>
+                                    <Tooltip title={t('Delete')}>
                                         <IconButton 
                                             size="small" 
                                             onClick={() => handleDeleteClick(msg.id)}
@@ -270,8 +358,8 @@ export default function Message(props: Props) {
                         <Avatar
                             sx={{
                                 backgroundColor: theme.palette.warning.main,
-                                width: '40px',
-                                height: '40px',
+                                width: '36px',
+                                height: '36px',
                             }}
                         >
                             <SettingsIcon fontSize='small' />
@@ -279,13 +367,13 @@ export default function Message(props: Props) {
                     )}
                     
                     {msg.role === 'user' && (
-                        <div style={{ position: 'relative' }}>
+                        <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                             {settings.userAvatar ? (
                                 <Avatar
                                     src={settings.userAvatar}
                                     sx={{
-                                        width: '40px',
-                                        height: '40px',
+                                        width: '36px',
+                                        height: '36px',
                                     }}
                                     className='cursor-pointer'
                                     onClick={() => setOpenSettingDialog('profile')}
@@ -294,16 +382,16 @@ export default function Message(props: Props) {
                                 <Avatar
                                     src={currentSessionPicUrl}
                                     sx={{
-                                        width: '40px',
-                                        height: '40px',
+                                        width: '36px',
+                                        height: '36px',
                                     }}
                                 />
                             ) : (
                                 <Avatar
                                     sx={{
                                         backgroundColor: theme.palette.primary.main,
-                                        width: '40px',
-                                        height: '40px',
+                                        width: '36px',
+                                        height: '36px',
                                     }}
                                     className='cursor-pointer'
                                     onClick={() => setOpenSettingDialog('profile')}
@@ -319,31 +407,55 @@ export default function Message(props: Props) {
                                     spacing={1} 
                                     sx={{ 
                                         position: 'absolute', 
-                                        right: '45px', 
-                                        top: '5px',
+                                        right: '40px', 
+                                        top: '0px',
+                                        height: '36px',
                                         zIndex: 10,
                                         backgroundColor: theme.palette.background.paper,
                                         borderRadius: '4px',
                                         boxShadow: '0 1px 3px rgba(0,0,0,0.12)',
-                                        padding: '2px'
+                                        padding: '2px',
+                                        display: 'flex',
+                                        alignItems: 'center'
                                     }}
                                 >
-                                    <Tooltip title="Aha+">
+                                    <Tooltip title={t('Aha+')}>
                                         <IconButton size="small">
                                             <AddCircleOutlineIcon fontSize="small" />
                                         </IconButton>
                                     </Tooltip>
-                                    <Tooltip title="编辑">
+                                    <Tooltip title={t('Edit')}>
                                         <IconButton size="small">
                                             <EditIcon fontSize="small" />
                                         </IconButton>
                                     </Tooltip>
-                                    <Tooltip title="置顶">
+                                    <Tooltip title={t('Pin')}>
                                         <IconButton size="small">
                                             <PushPinIcon fontSize="small" />
                                         </IconButton>
                                     </Tooltip>
-                                    <Tooltip title="删除">
+                                    <Tooltip title={copyConfirmMode ? t('Copied') : t('Copy')}>
+                                        <IconButton 
+                                            size="small"
+                                            onClick={handleCopyContent}
+                                            sx={{ 
+                                                ...(copyConfirmMode ? {
+                                                    backgroundColor: theme.palette.success.light,
+                                                    color: theme.palette.success.contrastText,
+                                                    '&:hover': {
+                                                        backgroundColor: theme.palette.success.main,
+                                                        color: theme.palette.success.contrastText
+                                                    }
+                                                } : {})
+                                            }}
+                                        >
+                                            {copyConfirmMode ? 
+                                                <CheckIcon fontSize="small" /> : 
+                                                <ContentCopyIcon fontSize="small" />
+                                            }
+                                        </IconButton>
+                                    </Tooltip>
+                                    <Tooltip title={t('Delete')}>
                                         <IconButton 
                                             size="small" 
                                             onClick={() => handleDeleteClick(msg.id)}
