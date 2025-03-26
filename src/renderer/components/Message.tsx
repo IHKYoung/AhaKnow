@@ -5,7 +5,9 @@ import {
     Grid, 
     IconButton, 
     Typography, 
-    useTheme 
+    useTheme,
+    Tooltip,
+    Stack
 } from '@mui/material';
 import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import PersonIcon from '@mui/icons-material/Person';
@@ -13,6 +15,9 @@ import FaceRetouchingNaturalIcon from '@mui/icons-material/FaceRetouchingNatural
 import SettingsIcon from '@mui/icons-material/Settings';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CheckIcon from '@mui/icons-material/Check';
+import EditIcon from '@mui/icons-material/Edit';
+import PushPinIcon from '@mui/icons-material/PushPin';
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { useTranslation } from 'react-i18next';
 import { Message, SessionType } from '../../shared/types';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
@@ -155,175 +160,126 @@ export default function Message(props: Props) {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            <Grid container wrap="nowrap" spacing={0} alignItems="flex-start" sx={{
-                justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start'
+            <div style={{ 
+                display: 'flex', 
+                flexDirection: 'column',
+                alignItems: msg.role === 'user' ? 'flex-end' : 'flex-start',
+                width: '100%'
             }}>
-                {msg.role !== 'user' && (
-                    <Grid item>
-                        <Box sx={{ 
-                                marginTop: '4px',
-                                marginLeft: '8px'
-                                }}>
-                            {{
-                                assistant: settings.assistantAvatar ? (
-                                    <Avatar
-                                        src={settings.assistantAvatar}
-                                        sx={{
-                                            width: '40px',
-                                            height: '40px',
-                                        }}
-                                    />
-                                ) : currentSessionPicUrl ? (
-                                    <Avatar
-                                        src={currentSessionPicUrl}
-                                        sx={{
-                                            width: '40px',
-                                            height: '40px',
-                                        }}
-                                    />
-                                ) : (
-                                    <Avatar
-                                        sx={{
-                                            backgroundColor: theme.palette.primary.main,
-                                            width: '40px',
-                                            height: '40px',
-                                        }}
-                                    >
-                                        <FaceRetouchingNaturalIcon fontSize='small' />
-                                    </Avatar>
-                                ),
-                                system:
-                                    <Avatar
-                                        sx={{
-                                            backgroundColor: theme.palette.warning.main,
-                                            width: '40px',
-                                            height: '40px',
-                                        }}
-                                    >
-                                        <SettingsIcon fontSize='small' />
-                                    </Avatar>
-                            }[msg.role]}
-                        </Box>
-                    </Grid>
-                )}
-                <Grid item sx={{ display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start', position: 'relative', width: '100%', overflow: 'hidden' }}>
-                    <Box 
-                        className={`message-actions-container ${deleteConfirmMode && messageToDelete === msg.id ? 'confirm-mode' : ''}`}
-                        sx={{
-                            position: 'absolute',
-                            bottom: '-24px',
-                            ...(msg.role === 'user' 
-                                ? { 
-                                    right: '8px',
-                                    transform: 'translateY(-120%)',
-                                } 
-                                : { 
-                                    left: '8px',
-                                    transform: 'translateY(-120%)',
-                                }),
-                            zIndex: 10,
-                            display: 'flex',
-                            flexDirection: 'row',
-                            gap: '4px'
-                        }}
-                    >
-                        {(isHovered || (deleteConfirmMode && messageToDelete === msg.id)) && (
-                            <IconButton 
-                                size="small" 
-                                onClick={() => handleDeleteClick(msg.id)}
-                                sx={{ 
-                                    padding: '2px',
-                                    boxShadow: '0 1px 3px rgba(0,0,0,0.12)',
-                                    ...(deleteConfirmMode && messageToDelete === msg.id ? {
-                                        backgroundColor: theme.palette.error.light,
-                                        color: theme.palette.error.contrastText,
-                                        '&:hover': {
-                                            backgroundColor: theme.palette.error.main,
-                                            color: theme.palette.error.contrastText
-                                        }
-                                    } : {
-                                        backgroundColor: theme.palette.background.paper,
-                                        '&:hover': {
-                                            backgroundColor: theme.palette.error.light,
-                                            color: theme.palette.error.contrastText
-                                        }
-                                    })
-                                }}
-                            >
-                                {deleteConfirmMode && messageToDelete === msg.id ? 
-                                    <CheckIcon fontSize="small" /> : 
-                                    <DeleteIcon fontSize="small" />
-                                }
-                            </IconButton>
-                        )}
-                        {/* 这里可以添加其他按钮 */}
-                    </Box>
-                    <Box className={cn(
-                        {
-                            'user-msg': msg.role === 'user',
-                            'assistant-msg': msg.role === 'assistant',
-                            'system-msg': msg.role === 'system',
-                        }
-                    )} sx={{ alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start', width: 'auto', maxWidth: '95%', overflowX: 'hidden' }}>
-                        <Box className={cn('msg-content', { 'msg-content-small': small })} sx={
-                            small ? { fontSize: theme.typography.body2.fontSize } : {}
-                        }>
-                            {
-                                enableMarkdownRendering && !isCollapsed ? (
-                                    <Markdown>
-                                        {content}
-                                    </Markdown>
-                                ) : (
-                                    <div>
-                                        {content}
-                                        {
-                                            needCollapse && isCollapsed && (
-                                                <Typography
-                                                    variant="body2"
-                                                    sx={{
-                                                        cursor: 'pointer',
-                                                        color: theme.palette.primary.main,
-                                                        display: 'inline-block',
-                                                        marginLeft: '0.5rem',
-                                                    }}
-                                                    onClick={() => setIsCollapsed(!isCollapsed)}
-                                                >
-                                                    {t('Show more')}
-                                                </Typography>
-                                            )
-                                        }
-                                    </div>
-                                )
-                            }
-                        </Box>
-                        <MessageErrTips msg={msg} />
-                        {
-                            needCollapse && !isCollapsed && (
-                                <Typography
-                                    variant="body2"
+                {/* 头像区域 - 现在位于消息气泡上方 */}
+                <div style={{ 
+                    position: 'relative',
+                    marginBottom: '4px',
+                    marginLeft: msg.role === 'user' ? '0' : '8px',
+                    marginRight: msg.role === 'user' ? '8px' : '0'
+                }}>
+                    {/* 头像 */}
+                    {msg.role === 'assistant' && (
+                        <div style={{ position: 'relative' }}>
+                            {settings.assistantAvatar ? (
+                                <Avatar
+                                    src={settings.assistantAvatar}
                                     sx={{
-                                        cursor: 'pointer',
-                                        color: theme.palette.primary.main,
-                                        display: 'inline-block',
-                                        marginLeft: '0.5rem',
+                                        width: '40px',
+                                        height: '40px',
                                     }}
-                                    onClick={() => setIsCollapsed(!isCollapsed)}
+                                />
+                            ) : currentSessionPicUrl ? (
+                                <Avatar
+                                    src={currentSessionPicUrl}
+                                    sx={{
+                                        width: '40px',
+                                        height: '40px',
+                                    }}
+                                />
+                            ) : (
+                                <Avatar
+                                    sx={{
+                                        backgroundColor: theme.palette.primary.main,
+                                        width: '40px',
+                                        height: '40px',
+                                    }}
                                 >
-                                    {t('Show less')}
-                                </Typography>
-                            )
-                        }
-                        <Typography variant="body2" sx={{ opacity: 0.5, paddingBottom: '1rem' }}>
-                            {tips.join(', ')}
-                        </Typography>
-                    </Box>
-                </Grid>
-                {msg.role === 'user' && (
-                    <Grid item>
-                        <Box sx={{ 
-                                marginTop: '4px',
-                                marginRight: '8px'
-                            }}>
+                                    <FaceRetouchingNaturalIcon fontSize='small' />
+                                </Avatar>
+                            )}
+                            
+                            {/* 悬浮时显示的按钮组 */}
+                            {isHovered && (
+                                <Stack 
+                                    direction="row" 
+                                    spacing={1} 
+                                    sx={{ 
+                                        position: 'absolute', 
+                                        left: '45px', 
+                                        top: '5px',
+                                        zIndex: 10,
+                                        backgroundColor: theme.palette.background.paper,
+                                        borderRadius: '4px',
+                                        boxShadow: '0 1px 3px rgba(0,0,0,0.12)',
+                                        padding: '2px'
+                                    }}
+                                >
+                                    <Tooltip title="Aha+">
+                                        <IconButton size="small">
+                                            <AddCircleOutlineIcon fontSize="small" />
+                                        </IconButton>
+                                    </Tooltip>
+                                    <Tooltip title="编辑">
+                                        <IconButton size="small">
+                                            <EditIcon fontSize="small" />
+                                        </IconButton>
+                                    </Tooltip>
+                                    <Tooltip title="置顶">
+                                        <IconButton size="small">
+                                            <PushPinIcon fontSize="small" />
+                                        </IconButton>
+                                    </Tooltip>
+                                    <Tooltip title="删除">
+                                        <IconButton 
+                                            size="small" 
+                                            onClick={() => handleDeleteClick(msg.id)}
+                                            sx={{ 
+                                                ...(deleteConfirmMode && messageToDelete === msg.id ? {
+                                                    backgroundColor: theme.palette.error.light,
+                                                    color: theme.palette.error.contrastText,
+                                                    '&:hover': {
+                                                        backgroundColor: theme.palette.error.main,
+                                                        color: theme.palette.error.contrastText
+                                                    }
+                                                } : {
+                                                    '&:hover': {
+                                                        backgroundColor: theme.palette.error.light,
+                                                        color: theme.palette.error.contrastText
+                                                    }
+                                                })
+                                            }}
+                                        >
+                                            {deleteConfirmMode && messageToDelete === msg.id ? 
+                                                <CheckIcon fontSize="small" /> : 
+                                                <DeleteIcon fontSize="small" />
+                                            }
+                                        </IconButton>
+                                    </Tooltip>
+                                </Stack>
+                            )}
+                        </div>
+                    )}
+                    
+                    {msg.role === 'system' && (
+                        <Avatar
+                            sx={{
+                                backgroundColor: theme.palette.warning.main,
+                                width: '40px',
+                                height: '40px',
+                            }}
+                        >
+                            <SettingsIcon fontSize='small' />
+                        </Avatar>
+                    )}
+                    
+                    {msg.role === 'user' && (
+                        <div style={{ position: 'relative' }}>
                             {settings.userAvatar ? (
                                 <Avatar
                                     src={settings.userAvatar}
@@ -355,10 +311,139 @@ export default function Message(props: Props) {
                                     <PersonIcon fontSize='small' />
                                 </Avatar>
                             )}
-                        </Box>
-                    </Grid>
-                )}
-            </Grid>
+                            
+                            {/* 悬浮时显示的按钮组 - 用户消息 */}
+                            {isHovered && (
+                                <Stack 
+                                    direction="row" 
+                                    spacing={1} 
+                                    sx={{ 
+                                        position: 'absolute', 
+                                        right: '45px', 
+                                        top: '5px',
+                                        zIndex: 10,
+                                        backgroundColor: theme.palette.background.paper,
+                                        borderRadius: '4px',
+                                        boxShadow: '0 1px 3px rgba(0,0,0,0.12)',
+                                        padding: '2px'
+                                    }}
+                                >
+                                    <Tooltip title="Aha+">
+                                        <IconButton size="small">
+                                            <AddCircleOutlineIcon fontSize="small" />
+                                        </IconButton>
+                                    </Tooltip>
+                                    <Tooltip title="编辑">
+                                        <IconButton size="small">
+                                            <EditIcon fontSize="small" />
+                                        </IconButton>
+                                    </Tooltip>
+                                    <Tooltip title="置顶">
+                                        <IconButton size="small">
+                                            <PushPinIcon fontSize="small" />
+                                        </IconButton>
+                                    </Tooltip>
+                                    <Tooltip title="删除">
+                                        <IconButton 
+                                            size="small" 
+                                            onClick={() => handleDeleteClick(msg.id)}
+                                            sx={{ 
+                                                ...(deleteConfirmMode && messageToDelete === msg.id ? {
+                                                    backgroundColor: theme.palette.error.light,
+                                                    color: theme.palette.error.contrastText,
+                                                    '&:hover': {
+                                                        backgroundColor: theme.palette.error.main,
+                                                        color: theme.palette.error.contrastText
+                                                    }
+                                                } : {
+                                                    '&:hover': {
+                                                        backgroundColor: theme.palette.error.light,
+                                                        color: theme.palette.error.contrastText
+                                                    }
+                                                })
+                                            }}
+                                        >
+                                            {deleteConfirmMode && messageToDelete === msg.id ? 
+                                                <CheckIcon fontSize="small" /> : 
+                                                <DeleteIcon fontSize="small" />
+                                            }
+                                        </IconButton>
+                                    </Tooltip>
+                                </Stack>
+                            )}
+                        </div>
+                    )}
+                </div>
+                
+                {/* 消息内容区域 */}
+                <Box className={cn(
+                    {
+                        'user-msg': msg.role === 'user',
+                        'assistant-msg': msg.role === 'assistant',
+                        'system-msg': msg.role === 'system',
+                    }
+                )} sx={{ 
+                    alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start', 
+                    width: 'auto', 
+                    maxWidth: '95%', 
+                    overflowX: 'hidden',
+                    marginLeft: msg.role === 'user' ? '0' : '8px',
+                    marginRight: msg.role === 'user' ? '8px' : '0'
+                }}>
+                    <Box className={cn('msg-content', { 'msg-content-small': small })} sx={
+                        small ? { fontSize: theme.typography.body2.fontSize } : {}
+                    }>
+                        {
+                            enableMarkdownRendering && !isCollapsed ? (
+                                <Markdown>
+                                    {content}
+                                </Markdown>
+                            ) : (
+                                <div>
+                                    {content}
+                                    {
+                                        needCollapse && isCollapsed && (
+                                            <Typography
+                                                variant="body2"
+                                                sx={{
+                                                    cursor: 'pointer',
+                                                    color: theme.palette.primary.main,
+                                                    display: 'inline-block',
+                                                    marginLeft: '0.5rem',
+                                                }}
+                                                onClick={() => setIsCollapsed(!isCollapsed)}
+                                            >
+                                                {t('Show more')}
+                                            </Typography>
+                                        )
+                                    }
+                                </div>
+                            )
+                        }
+                    </Box>
+                    <MessageErrTips msg={msg} />
+                    {
+                        needCollapse && !isCollapsed && (
+                            <Typography
+                                variant="body2"
+                                sx={{
+                                    cursor: 'pointer',
+                                    color: theme.palette.primary.main,
+                                    display: 'inline-block',
+                                    marginLeft: '0.5rem',
+                                }}
+                                onClick={() => setIsCollapsed(!isCollapsed)}
+                            >
+                                {t('Show less')}
+                            </Typography>
+                        )
+                    }
+                    <Typography variant="body2" sx={{ opacity: 0.5, paddingBottom: '1rem' }}>
+                        {tips.join(', ')}
+                    </Typography>
+                </Box>
+            </div>
+            
             {anchorPosition && (
                 <MessageContextMenu
                     anchorPosition={anchorPosition}

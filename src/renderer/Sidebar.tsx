@@ -111,7 +111,7 @@ export default function Sidebar(props: Props) {
                 </Tooltip>
 
                 {/* 新建按钮 */}
-                <Tooltip title={t('New Chat')} placement="right">
+                <Tooltip title={t('Aha Chat')} placement="right">
                     <IconButton 
                         onClick={handleCreateNewSession}
                         className="my-2"
@@ -122,7 +122,7 @@ export default function Sidebar(props: Props) {
 
                 {/* 底部菜单 */}
                 <div className="mt-auto flex flex-col items-center">
-                    <Tooltip title={t('AI Persona')} placement="right">
+                    <Tooltip title={t('AhaPersona')} placement="right">
                         <IconButton onClick={props.openPersonaWindow} className="my-1">
                             <FaceRetouchingNaturalIcon style={{ fontSize: '24px' }} />
                         </IconButton>

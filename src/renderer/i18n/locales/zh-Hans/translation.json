@@ -257,5 +257,8 @@
     "Image size should be less than 2MB": "图片大小应小于2MB",
     "Let’s delve deeper...": "让我们更深入地探讨...",
     "Show more": "展开",
-    "Show less": "收起"
+    "Show less": "收起",
+    "AhaPersona": "认知伙伴",
+    "Collapse Sidebar": "收起侧边栏",
+    "Expand Sidebar": "展开侧边栏"
 }
