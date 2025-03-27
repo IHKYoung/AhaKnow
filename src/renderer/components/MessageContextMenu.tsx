@@ -8,7 +8,7 @@
  */
 
 import React, { useState, useEffect } from 'react'
-import { Menu, MenuItem } from '@mui/material'
+import { Menu, MenuItem, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { useSetAtom, useAtom } from 'jotai'
 import * as atoms from '../stores/atoms'
@@ -117,6 +117,9 @@ export default function MessageContextMenu(props: Props) {
     >
       <MenuItem onClick={handleAddToReferences} disabled={!selectedText}>
         {t('Add to Deep Chat') as string}
+        <Typography variant="caption" sx={{ ml: 1, opacity: 0.7 }}>
+          ({t('Now available on text selection')})
+        </Typography>
       </MenuItem>
     </Menu>
   )

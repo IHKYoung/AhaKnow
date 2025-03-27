@@ -5,9 +5,10 @@ import {
     Typography, 
     useTheme,
     Tooltip,
-    Stack
+    Stack,
+    Button
 } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import PersonIcon from '@mui/icons-material/Person';
 import FaceRetouchingNaturalIcon from '@mui/icons-material/FaceRetouchingNatural';
 import SettingsIcon from '@mui/icons-material/Settings';
@@ -17,6 +18,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import PushPinIcon from '@mui/icons-material/PushPin';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import BookmarkAddIcon from '@mui/icons-material/BookmarkAdd';
 import { useTranslation } from 'react-i18next';
 import { Message, SessionType } from '../../shared/types';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
@@ -33,7 +35,9 @@ import {
     showWordCountAtom,
     showTokenUsedAtom,
     enableMarkdownRenderingAtom,
-    messageListRefAtom
+    messageListRefAtom,
+    referencesAtom,
+    referencePanelOpenAtom
 } from '../stores/atoms';
 import * as scrollActions from '../stores/scrollActions';
 import Markdown from './Markdown';
@@ -44,6 +48,7 @@ import { cn } from '@/lib/utils';
 import { estimateTokensFromMessages } from '@/packages/token';
 import { countWord } from '@/packages/word-count';
 import MessageContextMenu from './MessageContextMenu';
+import { addReference } from './ReferencePanel';
 
 export interface Props {
     id?: string
@@ -76,6 +81,8 @@ export default function Message(props: Props) {
     const showTokenCount = useAtomValue(showTokenCountAtom)
     const showWordCount = useAtomValue(showWordCountAtom)
     const showTokenUsed = useAtomValue(showTokenUsedAtom)
+    const [references, setReferences] = useAtom(referencesAtom);
+    const [isOpen, setIsOpen] = useAtom(referencePanelOpenAtom);
 
     const { msg, className, collapseThreshold, hiddenButtonGroup, small, messageIndex = 0, onDelete, onCopy, onRetry } = props
 
@@ -91,6 +98,7 @@ export default function Message(props: Props) {
     const [anchorPosition, setAnchorPosition] = useState<{ mouseX: number; mouseY: number } | null>(null);
     const [selectedText, setSelectedText] = useState('');
     const [selectedRange, setSelectedRange] = useState<{start: number, end: number} | null>(null);
+    const [selectionPosition, setSelectionPosition] = useState<{ top: number; left: number } | null>(null);
 
     // 监听消息更新，自动滚动到底部
     useEffect(() => {
@@ -99,6 +107,36 @@ export default function Message(props: Props) {
             scrollActions.scrollToBottom('smooth');
         }
     }, [msg.content]);
+
+    useEffect(() => {
+        const handleSelectionChange = () => {
+            const selection = window.getSelection();
+            if (selection && selection.toString().trim()) {
+                setSelectedText(selection.toString().trim());
+                const range = selection.getRangeAt(0);
+                setSelectedRange({
+                    start: range.startOffset,
+                    end: range.endOffset
+                });
+                
+                // 获取选择区域的位置
+                const rect = range.getBoundingClientRect();
+                setSelectionPosition({
+                    top: rect.top - 40, // 在选择区域上方显示
+                    left: rect.left + (rect.width / 2) // 水平居中
+                });
+            } else {
+                setSelectedText('');
+                setSelectedRange(null);
+                setSelectionPosition(null);
+            }
+        };
+
+        document.addEventListener('selectionchange', handleSelectionChange);
+        return () => {
+            document.removeEventListener('selectionchange', handleSelectionChange);
+        };
+    }, []);
 
     const handleContextMenu = (event: React.MouseEvent) => {
         event.preventDefault()
@@ -225,6 +263,56 @@ export default function Message(props: Props) {
         
         document.body.removeChild(textArea);
     };
+
+    // 获取消息的上下文信息
+    const getMessageContext = useCallback((message: Message, selectedText: string): string => {
+        // 如果选中的文本就是整个消息内容，则不需要额外的上下文
+        if (message.content.trim() === selectedText.trim()) {
+            return message.content;
+        }
+        
+        // 否则，提取选中文本前后的一部分内容作为上下文
+        const content = message.content;
+        const selectedIndex = content.indexOf(selectedText);
+        
+        if (selectedIndex === -1) return content; // 如果找不到选中文本，返回整个内容
+        
+        // 提取选中文本前后各200个字符作为上下文
+        const contextBefore = content.substring(Math.max(0, selectedIndex - 200), selectedIndex);
+        const contextAfter = content.substring(selectedIndex + selectedText.length, Math.min(content.length, selectedIndex + selectedText.length + 200));
+        
+        // 格式化上下文，突出显示选中的部分
+        return `${contextBefore}【${selectedText}】${contextAfter}`;
+    }, []);
+
+    const handleAddToDeepChat = useCallback(() => {
+        if (!selectedText) return;
+        
+        // 确定消息来源类型（AI或用户）
+        const sourceType = msg.role === 'assistant' ? t('AI Reply') : t('User Question');
+        
+        // 如果有会话名称，则添加到来源信息中
+        const sessionInfo = sessionName ? ` (${sessionName})` : '';
+        const source = `${sourceType} #${messageIndex + 1}${sessionInfo}`;
+        
+        // 获取消息的上下文信息
+        const context = getMessageContext(msg, selectedText);
+        
+        // 添加到引用列表 - 直接使用原始文本，不进行LaTeX渲染
+        const newRef = addReference(selectedText, source, context, props.sessionId || '', msg.id);
+        setReferences([...references, newRef]);
+        
+        // 打开引用面板（如果还没打开）
+        if (!isOpen) {
+            setIsOpen(true);
+        }
+        
+        // 清除选择
+        window.getSelection()?.removeAllRanges();
+        setSelectedText('');
+        setSelectedRange(null);
+        setSelectionPosition(null);
+    }, [selectedText, msg, messageIndex, sessionName, props.sessionId, references, isOpen, setIsOpen, setReferences, getMessageContext, t]);
 
     // 提示信息
     const tips: string[] = []
@@ -550,7 +638,8 @@ export default function Message(props: Props) {
                     maxWidth: '95%', 
                     overflowX: 'hidden',
                     marginLeft: msg.role === 'user' ? '0' : '8px',
-                    marginRight: msg.role === 'user' ? '8px' : '0'
+                    marginRight: msg.role === 'user' ? '8px' : '0',
+                    position: 'relative' // 添加相对定位以支持选择浮动按钮
                 }}>
                     <Box className={cn('msg-content', { 'msg-content-small': small })} sx={
                         small ? { fontSize: theme.typography.body2.fontSize } : {}
@@ -605,6 +694,44 @@ export default function Message(props: Props) {
                     </Typography>
                 </Box>
             </div>
+            
+            {/* 文本选择时显示的添加到深度对话按钮 */}
+            {selectionPosition && selectedText && (
+                <div style={{
+                    position: 'fixed',
+                    top: `${selectionPosition.top}px`,
+                    left: `${selectionPosition.left}px`,
+                    zIndex: 1000,
+                    backgroundColor: 'transparent',
+                    borderRadius: '4px',
+                    padding: '2px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px'
+                }}>
+                    <Button
+                        size="small"
+                        variant="outlined"
+                        color="primary"
+                        startIcon={<BookmarkAddIcon fontSize="small" />}
+                        onClick={handleAddToDeepChat}
+                        sx={{
+                            minWidth: 'unset',
+                            textTransform: 'none',
+                            fontSize: '0.75rem',
+                            padding: '1px 6px',
+                            backgroundColor: theme.palette.background.paper,
+                            boxShadow: '0 1px 3px rgba(0,0,0,0.12)',
+                            '&:hover': {
+                                backgroundColor: theme.palette.background.paper,
+                                boxShadow: '0 2px 5px rgba(0,0,0,0.2)',
+                            }
+                        }}
+                    >
+                        {t('Chat')}
+                    </Button>
+                </div>
+            )}
             
             {anchorPosition && (
                 <MessageContextMenu
