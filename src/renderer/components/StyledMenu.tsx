@@ -25,7 +25,7 @@ const StyledMenu = styled((props: MenuProps) => (
         borderRadius: 6,
         marginTop: theme.spacing(1),
         minWidth: 140,
-        color: theme.palette.mode === 'light' ? 'rgb(55, 65, 81)' : theme.palette.grey[300],
+        color: theme.palette.mode === 'light' ? theme.palette.grey[800] : theme.palette.grey[300],
         boxShadow: `var(--shadow-menu)`,
         '& .MuiMenu-list': {
             padding: '0px 0',

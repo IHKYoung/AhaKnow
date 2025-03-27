@@ -6,6 +6,7 @@ import MessageList from './components/MessageList'
 import { drawerWidth, fixedSidebarWidth } from './Sidebar'
 import Header from './components/Header'
 import ReferencePanel from './components/ReferencePanel'
+import ChatScrollButtons from './components/ChatScrollButtons'
 
 // 参考面板宽度 rem
 export const referencePanelWidth = 20
@@ -45,6 +46,9 @@ export default function MainPane(props: Props) {
                 <InputBox currentSessionId={currentSession.id} currentSessionType={currentSession.type || 'chat'} />
             </div>
             {referencePanelOpen && <ReferencePanel />}
+
+            {/* 添加滚动控制按钮 - 放在主容器下，避免被内部容器的overflow:hidden截断 */}
+            <ChatScrollButtons />
         </Box>
     )
 }

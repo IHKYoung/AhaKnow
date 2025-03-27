@@ -1,15 +1,13 @@
 import { 
     Avatar, 
     Box, 
-    Button,
-    Grid, 
     IconButton, 
     Typography, 
     useTheme,
     Tooltip,
     Stack
 } from '@mui/material';
-import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import PersonIcon from '@mui/icons-material/Person';
 import FaceRetouchingNaturalIcon from '@mui/icons-material/FaceRetouchingNatural';
 import SettingsIcon from '@mui/icons-material/Settings';
@@ -34,7 +32,8 @@ import {
     showTokenCountAtom,
     showWordCountAtom,
     showTokenUsedAtom,
-    enableMarkdownRenderingAtom
+    enableMarkdownRenderingAtom,
+    messageListRefAtom
 } from '../stores/atoms';
 import * as scrollActions from '../stores/scrollActions';
 import Markdown from './Markdown';
@@ -71,6 +70,12 @@ export default function Message(props: Props) {
     const [sessionName] = useAtom(currentSessionNameAtom)
     const [currentSessionPicUrl] = useAtom(currsentSessionPicUrlAtom)
     const [temporaryDisableLatex, setTemporaryDisableLatex] = useAtom(temporaryDisableLatexAtom)
+    const messageListRef = useAtomValue(messageListRefAtom);
+    const showMessageTimestamp = useAtomValue(showMessageTimestampAtom)
+    const showModelName = useAtomValue(showModelNameAtom)
+    const showTokenCount = useAtomValue(showTokenCountAtom)
+    const showWordCount = useAtomValue(showWordCountAtom)
+    const showTokenUsed = useAtomValue(showTokenUsedAtom)
 
     const { msg, className, collapseThreshold, hiddenButtonGroup, small, messageIndex = 0, onDelete, onCopy, onRetry } = props
 
@@ -86,6 +91,14 @@ export default function Message(props: Props) {
     const [anchorPosition, setAnchorPosition] = useState<{ mouseX: number; mouseY: number } | null>(null);
     const [selectedText, setSelectedText] = useState('');
     const [selectedRange, setSelectedRange] = useState<{start: number, end: number} | null>(null);
+
+    // 监听消息更新，自动滚动到底部
+    useEffect(() => {
+        // 对于任何新消息（用户或助手），都自动滚动到底部
+        if (msg.content) {
+            scrollActions.scrollToBottom('smooth');
+        }
+    }, [msg.content]);
 
     const handleContextMenu = (event: React.MouseEvent) => {
         event.preventDefault()
@@ -153,7 +166,7 @@ export default function Message(props: Props) {
                 })
                 .catch(err => {
                     console.error('Failed to copy content: ', err);
-                    // 备用复制方法，兼容性更好
+                    // 备用复制方法，提高跨平台兼容性
                     fallbackCopy(content);
                 });
         }
@@ -174,17 +187,37 @@ export default function Message(props: Props) {
         textArea.select();
         
         try {
-            const successful = document.execCommand('copy');
-            if (successful) {
-                setCopyConfirmMode(true);
-                if (onCopy) {
-                    onCopy(text);
+            // 替换弃用的 document.execCommand('copy')
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text)
+                    .then(() => {
+                        setCopyConfirmMode(true);
+                        if (onCopy) {
+                            onCopy(text);
+                        }
+                        
+                        // 2秒后自动退出确认模式
+                        setTimeout(() => {
+                            setCopyConfirmMode(false);
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('Clipboard API failed: ', err);
+                    });
+            } else {
+                // 仅作为最后的后备方案
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    setCopyConfirmMode(true);
+                    if (onCopy) {
+                        onCopy(text);
+                    }
+                    
+                    // 2秒后自动退出确认模式
+                    setTimeout(() => {
+                        setCopyConfirmMode(false);
+                    }, 2000);
                 }
-                
-                // 2秒后自动退出确认模式
-                setTimeout(() => {
-                    setCopyConfirmMode(false);
-                }, 2000);
             }
         } catch (err) {
             console.error('Fallback: Could not copy text: ', err);
@@ -195,15 +228,36 @@ export default function Message(props: Props) {
 
     // 提示信息
     const tips: string[] = []
-    if (msg.wordCount) {
-        tips.push(`${t('Words')}: ${msg.wordCount}`)
+    if (props.sessionType === 'chat' || !props.sessionType) {
+        if (showWordCount && !msg.generating) {
+            tips.push(`word count: ${msg.wordCount !== undefined ? msg.wordCount : countWord(msg.content)}`)
+        }
+        if (showTokenCount && !msg.generating) {
+            if (msg.tokenCount === undefined) {
+                msg.tokenCount = estimateTokensFromMessages([msg])
+            }
+            tips.push(`token count: ${msg.tokenCount}`)
+        }
+        if (showTokenUsed && msg.role === 'assistant' && !msg.generating) {
+            tips.push(`tokens used: ${msg.tokensUsed || 'unknown'}`)
+        }
+        if (showModelName && props.msg.role === 'assistant') {
+            tips.push(`model: ${props.msg.model || 'unknown'}`)
+        }
     }
-    if (msg.tokenCount) {
-        tips.push(`${t('Tokens')}: ${msg.tokenCount}`)
-    }
-    if (msg.timestamp) {
-        const date = new Date(msg.timestamp)
-        tips.push(date.toLocaleString())
+
+    if (showMessageTimestamp && msg.timestamp !== undefined) {
+        let date = new Date(msg.timestamp)
+        let messageTimestamp: string
+        if (dateFns.isToday(date)) {
+            messageTimestamp = dateFns.format(date, 'HH:mm')
+        } else if (dateFns.isThisYear(date)) {
+            messageTimestamp = dateFns.format(date, 'MM-dd HH:mm')
+        } else {
+            messageTimestamp = dateFns.format(date, 'yyyy-MM-dd HH:mm')
+        }
+
+        tips.push('time: ' + messageTimestamp)
     }
 
     return (
@@ -218,8 +272,12 @@ export default function Message(props: Props) {
                 className
             )}
             onContextMenu={handleContextMenu}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
+            onMouseEnter={() => {
+                setIsHovered(true);
+            }}
+            onMouseLeave={() => {
+                setIsHovered(false);
+            }}
         >
             <div style={{ 
                 display: 'flex', 
@@ -377,14 +435,6 @@ export default function Message(props: Props) {
                                     }}
                                     className='cursor-pointer'
                                     onClick={() => setOpenSettingDialog('profile')}
-                                />
-                            ) : currentSessionPicUrl ? (
-                                <Avatar
-                                    src={currentSessionPicUrl}
-                                    sx={{
-                                        width: '36px',
-                                        height: '36px',
-                                    }}
                                 />
                             ) : (
                                 <Avatar
