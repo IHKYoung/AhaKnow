@@ -113,7 +113,7 @@ export default class OpenAI extends Base {
         return json.choices[0].message.content
     }
 
-
+    //TODO 没懂啥意思
     getHeaders() {
         const headers: Record<string, string> = {
             Authorization: `Bearer ${this.options.openaiKey}`,
@@ -128,33 +128,49 @@ export default class OpenAI extends Base {
 
 }
 
-// Ref: https://platform.openai.com/docs/models/gpt-4
+// Ref: https://platform.openai.com/docs/models
+//* 手动更新维护
 export const openaiModelConfigs = {
     'gpt-3.5-turbo': {
-        maxTokens: 4096,
+        maxTokens: 4_096,
         maxContextTokens: 16_385,
-    },
-    'gpt-3.5-turbo-16k': {
-        maxTokens: 4096,
-        maxContextTokens: 16_385,
-    },
-    'gpt-3.5-turbo-1106': {
-        maxTokens: 4096,
-        maxContextTokens: 16_385,
+        inputPrice: 0.5,
+        outputPrice: 1.5,
+        inputModel: ['text'],
+        outputModel: ['text'],
     },
     'gpt-3.5-turbo-0125': {
-        maxTokens: 4096,
+        maxTokens: 4_096,
         maxContextTokens: 16_385,
+        inputPrice: 0.5,
+        outputPrice: 1.5,
+        inputModel: ['text'],
+        outputModel: ['text'],
     },
-    'gpt-3.5-turbo-0613': {
-        maxTokens: 4096,
+    'gpt-3.5-turbo-1106': {
+        maxTokens: 4_096,
+        maxContextTokens: 16_385,
+        inputPrice: 0.5,
+        outputPrice: 1.5,
+        inputModel: ['text'],
+        outputModel: ['text'],
+    },
+    'gpt-3.5-turbo-instruct': {
+        maxTokens: 4_096,
         maxContextTokens: 4_096,
+        inputPrice: 1.5,
+        outputPrice: 2.0,
+        inputModel: ['text'],
+        outputModel: ['text'],
     },
-    'gpt-3.5-turbo-16k-0613': {
-        maxTokens: 4096,
-        maxContextTokens: 16_385,
+    'gpt-4': {
+        maxTokens: 8_192,
+        maxContextTokens: 8_192,
+        inputPrice: 30,
+        outputPrice: 60,
+        inputModel: ['text'],
+        outputModel: ['text'],
     },
-
     'gpt-4o-mini': {
         maxTokens: 4_096,
         maxContextTokens: 128_000,
@@ -256,15 +272,15 @@ export const openaiModelConfigs = {
 
     // https://platform.openai.com/docs/models/continuous-model-upgrades
     'gpt-3.5-turbo-0301': {
-        maxTokens: 4096,
-        maxContextTokens: 4096,
+        maxTokens: 4_096,
+        maxContextTokens: 4_096,
     },
     'gpt-4-0314': {
-        maxTokens: 4096,
+        maxTokens: 4_096,
         maxContextTokens: 8192,
     },
     'gpt-4-32k-0314': {
-        maxTokens: 4096,
+        maxTokens: 4_096,
         maxContextTokens: 32768,
     },
 }

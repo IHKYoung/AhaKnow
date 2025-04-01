@@ -36,10 +36,10 @@ export default function MaxContextMessageCountSlider(props: Props) {
                         valueLabelDisplay="auto"
                         step={2}
                         min={0}
-                        max={52}
+                        max={21}
                         marks
                         valueLabelFormat={(value) => {
-                            if (value === 52) {
+                            if (value === 21) {
                                 return t('No Limit')
                             }
                             return value
@@ -48,7 +48,7 @@ export default function MaxContextMessageCountSlider(props: Props) {
                 </Box>
                 <TextField
                     sx={{ marginLeft: 2, width: '100px' }}
-                    value={props.value > 50 ? t('No Limit') : props.value}
+                    value={props.value > 20 ? t('No Limit') : props.value}
                     onChange={(event) => {
                         const s = event.target.value.trim()
                         const v = parseInt(s)

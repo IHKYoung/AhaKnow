@@ -10,6 +10,7 @@ import {
 import { ofetch } from 'ofetch'
 import devLog from '../../shared/utils/logger'
 
+//* Aha AI的api地址
 export const API_ORIGIN = 'https://api.ahaknow.com'
 
 /**

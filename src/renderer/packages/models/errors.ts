@@ -6,7 +6,6 @@ export class BaseError extends Error {
 }
 
 // 10000 - 19999 is for general errors
-
 export class ApiError extends BaseError {
     public code = 10001
     constructor(message: string) {
@@ -38,7 +37,6 @@ export class AIProviderNoImplementedChatError extends BaseError {
 }
 
 // 20000 - 29999 is for AhaKnow AI errors
-
 export class AhaKnowAPIError extends BaseError {
     static codeNameMap: { [codename: string]: AhaKnowAPIErrorDetail } = {
         'token_quota_exhausted': {

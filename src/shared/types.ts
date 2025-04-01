@@ -37,18 +37,13 @@ export interface Message {
     timestamp?: number
 }
 
-export type SettingWindowTab = 'ai' | 'display' | 'chat' | 'profile' | 'miscellaneous'
+export type SettingWindowTab = 'ai' | 'display' | 'chat' | 'profile' | 'other'
 
-export type SessionType = 'chat' | 'writing'
+export type SessionType = 'chat' | 'seed' | 'vault'
 
 //* 暂时没使用
 export function isChatSession(session: Session) {
     return session.type === 'chat' || !session.type
-}
-
-//* 暂时没使用
-export function isWritingSession(session: Session) {
-    return session.type === 'writing'
 }
 
 export interface Session {
@@ -69,64 +64,27 @@ export function createMessage(role: MessageRole = MessageRoleEnum.User, content:
     }
 }
 
+//* 这里暂时只考虑AhaAI和OpenAI
 export enum ModelProvider {
-    AhaKnow = 'AhaKnow-ai',
-    OpenAI = 'openai',
-    Claude = 'claude',
-    Ollama = 'ollama',
-    SiliconFlow = 'silicon-flow',
-    LMStudio = 'lm-studio',
-    PPIO = 'ppio',
+    AhaKnow = 'ahaai',
+    OpenAI = 'openai'
 }
 
 export interface ModelSettings {
     aiProvider: ModelProvider
-
-    // openai
-    openaiKey: string
-    apiHost: string
-    model: Model | 'custom-model'
-    openaiCustomModel?: string
-
-    //LMStudio
-    lmStudioHost: string
-    lmStudioModel: string
-
-    // claude
-    claudeApiKey: string
-    claudeApiHost: string
-    claudeModel: ClaudeModel
-
-    // azure
-    azureEndpoint: string
-    azureDeploymentName: string
-    azureDalleDeploymentName: string
-    azureApikey: string
-
-    // chatglm-6b
-    chatglm6bUrl: string
-
-    // AhaKnow-ai
+    // ahaai
     licenseKey?: string
     ahaknowModel?: AhaKnowModel
     licenseInstances?: {
         [key: string]: string
     }
     licenseDetail?: AhaKnowLicenseDetail
-
-    // ollama
-    ollamaHost: string
-    ollamaModel: string
-
-    // siliconflow
-    siliconCloudHost: string
-    siliconCloudKey: string
-    siliconCloudModel: siliconflow.Model | 'custom-model'
-
-    // ppio
-    ppioHost: string
-    ppioKey: string
-    ppioModel: string
+    
+    // openai
+    openaiKey: string
+    apiHost: string
+    model: Model | 'custom-model'
+    openaiCustomModel?: string
 
     temperature: number
     topP: number
@@ -134,6 +92,7 @@ export interface ModelSettings {
 }
 
 export interface Settings extends ModelSettings {
+    //TODO 这里的设计有点丑
     showWordCount?: boolean
     showTokenCount?: boolean
     showTokenUsed?: boolean
@@ -151,31 +110,28 @@ export interface Settings extends ModelSettings {
     proxy?: string
 
     allowReportingAndTracking: boolean
-
-    userAvatarKey?: string
     
-    // 用户自己的相关设置
     userAvatar?: string // 用户头像数据（base64格式）
     userName?: string // 用户名称
     userDescription?: string // 用户自我介绍
     userPreferences?: string // 用户偏好设置
 
-    // Aha相关设置
-    assistantAvatar?: string // Aha头像数据（base64格式）
+    assistantAvatar?: string // 助手头像数据（base64格式）
     
-
     enableMarkdownRendering: boolean
     enableLatexRendering: boolean
 
     autoGenerateTitle: boolean
 }
 
+//TODO 优先考虑en和zh-Hans
 export type Language = 'en' | 'zh-Hans' | 'zh-Hant' | 'ja' | 'ko' | 'ru' | 'de' | 'fr'
 
 export interface Config {
     uuid: string
 }
 
+// 广告位？
 export interface SponsorAd {
     text: string
     url: string
@@ -219,12 +175,13 @@ export interface RemoteConfig {
     product_ids: number[]
 }
 
+//TODO 收费设计
 export interface AhaKnowLicenseDetail {
     type: AhaKnowModel
     name: string
     defaultModel: AhaKnowModel
-    remaining_quota_35: number
-    remaining_quota_4: number
+    remaining_quota_aha_mini: number
+    remaining_quota_aha: number
     remaining_quota_image: number
     image_used_count: number
     image_total_quota: number
@@ -232,4 +189,5 @@ export interface AhaKnowLicenseDetail {
     token_expire_time: string | null | undefined
 }
 
-export type AhaKnowModel = 'ahaknow-3.5' | 'ahaknow-4'
+//* aha-mini == gpt-4o-mini | aha == gpt-4o
+export type AhaKnowModel = 'aha-mini' | 'aha'

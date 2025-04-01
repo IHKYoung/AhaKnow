@@ -14,7 +14,7 @@ export function modify(update: Partial<Settings>) {
 export function needEditSetting() {
     const store = getDefaultStore()
     const settings = store.get(atoms.settingsAtom)
-    if (settings.aiProvider === 'AhaKnow-ai' && !settings.licenseKey) {
+    if (settings.aiProvider === 'ahaai' && !settings.licenseKey) {
         return true
     }
     if (
@@ -22,9 +22,6 @@ export function needEditSetting() {
         settings.openaiKey === '' &&
         settings.apiHost === defaults.settings().apiHost
     ) {
-        return true
-    }
-    if (settings.aiProvider === 'ollama' && !settings.ollamaModel) {
         return true
     }
     return false

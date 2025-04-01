@@ -25,7 +25,7 @@ interface Props {
     onCancel: () => void
 }
 
-export default function MiscellaneousSettingTab(props: Props) {
+export default function OtherSettingTab(props: Props) {
     const { settingsEdit, setSettingsEdit } = props
     const { t } = useTranslation()
     return (

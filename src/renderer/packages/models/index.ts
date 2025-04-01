@@ -1,12 +1,6 @@
-import OpenAI from './openai'
 import { Settings, Config, ModelProvider, SessionType } from '../../../shared/types'
 import AhaKnow from './ahaknow'
-import Ollama from './ollama'
-import SiliconFlow from './siliconflow'
-import LMStudio from './lmstudio'
-import Claude from './claude'
-import PPIO from './ppio'
-
+import OpenAI from './openai'
 
 export function getModel(setting: Settings, config: Config) {
     switch (setting.aiProvider) {
@@ -14,31 +8,17 @@ export function getModel(setting: Settings, config: Config) {
             return new AhaKnow(setting, config)
         case ModelProvider.OpenAI:
             return new OpenAI(setting)
-        case ModelProvider.LMStudio:
-            return new LMStudio(setting)
-        case ModelProvider.Claude:
-            return new Claude(setting)
-        case ModelProvider.Ollama:
-            return new Ollama(setting)
-        case ModelProvider.SiliconFlow:
-            return new SiliconFlow(setting)
-        case ModelProvider.PPIO:
-            return new PPIO(setting)
         default:
             throw new Error('Cannot find model with provider: ' + setting.aiProvider)
     }
 }
 
 export const aiProviderNameHash = {
-    [ModelProvider.OpenAI]: 'OpenAI API',
-    [ModelProvider.Claude]: 'Claude API',
     [ModelProvider.AhaKnow]: 'AhaKnow AI',
-    [ModelProvider.LMStudio]: 'LMStudio',
-    [ModelProvider.Ollama]: 'Ollama',
-    [ModelProvider.SiliconFlow]: 'SiliconCloud API',
-    [ModelProvider.PPIO]: 'PPIO',
+    [ModelProvider.OpenAI]: 'OpenAI API'
 }
 
+//* 这里是设置里下拉的候选项
 export const AIModelProviderMenuOptionList = [
     {
         value: ModelProvider.AhaKnow,
@@ -49,31 +29,6 @@ export const AIModelProviderMenuOptionList = [
     {
         value: ModelProvider.OpenAI,
         label: aiProviderNameHash[ModelProvider.OpenAI],
-        disabled: false,
-    },
-    {
-        value: ModelProvider.Claude,
-        label: aiProviderNameHash[ModelProvider.Claude],
-        disabled: false,
-    },
-    {
-        value: ModelProvider.Ollama,
-        label: aiProviderNameHash[ModelProvider.Ollama],
-        disabled: false,
-    },
-    {
-        value: ModelProvider.LMStudio,
-        label: aiProviderNameHash[ModelProvider.LMStudio],
-        disabled: false,
-    },
-    {
-        value: ModelProvider.SiliconFlow,
-        label: aiProviderNameHash[ModelProvider.SiliconFlow],
-        disabled: false,
-    },
-    {
-        value: ModelProvider.PPIO,
-        label: aiProviderNameHash[ModelProvider.PPIO],
         disabled: false,
     },
 ]
@@ -92,19 +47,9 @@ export function getModelDisplayName(settings: Settings, sessionType: SessionType
                 return `OpenAI Custom Model (${name})`
             }
             return settings.model || 'unknown'
-        case ModelProvider.Claude:
-            return settings.claudeModel || 'unknown'
         case ModelProvider.AhaKnow:
-            const model = settings.ahaknowModel || 'ahaknow-3.5'
+            const model = settings.ahaknowModel || 'aha-mini'
             return model.replace('ahaknow-', 'AhaKnow AI ')
-        case ModelProvider.Ollama:
-            return `Ollama (${settings.ollamaModel})`
-        case ModelProvider.LMStudio:
-            return `LMStudio (${settings.lmStudioModel})`
-        case ModelProvider.SiliconFlow:
-            return `SiliconCloud (${settings.siliconCloudModel})`
-        case ModelProvider.PPIO:
-            return `PPIO (${settings.ppioModel})`
         default:
             return 'unknown'
     }

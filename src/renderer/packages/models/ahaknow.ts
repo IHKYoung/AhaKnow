@@ -4,7 +4,7 @@ import { API_ORIGIN } from '../remote'
 import { BaseError, ApiError, NetworkError, AhaKnowAPIError } from './errors'
 import { parseJsonOrEmpty } from '@/lib/utils'
 
-export const ahaknowModels: AhaKnowModel[] = ['ahaknow-3.5', 'ahaknow-4']
+export const ahaknowModels: AhaKnowModel[] = ['aha-mini', 'aha']
 
 interface Options {
     licenseKey?: string
@@ -34,7 +34,7 @@ export default class AhaKnow extends Base {
 
     async callChatCompletion(rawMessages: Message[], signal?: AbortSignal, onResultChange?: onResultChange): Promise<string> {
         // 使用基类的injectSystemPrompt方法
-        const model = this.options.ahaknowModel || 'ahaknow-3.5'
+        const model = this.options.ahaknowModel || 'aha-mini'
         const messages = super.injectSystemPrompt(model, rawMessages)
         const ahaknowMessages = await populateAhaKnowMessage(messages)
         
@@ -43,7 +43,7 @@ export default class AhaKnow extends Base {
             this.getHeaders(),
             {
                 uuid: this.config.uuid,
-                model: this.options.ahaknowModel || 'ahaknow-3.5',
+                model: this.options.ahaknowModel || 'aha-mini',
                 messages: ahaknowMessages,
                 temperature: this.options.temperature,
                 language: this.options.language,

@@ -11,7 +11,7 @@ import ChatOutlinedIcon from '@mui/icons-material/ChatOutlined'
 import ChatSettingTab from './ChatSettingTab'
 import DisplaySettingTab from './DisplaySettingTab'
 import ModelSettingTab from './ModelSettingTab'
-import MiscellaneousSettingTab from './MiscellaneousSettingTab'
+import OtherSettingTab from './OtherSettingTab'
 import ProfileSettingTab from './ProfileSettingTab'
 import SettingsIcon from '@mui/icons-material/Settings'
 import PersonIcon from '@mui/icons-material/Person'
@@ -116,15 +116,6 @@ export default function SettingWindow(props: Props) {
                                 </span>
                             }
                         />
-                        <Tab
-                            value="miscellaneous"
-                            label={
-                                <span className="inline-flex justify-center items-center">
-                                    <SettingsIcon fontSize="small" style={{ marginRight: 5 }} />
-                                    <span>{t('Miscellaneous')}</span>
-                                </span>
-                            }
-                        />
                         {/* 考虑开通Premium之后才开启 */}
                         <Tab
                             value="profile"
@@ -132,6 +123,15 @@ export default function SettingWindow(props: Props) {
                                 <span className="inline-flex justify-center items-center">
                                     <PersonIcon fontSize="small" style={{ marginRight: 5 }} />
                                     <span>{t('Profile')}</span>
+                                </span>
+                            }
+                        />
+                        <Tab
+                            value="other"
+                            label={
+                                <span className="inline-flex justify-center items-center">
+                                    <SettingsIcon fontSize="small" style={{ marginRight: 5 }} />
+                                    <span>{t('Other')}</span>
                                 </span>
                             }
                         />
@@ -167,8 +167,8 @@ export default function SettingWindow(props: Props) {
                     />
                 )}
 
-                {currentTab === 'miscellaneous' && (
-                    <MiscellaneousSettingTab
+                {currentTab === 'other' && (
+                    <OtherSettingTab
                         settingsEdit={settingsEdit}
                         setSettingsEdit={(updated) => {
                             setSettingsEdit({ ...settingsEdit, ...updated })

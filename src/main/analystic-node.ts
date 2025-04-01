@@ -5,8 +5,8 @@ import { ofetch } from 'ofetch'
 // https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference?hl=zh-cn&client_type=gtag
 // https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=gtag&hl=zh-cn#required_parameters
 
-const measurement_id = `G-T6Q7MNPNLK`
-const api_secret = `pRnsvLo-REWLVzV_PbKvWg`
+const measurement_id = `G-MSLT2W3K15`
+const api_secret = `8M-DAJZHS0m-NWAdah5s3g`
 
 export async function event(name: string, params: any = {}) {
     const clientId = store.getConfig().uuid

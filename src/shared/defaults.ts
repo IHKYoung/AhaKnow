@@ -2,42 +2,24 @@ import { Theme, Config, Settings, ModelProvider, Session, Message } from './type
 import { v4 as uuidv4 } from 'uuid'
 import i18next from 'i18next';
 
+//* 默认设置
 export function settings(): Settings {
     return {
         aiProvider: ModelProvider.OpenAI,
         openaiKey: '',
         apiHost: 'https://api.openai.com',
 
-        azureApikey: '',
-        azureDeploymentName: '',
-        azureDalleDeploymentName: 'dall-e-3',
-        azureEndpoint: '',
-        chatglm6bUrl: '',
-        model: 'gpt-3.5-turbo',
+        model: 'gpt-4o-mini',
         temperature: 0.7,
         topP: 1,
-        // openaiMaxTokens: 0,
-        // openaiMaxContextTokens: 4000,
         openaiMaxContextMessageCount: 10,
-        // maxContextSize: "4000",
-        // maxTokens: "2048",
-
-        claudeApiKey: '',
-        claudeApiHost: 'https://api.anthropic.com',
-        claudeModel: 'claude-3-5-sonnet-20241022',
-
-        ollamaHost: 'http://127.0.0.1:11434',
-        ollamaModel: '',
-
-        lmStudioHost: 'http://127.0.0.1:1234',
-        lmStudioModel: '',
 
         showWordCount: true,
         showTokenCount: false,
         showTokenUsed: true,
         showModelName: true,
         showMessageTimestamp: false,
-        userAvatarKey: '',
+        
         theme: Theme.FollowSystem,
         language: 'en',
         fontSize: 12,
@@ -49,14 +31,6 @@ export function settings(): Settings {
 
         enableMarkdownRendering: true,
         enableLatexRendering: true,
-
-        siliconCloudHost: 'https://api.siliconflow.cn',
-        siliconCloudKey: '',
-        siliconCloudModel: 'THUDM/glm-4-9b-chat',
-
-        ppioHost: 'https://api.ppinfra.com/v3/openai',
-        ppioKey: '',
-        ppioModel: 'deepseek/deepseek-r1/community',
 
         // 用户信息配置
         userAvatar: '',

@@ -1,12 +1,12 @@
 import { Tooltip, Button, ButtonGroup, Card, Typography, Box } from '@mui/material'
-import { AhaKnowLicenseDetail, ModelSettings } from '../../../shared/types'
+import { AhaKnowLicenseDetail, ModelSettings } from '../../../../shared/types'
 import { Trans, useTranslation } from 'react-i18next'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
-import PasswordTextField from '../../components/PasswordTextField'
-import AhaKnowModelSelect from '../../components/AhaKnowModelSelect'
+import PasswordTextField from '../../../components/PasswordTextField'
+import AhaKnowModelSelect from '../../../components/AhaKnowModelSelect'
 import LinearProgress, { LinearProgressProps, linearProgressClasses } from '@mui/material/LinearProgress';
 import { styled } from '@mui/material/styles';
-import { Accordion, AccordionSummary, AccordionDetails } from '../../components/Accordion'
+import { Accordion, AccordionSummary, AccordionDetails } from '../../../components/Accordion'
 import React, { useState } from 'react'
 import * as remote from '@/packages/remote'
 import CircularProgress from '@mui/material/CircularProgress';
@@ -298,22 +298,22 @@ function LicenseDetail(props: { licenseKey?: string }) {
                     licenseDetail ? (
                         <>
                             <Box className='grid grid-cols-2'>
-                                <Tooltip title={`${(licenseDetail.remaining_quota_35 * 100).toFixed(2)} %`}>
+                                <Tooltip title={`${(licenseDetail.remaining_quota_aha_mini * 100).toFixed(2)} %`}>
                                     <Box className='mr-4 mb-4' >
                                         <Typography className=''>
                                             {t('AhaKnow AI 3.5 Quota')}
                                         </Typography>
                                         <BorderLinearProgress className='mt-1' variant="determinate"
-                                            value={Math.floor(licenseDetail.remaining_quota_35 * 100)} />
+                                            value={Math.floor(licenseDetail.remaining_quota_aha_mini * 100)} />
                                     </Box>
                                 </Tooltip>
-                                <Tooltip title={`${(licenseDetail.remaining_quota_4 * 100).toFixed(2)} %`}>
+                                <Tooltip title={`${(licenseDetail.remaining_quota_aha * 100).toFixed(2)} %`}>
                                     <Box className='mr-4 mb-4' >
                                         <Typography className=''>
                                             {t('AhaKnow AI 4 Quota')}
                                         </Typography>
                                         <BorderLinearProgress className='mt-1' variant="determinate"
-                                            value={Math.floor(licenseDetail.remaining_quota_4 * 100)} />
+                                            value={Math.floor(licenseDetail.remaining_quota_aha * 100)} />
                                     </Box>
                                 </Tooltip>
                                 <Tooltip title={`${licenseDetail.image_total_quota - licenseDetail.image_used_count} / ${licenseDetail.image_total_quota}`}>

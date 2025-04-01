@@ -12,7 +12,7 @@ export interface Props {
 export default function AhaKnowModelSelect(props: Props) {
     const { t } = useTranslation()
     const ahaknowModelLabelHash: Record<AhaKnowModel, React.ReactNode> = {
-        'ahaknow-3.5': (
+        'aha-mini': (
             <span className="inline-flex items-center">
                 <svg
                     className="w-4 h-4 mr-1 opacity-50"
@@ -31,7 +31,7 @@ export default function AhaKnowModelSelect(props: Props) {
                 AhaKnow-AI 3.5
             </span>
         ),
-        'ahaknow-4': (
+        'aha': (
             <span className="inline-flex items-center">
                 <svg
                     className="w-4 h-4 mr-1 opacity-50"
@@ -54,7 +54,7 @@ export default function AhaKnowModelSelect(props: Props) {
     return (
         <SimpleSelect
             label={t('Model')}
-            value={props.value || 'ahaknow-3.5'}
+            value={props.value || 'aha-mini'}
             options={ahaknowModels.map((value) => ({ value, label: ahaknowModelLabelHash[value] }))}
             onChange={props.onChange}
             className={props.className}
